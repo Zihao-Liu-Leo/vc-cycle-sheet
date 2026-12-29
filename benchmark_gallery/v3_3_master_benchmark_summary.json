@@ -1,0 +1,4462 @@
+{
+  "release_version": "v3.3.0",
+  "num_mode1_corridors": 8,
+  "mode1_5method_aggregate": {
+    "intensity_baseline": {
+      "label": "Intensity Baseline",
+      "mean_ridge_lock": 0.1824,
+      "total_jump_edges": 36480,
+      "mean_fiber_contrast": 11.261,
+      "mean_valid_area_frac": 0.9852
+    },
+    "greedy_1d_snap": {
+      "label": "1D Row-Wise Greedy",
+      "mean_ridge_lock": 0.7701,
+      "total_jump_edges": 895806,
+      "mean_fiber_contrast": 9.208,
+      "mean_valid_area_frac": 0.984
+    },
+    "wavefront_growpatch": {
+      "label": "Wavefront-GrowPatch-Py",
+      "mean_ridge_lock": 0.8695,
+      "total_jump_edges": 47806,
+      "mean_fiber_contrast": 9.262,
+      "mean_valid_area_frac": 0.2752
+    },
+    "variational_2d_nocycle": {
+      "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+      "mean_ridge_lock": 0.7046,
+      "total_jump_edges": 226,
+      "mean_fiber_contrast": 9.93,
+      "mean_valid_area_frac": 0.5711
+    },
+    "variational_2d_cycle": {
+      "label": "vc-cycle-sheet v3.2 (Full)",
+      "mean_ridge_lock": 0.7178,
+      "total_jump_edges": 0,
+      "mean_fiber_contrast": 9.901,
+      "mean_valid_area_frac": 0.405,
+      "total_valid_area_cm2": 31.75
+    }
+  },
+  "mode1_multiwrap_gt_5method_audit": {
+    "total_independent_human_gt_wraps": 27,
+    "cycle_gate_wrong_wrap_bleed_reduction_pct": 61.42,
+    "aggregate_by_method": {
+      "intensity_baseline": {
+        "label": "Intensity Baseline",
+        "total_in_envelope_vertices": 863296,
+        "total_wrong_sheet_vertices": 471044,
+        "mean_gt_same_sheet_frac": 0.3454,
+        "mean_gt_wrong_sheet_frac": 0.6546,
+        "mean_median_normal_error_um": 16.1
+      },
+      "greedy_1d_snap": {
+        "label": "1D Row-Wise Greedy",
+        "total_in_envelope_vertices": 1371044,
+        "total_wrong_sheet_vertices": 707012,
+        "mean_gt_same_sheet_frac": 0.3861,
+        "mean_gt_wrong_sheet_frac": 0.6139,
+        "mean_median_normal_error_um": 10.8
+      },
+      "wavefront_growpatch_py": {
+        "label": "Wavefront-GrowPatch-Py",
+        "total_in_envelope_vertices": 429936,
+        "total_wrong_sheet_vertices": 54744,
+        "mean_gt_same_sheet_frac": 0.7665,
+        "mean_gt_wrong_sheet_frac": 0.2335,
+        "mean_median_normal_error_um": 11.06
+      },
+      "variational_2d_nocycle": {
+        "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+        "total_in_envelope_vertices": 930660,
+        "total_wrong_sheet_vertices": 351740,
+        "mean_gt_same_sheet_frac": 0.5168,
+        "mean_gt_wrong_sheet_frac": 0.4832,
+        "mean_median_normal_error_um": 11.51
+      },
+      "variational_2d_cycle": {
+        "label": "vc-cycle-sheet v3.2 (Full)",
+        "total_in_envelope_vertices": 588404,
+        "total_wrong_sheet_vertices": 135688,
+        "mean_gt_same_sheet_frac": 0.6324,
+        "mean_gt_wrong_sheet_frac": 0.3676,
+        "mean_median_normal_error_um": 11.78
+      }
+    },
+    "per_corridor": [
+      {
+        "segment_id": "PHercParis4_secA_10cm2",
+        "scroll_id": "PHercParis4",
+        "num_gt_wraps_in_scroll": 8,
+        "methods": {
+          "intensity_baseline": {
+            "label": "Intensity Baseline",
+            "dominant_gt_wrap": "phercparis4-w03",
+            "valid_vertices": 435348,
+            "in_envelope_vertices": 168372,
+            "wrong_sheet_vertices": 126844,
+            "gt_same_sheet_frac": 0.2466,
+            "gt_wrong_sheet_frac": 0.7534,
+            "median_normal_error_um": 16.41
+          },
+          "greedy_1d_snap": {
+            "label": "1D Row-Wise Greedy",
+            "dominant_gt_wrap": "phercparis4-w03",
+            "valid_vertices": 435348,
+            "in_envelope_vertices": 255928,
+            "wrong_sheet_vertices": 193396,
+            "gt_same_sheet_frac": 0.2443,
+            "gt_wrong_sheet_frac": 0.7557,
+            "median_normal_error_um": 11.67
+          },
+          "wavefront_growpatch_py": {
+            "label": "Wavefront-GrowPatch-Py",
+            "dominant_gt_wrap": "phercparis4-w03",
+            "valid_vertices": 25536,
+            "in_envelope_vertices": 14860,
+            "wrong_sheet_vertices": 5712,
+            "gt_same_sheet_frac": 0.6156,
+            "gt_wrong_sheet_frac": 0.3844,
+            "median_normal_error_um": 11.32
+          },
+          "variational_2d_nocycle": {
+            "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+            "dominant_gt_wrap": "phercparis4-w03",
+            "valid_vertices": 259332,
+            "in_envelope_vertices": 159740,
+            "wrong_sheet_vertices": 117784,
+            "gt_same_sheet_frac": 0.2627,
+            "gt_wrong_sheet_frac": 0.7373,
+            "median_normal_error_um": 12.96
+          },
+          "variational_2d_cycle": {
+            "label": "vc-cycle-sheet v3.2 (Full)",
+            "dominant_gt_wrap": "phercparis4-w03",
+            "valid_vertices": 35760,
+            "in_envelope_vertices": 20124,
+            "wrong_sheet_vertices": 6400,
+            "gt_same_sheet_frac": 0.682,
+            "gt_wrong_sheet_frac": 0.318,
+            "median_normal_error_um": 12.59
+          }
+        },
+        "seed_on_annotated_gt_wrap": "phercparis4-w03",
+        "seed_normal_dist_work_vox": 0.6
+      },
+      {
+        "segment_id": "PHercParis4_secB_12cm2",
+        "scroll_id": "PHercParis4",
+        "num_gt_wraps_in_scroll": 8,
+        "methods": {
+          "intensity_baseline": {
+            "label": "Intensity Baseline",
+            "dominant_gt_wrap": "phercparis4-w05",
+            "valid_vertices": 479196,
+            "in_envelope_vertices": 182628,
+            "wrong_sheet_vertices": 116692,
+            "gt_same_sheet_frac": 0.361,
+            "gt_wrong_sheet_frac": 0.639,
+            "median_normal_error_um": 16.46
+          },
+          "greedy_1d_snap": {
+            "label": "1D Row-Wise Greedy",
+            "dominant_gt_wrap": "phercparis4-w05",
+            "valid_vertices": 479196,
+            "in_envelope_vertices": 301672,
+            "wrong_sheet_vertices": 180792,
+            "gt_same_sheet_frac": 0.4007,
+            "gt_wrong_sheet_frac": 0.5993,
+            "median_normal_error_um": 10.3
+          },
+          "wavefront_growpatch_py": {
+            "label": "Wavefront-GrowPatch-Py",
+            "dominant_gt_wrap": "phercparis4-w05",
+            "valid_vertices": 59968,
+            "in_envelope_vertices": 52608,
+            "wrong_sheet_vertices": 8036,
+            "gt_same_sheet_frac": 0.8472,
+            "gt_wrong_sheet_frac": 0.1528,
+            "median_normal_error_um": 8.83
+          },
+          "variational_2d_nocycle": {
+            "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+            "dominant_gt_wrap": "phercparis4-w05",
+            "valid_vertices": 241672,
+            "in_envelope_vertices": 163960,
+            "wrong_sheet_vertices": 69928,
+            "gt_same_sheet_frac": 0.5735,
+            "gt_wrong_sheet_frac": 0.4265,
+            "median_normal_error_um": 10.99
+          },
+          "variational_2d_cycle": {
+            "label": "vc-cycle-sheet v3.2 (Full)",
+            "dominant_gt_wrap": "phercparis4-w05",
+            "valid_vertices": 99452,
+            "in_envelope_vertices": 55284,
+            "wrong_sheet_vertices": 26696,
+            "gt_same_sheet_frac": 0.5171,
+            "gt_wrong_sheet_frac": 0.4829,
+            "median_normal_error_um": 13.03
+          }
+        },
+        "seed_on_annotated_gt_wrap": "phercparis4-w05",
+        "seed_normal_dist_work_vox": 0.983
+      },
+      {
+        "segment_id": "PHerc0139_secA_10cm2",
+        "scroll_id": "PHerc0139",
+        "num_gt_wraps_in_scroll": 13,
+        "methods": {
+          "intensity_baseline": {
+            "label": "Intensity Baseline",
+            "dominant_gt_wrap": "pherc0139-w016",
+            "valid_vertices": 430992,
+            "in_envelope_vertices": 75312,
+            "wrong_sheet_vertices": 38784,
+            "gt_same_sheet_frac": 0.485,
+            "gt_wrong_sheet_frac": 0.515,
+            "median_normal_error_um": 16.1
+          },
+          "greedy_1d_snap": {
+            "label": "1D Row-Wise Greedy",
+            "dominant_gt_wrap": "pherc0139-w016",
+            "valid_vertices": 430992,
+            "in_envelope_vertices": 128748,
+            "wrong_sheet_vertices": 53592,
+            "gt_same_sheet_frac": 0.5837,
+            "gt_wrong_sheet_frac": 0.4163,
+            "median_normal_error_um": 8.22
+          },
+          "wavefront_growpatch_py": {
+            "label": "Wavefront-GrowPatch-Py",
+            "dominant_gt_wrap": "pherc0139-w016",
+            "valid_vertices": 190312,
+            "in_envelope_vertices": 156752,
+            "wrong_sheet_vertices": 29816,
+            "gt_same_sheet_frac": 0.8098,
+            "gt_wrong_sheet_frac": 0.1902,
+            "median_normal_error_um": 8.68
+          },
+          "variational_2d_nocycle": {
+            "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+            "dominant_gt_wrap": "pherc0139-w016",
+            "valid_vertices": 293808,
+            "in_envelope_vertices": 190572,
+            "wrong_sheet_vertices": 42756,
+            "gt_same_sheet_frac": 0.7756,
+            "gt_wrong_sheet_frac": 0.2244,
+            "median_normal_error_um": 8.88
+          },
+          "variational_2d_cycle": {
+            "label": "vc-cycle-sheet v3.2 (Full)",
+            "dominant_gt_wrap": "pherc0139-w016",
+            "valid_vertices": 264092,
+            "in_envelope_vertices": 183284,
+            "wrong_sheet_vertices": 36784,
+            "gt_same_sheet_frac": 0.7993,
+            "gt_wrong_sheet_frac": 0.2007,
+            "median_normal_error_um": 8.84
+          }
+        },
+        "seed_on_annotated_gt_wrap": "pherc0139-w016",
+        "seed_normal_dist_work_vox": 1.43
+      },
+      {
+        "segment_id": "PHerc0139_secB_12cm2",
+        "scroll_id": "PHerc0139",
+        "num_gt_wraps_in_scroll": 13,
+        "methods": {
+          "intensity_baseline": {
+            "label": "Intensity Baseline",
+            "dominant_gt_wrap": "pherc0139-w029",
+            "valid_vertices": 481280,
+            "in_envelope_vertices": 126084,
+            "wrong_sheet_vertices": 58444,
+            "gt_same_sheet_frac": 0.5365,
+            "gt_wrong_sheet_frac": 0.4635,
+            "median_normal_error_um": 15.5
+          },
+          "greedy_1d_snap": {
+            "label": "1D Row-Wise Greedy",
+            "dominant_gt_wrap": "pherc0139-w029",
+            "valid_vertices": 481280,
+            "in_envelope_vertices": 211320,
+            "wrong_sheet_vertices": 83376,
+            "gt_same_sheet_frac": 0.6055,
+            "gt_wrong_sheet_frac": 0.3945,
+            "median_normal_error_um": 12.56
+          },
+          "wavefront_growpatch_py": {
+            "label": "Wavefront-GrowPatch-Py",
+            "dominant_gt_wrap": "pherc0139-w029",
+            "valid_vertices": 176168,
+            "in_envelope_vertices": 136380,
+            "wrong_sheet_vertices": 2488,
+            "gt_same_sheet_frac": 0.9818,
+            "gt_wrong_sheet_frac": 0.0182,
+            "median_normal_error_um": 14.42
+          },
+          "variational_2d_nocycle": {
+            "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+            "dominant_gt_wrap": "pherc0139-w029",
+            "valid_vertices": 294976,
+            "in_envelope_vertices": 182040,
+            "wrong_sheet_vertices": 43012,
+            "gt_same_sheet_frac": 0.7637,
+            "gt_wrong_sheet_frac": 0.2363,
+            "median_normal_error_um": 13.63
+          },
+          "variational_2d_cycle": {
+            "label": "vc-cycle-sheet v3.2 (Full)",
+            "dominant_gt_wrap": "pherc0139-w029",
+            "valid_vertices": 242548,
+            "in_envelope_vertices": 173920,
+            "wrong_sheet_vertices": 35996,
+            "gt_same_sheet_frac": 0.793,
+            "gt_wrong_sheet_frac": 0.207,
+            "median_normal_error_um": 13.67
+          }
+        },
+        "seed_on_annotated_gt_wrap": "pherc0139-w029",
+        "seed_normal_dist_work_vox": 0.485
+      },
+      {
+        "segment_id": "PHerc1667_secA_9cm2",
+        "scroll_id": "PHerc1667",
+        "num_gt_wraps_in_scroll": 6,
+        "methods": {
+          "intensity_baseline": {
+            "label": "Intensity Baseline",
+            "dominant_gt_wrap": "pherc1667-w023 (seed_off_gt)",
+            "valid_vertices": 392920,
+            "in_envelope_vertices": 166460,
+            "wrong_sheet_vertices": 0,
+            "gt_same_sheet_frac": null,
+            "gt_wrong_sheet_frac": null,
+            "median_normal_error_um": 16.4
+          },
+          "greedy_1d_snap": {
+            "label": "1D Row-Wise Greedy",
+            "dominant_gt_wrap": "pherc1667-w023 (seed_off_gt)",
+            "valid_vertices": 392920,
+            "in_envelope_vertices": 256592,
+            "wrong_sheet_vertices": 0,
+            "gt_same_sheet_frac": null,
+            "gt_wrong_sheet_frac": null,
+            "median_normal_error_um": 11.07
+          },
+          "wavefront_growpatch_py": {
+            "label": "Wavefront-GrowPatch-Py",
+            "dominant_gt_wrap": "pherc1667-w023 (seed_off_gt)",
+            "valid_vertices": 55168,
+            "in_envelope_vertices": 48724,
+            "wrong_sheet_vertices": 0,
+            "gt_same_sheet_frac": null,
+            "gt_wrong_sheet_frac": null,
+            "median_normal_error_um": 10.89
+          },
+          "variational_2d_nocycle": {
+            "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+            "dominant_gt_wrap": "pherc1667-w023 (seed_off_gt)",
+            "valid_vertices": 156312,
+            "in_envelope_vertices": 135480,
+            "wrong_sheet_vertices": 0,
+            "gt_same_sheet_frac": null,
+            "gt_wrong_sheet_frac": null,
+            "median_normal_error_um": 11.0
+          },
+          "variational_2d_cycle": {
+            "label": "vc-cycle-sheet v3.2 (Full)",
+            "dominant_gt_wrap": "pherc1667-w023 (seed_off_gt)",
+            "valid_vertices": 124408,
+            "in_envelope_vertices": 108408,
+            "wrong_sheet_vertices": 0,
+            "gt_same_sheet_frac": null,
+            "gt_wrong_sheet_frac": null,
+            "median_normal_error_um": 10.94
+          }
+        },
+        "seed_on_annotated_gt_wrap": null,
+        "seed_normal_dist_work_vox": 4.874
+      },
+      {
+        "segment_id": "PHerc1667_secB_10cm2",
+        "scroll_id": "PHerc1667",
+        "num_gt_wraps_in_scroll": 6,
+        "methods": {
+          "intensity_baseline": {
+            "label": "Intensity Baseline",
+            "dominant_gt_wrap": "pherc1667-w031",
+            "valid_vertices": 380904,
+            "in_envelope_vertices": 144440,
+            "wrong_sheet_vertices": 130280,
+            "gt_same_sheet_frac": 0.098,
+            "gt_wrong_sheet_frac": 0.902,
+            "median_normal_error_um": 15.7
+          },
+          "greedy_1d_snap": {
+            "label": "1D Row-Wise Greedy",
+            "dominant_gt_wrap": "pherc1667-w031",
+            "valid_vertices": 380904,
+            "in_envelope_vertices": 216784,
+            "wrong_sheet_vertices": 195856,
+            "gt_same_sheet_frac": 0.0965,
+            "gt_wrong_sheet_frac": 0.9035,
+            "median_normal_error_um": 11.0
+          },
+          "wavefront_growpatch_py": {
+            "label": "Wavefront-GrowPatch-Py",
+            "dominant_gt_wrap": "pherc1667-w031",
+            "valid_vertices": 47920,
+            "in_envelope_vertices": 20612,
+            "wrong_sheet_vertices": 8692,
+            "gt_same_sheet_frac": 0.5783,
+            "gt_wrong_sheet_frac": 0.4217,
+            "median_normal_error_um": 12.21
+          },
+          "variational_2d_nocycle": {
+            "label": "vc-cycle-sheet (w/o Cycle/Horizon Gate)",
+            "dominant_gt_wrap": "pherc1667-w031",
+            "valid_vertices": 176924,
+            "in_envelope_vertices": 98868,
+            "wrong_sheet_vertices": 78260,
+            "gt_same_sheet_frac": 0.2084,
+            "gt_wrong_sheet_frac": 0.7916,
+            "median_normal_error_um": 11.59
+          },
+          "variational_2d_cycle": {
+            "label": "vc-cycle-sheet v3.2 (Full)",
+            "dominant_gt_wrap": "pherc1667-w031",
+            "valid_vertices": 106460,
+            "in_envelope_vertices": 47384,
+            "wrong_sheet_vertices": 29812,
+            "gt_same_sheet_frac": 0.3708,
+            "gt_wrong_sheet_frac": 0.6292,
+            "median_normal_error_um": 11.64
+          }
+        },
+        "seed_on_annotated_gt_wrap": "pherc1667-w031",
+        "seed_normal_dist_work_vox": 1.245
+      }
+    ]
+  },
+  "mode1_per_corridor": [
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHercParis4_secA_10cm2",
+      "tifxyz_dir": "PHercParis4_secA_10cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHercParis4_secA_10cm2",
+        "name": "PHercParis4_secA_10cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "bbox": [
+          [
+            16556.017578125,
+            13899.4462890625,
+            44742.0
+          ],
+          [
+            21278.6640625,
+            19244.6015625,
+            51102.0
+          ]
+        ],
+        "area_vx2": 13844120.341,
+        "area_mm2": 79.7421,
+        "area_cm2": 0.7974,
+        "voxel_size_um": 2.4,
+        "valid_vertex_fraction": 0.08222,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 4.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          522,
+          834
+        ],
+        "valid_vertices": 35793,
+        "total_vertices": 435348,
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "area_cm2": 0.7974
+      },
+      "ply_vertices": 8940,
+      "ply_faces": 14270,
+      "metrics": {
+        "corridor_nominal_cm2": 10.0,
+        "corridor_box_cm2": 14.376,
+        "unwrapped_valid_area_cm2": 0.797,
+        "solver_grid_shape": [
+          1043,
+          64,
+          1667
+        ],
+        "tifxyz_grid_shape": [
+          522,
+          834
+        ],
+        "tifxyz_scale": [
+          0.05,
+          0.05
+        ],
+        "sparse_m7_blocks_evaluated": 1617,
+        "zarr_chunks_fetched": 11297,
+        "umbilicus_source": "20260411134726-umbilicus-20260524235033.json",
+        "seed_zyx_work": [
+          11478,
+          3781.43,
+          5239.9
+        ],
+        "seed_radius_mm": 5.51,
+        "wall_m7_sec": 668.6,
+        "wall_solver_sec": 67.7,
+        "wall_total_sec": 736.4,
+        "intensity_baseline": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.1733,
+          "fiber_highfreq_contrast": 11.2025,
+          "wrap_jump_edges": 2352,
+          "steep_edges_gt45deg": 670000,
+          "clamped_vertices": 6
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.7366,
+          "fiber_highfreq_contrast": 9.547,
+          "wrap_jump_edges": 152131,
+          "steep_edges_gt45deg": 388706,
+          "clamped_vertices": 79232
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.0586,
+          "mean_sheet_ridge_lock": 0.8274,
+          "fiber_highfreq_contrast": 9.3195,
+          "wrap_jump_edges": 4668,
+          "steep_edges_gt45deg": 17059,
+          "clamped_vertices": 15378
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.0586,
+          "mean_sheet_ridge_lock": 0.8274,
+          "fiber_highfreq_contrast": 9.3195,
+          "wrap_jump_edges": 4668,
+          "steep_edges_gt45deg": 17059,
+          "clamped_vertices": 15378
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.5963,
+          "mean_sheet_ridge_lock": 0.5777,
+          "fiber_highfreq_contrast": 10.4305,
+          "wrap_jump_edges": 123,
+          "steep_edges_gt45deg": 25823,
+          "clamped_vertices": 218123
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.0822,
+          "mean_sheet_ridge_lock": 0.6969,
+          "fiber_highfreq_contrast": 10.3007,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 4841,
+          "clamped_vertices": 22719,
+          "d_wrap_vox": 15.0,
+          "abstained_area_frac": 0.9123,
+          "cycle_pass_rate_quarter_wrap": 0.8686,
+          "cycle_err_median_vox": 0.747,
+          "cycle_err_p95_vox": 5.432,
+          "seed_return_err_vox": 0.131
+        }
+      },
+      "scroll_id": "PHercParis4",
+      "valid_area_cm2": 0.797
+    },
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHercParis4_secB_12cm2",
+      "tifxyz_dir": "PHercParis4_secB_12cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHercParis4_secB_12cm2",
+        "name": "PHercParis4_secB_12cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "bbox": [
+          [
+            14624.388671875,
+            11975.3642578125,
+            45502.0
+          ],
+          [
+            21731.9140625,
+            18997.30078125,
+            55882.0
+          ]
+        ],
+        "area_vx2": 41632296.0,
+        "area_mm2": 239.802,
+        "area_cm2": 2.398,
+        "voxel_size_um": 2.4,
+        "valid_vertex_fraction": 0.20781,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 4.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          522,
+          918
+        ],
+        "valid_vertices": 99582,
+        "total_vertices": 479196,
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "area_cm2": 2.398
+      },
+      "ply_vertices": 24863,
+      "ply_faces": 38527,
+      "metrics": {
+        "corridor_nominal_cm2": 11.0,
+        "corridor_box_cm2": 16.893,
+        "unwrapped_valid_area_cm2": 2.398,
+        "solver_grid_shape": [
+          1043,
+          64,
+          1835
+        ],
+        "tifxyz_grid_shape": [
+          522,
+          918
+        ],
+        "tifxyz_scale": [
+          0.05,
+          0.05
+        ],
+        "sparse_m7_blocks_evaluated": 1872,
+        "zarr_chunks_fetched": 12918,
+        "umbilicus_source": "20260411134726-umbilicus-20260524235033.json",
+        "seed_zyx_work": [
+          12673,
+          4659.18,
+          4945.38
+        ],
+        "seed_radius_mm": 8.318,
+        "wall_m7_sec": 763.56,
+        "wall_solver_sec": 74.33,
+        "wall_total_sec": 838.0,
+        "intensity_baseline": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.1625,
+          "fiber_highfreq_contrast": 11.6983,
+          "wrap_jump_edges": 10461,
+          "steep_edges_gt45deg": 750182,
+          "clamped_vertices": 0
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.769,
+          "fiber_highfreq_contrast": 9.9443,
+          "wrap_jump_edges": 187714,
+          "steep_edges_gt45deg": 603084,
+          "clamped_vertices": 137773
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.1253,
+          "mean_sheet_ridge_lock": 0.8803,
+          "fiber_highfreq_contrast": 9.6383,
+          "wrap_jump_edges": 6353,
+          "steep_edges_gt45deg": 49545,
+          "clamped_vertices": 37499
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.1253,
+          "mean_sheet_ridge_lock": 0.8803,
+          "fiber_highfreq_contrast": 9.6383,
+          "wrap_jump_edges": 6353,
+          "steep_edges_gt45deg": 49545,
+          "clamped_vertices": 37499
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.5042,
+          "mean_sheet_ridge_lock": 0.5833,
+          "fiber_highfreq_contrast": 10.7095,
+          "wrap_jump_edges": 40,
+          "steep_edges_gt45deg": 54771,
+          "clamped_vertices": 186139
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.2077,
+          "mean_sheet_ridge_lock": 0.4957,
+          "fiber_highfreq_contrast": 10.9747,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 43466,
+          "clamped_vertices": 84749,
+          "d_wrap_vox": 14.0,
+          "abstained_area_frac": 0.7891,
+          "cycle_pass_rate_quarter_wrap": 0.9879,
+          "cycle_err_median_vox": 0.33,
+          "cycle_err_p95_vox": 2.33,
+          "seed_return_err_vox": 0.157
+        }
+      },
+      "scroll_id": "PHercParis4",
+      "valid_area_cm2": 2.398
+    },
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHerc0139_secA_10cm2",
+      "tifxyz_dir": "PHerc0139_secA_10cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHerc0139_secA_10cm2",
+        "name": "PHerc0139_secA_10cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "bbox": [
+          [
+            9199.955078125,
+            9223.1767578125,
+            12796.0
+          ],
+          [
+            17196.7734375,
+            16645.115234375,
+            22556.0
+          ]
+        ],
+        "area_vx2": 106510892.09,
+        "area_mm2": 612.9916,
+        "area_cm2": 6.1299,
+        "voxel_size_um": 2.399,
+        "valid_vertex_fraction": 0.61392,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 4.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          491,
+          876
+        ],
+        "valid_vertices": 264056,
+        "total_vertices": 430116,
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "area_cm2": 6.1299
+      },
+      "ply_vertices": 66023,
+      "ply_faces": 120533,
+      "metrics": {
+        "corridor_nominal_cm2": 9.87,
+        "corridor_box_cm2": 12.911,
+        "unwrapped_valid_area_cm2": 6.13,
+        "solver_grid_shape": [
+          981,
+          64,
+          1751
+        ],
+        "tifxyz_grid_shape": [
+          491,
+          876
+        ],
+        "tifxyz_scale": [
+          0.05,
+          0.05
+        ],
+        "sparse_m7_blocks_evaluated": 1666,
+        "zarr_chunks_fetched": 12265,
+        "umbilicus_source": "20260102150214-umbilicus-20260826112529.json",
+        "seed_zyx_work": [
+          4419,
+          3509.6,
+          2351.5
+        ],
+        "seed_radius_mm": 11.892,
+        "wall_m7_sec": 711.29,
+        "wall_solver_sec": 68.04,
+        "wall_total_sec": 779.45,
+        "intensity_baseline": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.1868,
+          "fiber_highfreq_contrast": 12.825,
+          "wrap_jump_edges": 7622,
+          "steep_edges_gt45deg": 450389,
+          "clamped_vertices": 0
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.8606,
+          "fiber_highfreq_contrast": 9.5977,
+          "wrap_jump_edges": 119727,
+          "steep_edges_gt45deg": 140751,
+          "clamped_vertices": 117939
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.4437,
+          "mean_sheet_ridge_lock": 0.9182,
+          "fiber_highfreq_contrast": 9.7109,
+          "wrap_jump_edges": 8246,
+          "steep_edges_gt45deg": 12610,
+          "clamped_vertices": 80284
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.4437,
+          "mean_sheet_ridge_lock": 0.9182,
+          "fiber_highfreq_contrast": 9.7109,
+          "wrap_jump_edges": 8246,
+          "steep_edges_gt45deg": 12610,
+          "clamped_vertices": 80284
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.6836,
+          "mean_sheet_ridge_lock": 0.8327,
+          "fiber_highfreq_contrast": 10.0617,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 7815,
+          "clamped_vertices": 84122
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.6142,
+          "mean_sheet_ridge_lock": 0.8501,
+          "fiber_highfreq_contrast": 9.9969,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 6790,
+          "clamped_vertices": 72048,
+          "d_wrap_vox": 13.0,
+          "abstained_area_frac": 0.3833,
+          "cycle_pass_rate_quarter_wrap": 0.965,
+          "cycle_err_median_vox": 0.05,
+          "cycle_err_p95_vox": 2.748,
+          "seed_return_err_vox": 0.044
+        }
+      },
+      "scroll_id": "PHerc0139",
+      "valid_area_cm2": 6.13
+    },
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHerc0139_secB_12cm2",
+      "tifxyz_dir": "PHerc0139_secB_12cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHerc0139_secB_12cm2",
+        "name": "PHerc0139_secB_12cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "bbox": [
+          [
+            7653.03955078125,
+            8389.0302734375,
+            13318.0
+          ],
+          [
+            20078.62890625,
+            15974.4228515625,
+            23418.0
+          ]
+        ],
+        "area_vx2": 95995235.089,
+        "area_mm2": 552.4719,
+        "area_cm2": 5.5247,
+        "voxel_size_um": 2.399,
+        "valid_vertex_fraction": 0.50393,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 4.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          512,
+          939
+        ],
+        "valid_vertices": 242272,
+        "total_vertices": 480768,
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "area_cm2": 5.5247
+      },
+      "ply_vertices": 60637,
+      "ply_faces": 108599,
+      "metrics": {
+        "corridor_nominal_cm2": 11.025,
+        "corridor_box_cm2": 14.671,
+        "unwrapped_valid_area_cm2": 5.525,
+        "solver_grid_shape": [
+          1023,
+          64,
+          1877
+        ],
+        "tifxyz_grid_shape": [
+          512,
+          939
+        ],
+        "tifxyz_scale": [
+          0.05,
+          0.05
+        ],
+        "sparse_m7_blocks_evaluated": 1921,
+        "zarr_chunks_fetched": 13837,
+        "umbilicus_source": "20260102150214-umbilicus-20260826112529.json",
+        "seed_zyx_work": [
+          4582,
+          2287.68,
+          2800.97
+        ],
+        "seed_radius_mm": 10.949,
+        "wall_m7_sec": 854.3,
+        "wall_solver_sec": 75.74,
+        "wall_total_sec": 930.19,
+        "intensity_baseline": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.18,
+          "fiber_highfreq_contrast": 13.012,
+          "wrap_jump_edges": 8870,
+          "steep_edges_gt45deg": 482881,
+          "clamped_vertices": 0
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.855,
+          "fiber_highfreq_contrast": 10.0666,
+          "wrap_jump_edges": 113565,
+          "steep_edges_gt45deg": 205828,
+          "clamped_vertices": 149460
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.3661,
+          "mean_sheet_ridge_lock": 0.9416,
+          "fiber_highfreq_contrast": 9.7577,
+          "wrap_jump_edges": 1150,
+          "steep_edges_gt45deg": 18805,
+          "clamped_vertices": 65707
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.3661,
+          "mean_sheet_ridge_lock": 0.9416,
+          "fiber_highfreq_contrast": 9.7577,
+          "wrap_jump_edges": 1150,
+          "steep_edges_gt45deg": 18805,
+          "clamped_vertices": 65707
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.6133,
+          "mean_sheet_ridge_lock": 0.8201,
+          "fiber_highfreq_contrast": 10.6565,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 9835,
+          "clamped_vertices": 116189
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.5043,
+          "mean_sheet_ridge_lock": 0.8435,
+          "fiber_highfreq_contrast": 10.5414,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 9449,
+          "clamped_vertices": 84105,
+          "d_wrap_vox": 13.0,
+          "abstained_area_frac": 0.4928,
+          "cycle_pass_rate_quarter_wrap": 0.9372,
+          "cycle_err_median_vox": 0.034,
+          "cycle_err_p95_vox": 3.663,
+          "seed_return_err_vox": 0.061
+        }
+      },
+      "scroll_id": "PHerc0139",
+      "valid_area_cm2": 5.525
+    },
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHerc1667_secA_9cm2",
+      "tifxyz_dir": "PHerc1667_secA_9cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHerc1667_secA_9cm2",
+        "name": "PHerc1667_secA_9cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "bbox": [
+          [
+            3361.16650390625,
+            2384.102783203125,
+            16870.0
+          ],
+          [
+            10579.24609375,
+            10964.6513671875,
+            23790.0
+          ]
+        ],
+        "area_vx2": 49802843.374,
+        "area_mm2": 286.6254,
+        "area_cm2": 2.8663,
+        "voxel_size_um": 2.399,
+        "valid_vertex_fraction": 0.31717,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 4.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          470,
+          835
+        ],
+        "valid_vertices": 124473,
+        "total_vertices": 392450,
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "area_cm2": 2.8663
+      },
+      "ply_vertices": 31102,
+      "ply_faces": 52625,
+      "metrics": {
+        "corridor_nominal_cm2": 9.0,
+        "corridor_box_cm2": 13.016,
+        "unwrapped_valid_area_cm2": 2.866,
+        "solver_grid_shape": [
+          939,
+          64,
+          1669
+        ],
+        "tifxyz_grid_shape": [
+          470,
+          835
+        ],
+        "tifxyz_scale": [
+          0.05,
+          0.05
+        ],
+        "sparse_m7_blocks_evaluated": 1562,
+        "zarr_chunks_fetched": 11214,
+        "umbilicus_source": "auto_irls_radial_normals",
+        "seed_zyx_work": [
+          4780,
+          1275.78,
+          2364.53
+        ],
+        "seed_radius_mm": 7.699,
+        "wall_m7_sec": 813.61,
+        "wall_solver_sec": 61.23,
+        "wall_total_sec": 874.94,
+        "intensity_baseline": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.152,
+          "fiber_highfreq_contrast": 13.5635,
+          "wrap_jump_edges": 2617,
+          "steep_edges_gt45deg": 524591,
+          "clamped_vertices": 223
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.6823,
+          "fiber_highfreq_contrast": 10.4041,
+          "wrap_jump_edges": 64734,
+          "steep_edges_gt45deg": 215067,
+          "clamped_vertices": 9639
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.1401,
+          "mean_sheet_ridge_lock": 0.8917,
+          "fiber_highfreq_contrast": 11.315,
+          "wrap_jump_edges": 1121,
+          "steep_edges_gt45deg": 13045,
+          "clamped_vertices": 28910
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.1401,
+          "mean_sheet_ridge_lock": 0.8917,
+          "fiber_highfreq_contrast": 11.315,
+          "wrap_jump_edges": 1121,
+          "steep_edges_gt45deg": 13045,
+          "clamped_vertices": 28910
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.3987,
+          "mean_sheet_ridge_lock": 0.7953,
+          "fiber_highfreq_contrast": 11.8879,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 16022,
+          "clamped_vertices": 48558
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.317,
+          "mean_sheet_ridge_lock": 0.7942,
+          "fiber_highfreq_contrast": 11.8745,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 13352,
+          "clamped_vertices": 41343,
+          "d_wrap_vox": 18.0,
+          "abstained_area_frac": 0.6472,
+          "cycle_pass_rate_quarter_wrap": 0.91,
+          "cycle_err_median_vox": 0.264,
+          "cycle_err_p95_vox": 5.702,
+          "seed_return_err_vox": 0.983
+        }
+      },
+      "scroll_id": "PHerc1667",
+      "valid_area_cm2": 2.866
+    },
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHerc1667_secB_10cm2",
+      "tifxyz_dir": "PHerc1667_secB_10cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHerc1667_secB_10cm2",
+        "name": "PHerc1667_secB_10cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "bbox": [
+          [
+            3385.246826171875,
+            2193.247314453125,
+            15736.0
+          ],
+          [
+            10710.8623046875,
+            11616.853515625,
+            22496.0
+          ]
+        ],
+        "area_vx2": 43325731.286,
+        "area_mm2": 249.3483,
+        "area_cm2": 2.4935,
+        "voxel_size_um": 2.399,
+        "valid_vertex_fraction": 0.2473,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 4.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          491,
+          876
+        ],
+        "valid_vertices": 106367,
+        "total_vertices": 430116,
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "area_cm2": 2.4935
+      },
+      "ply_vertices": 26615,
+      "ply_faces": 46537,
+      "metrics": {
+        "corridor_nominal_cm2": 9.87,
+        "corridor_box_cm2": 12.946,
+        "unwrapped_valid_area_cm2": 2.493,
+        "solver_grid_shape": [
+          981,
+          64,
+          1751
+        ],
+        "tifxyz_grid_shape": [
+          491,
+          876
+        ],
+        "tifxyz_scale": [
+          0.05,
+          0.05
+        ],
+        "sparse_m7_blocks_evaluated": 1667,
+        "zarr_chunks_fetched": 9594,
+        "umbilicus_source": "auto_irls_radial_normals",
+        "seed_zyx_work": [
+          5154,
+          1094.75,
+          2450.68
+        ],
+        "seed_radius_mm": 9.131,
+        "wall_m7_sec": 1046.12,
+        "wall_solver_sec": 63.52,
+        "wall_total_sec": 1109.74,
+        "intensity_baseline": {
+          "valid_area_frac": 0.884,
+          "mean_sheet_ridge_lock": 0.1854,
+          "fiber_highfreq_contrast": 13.7739,
+          "wrap_jump_edges": 1395,
+          "steep_edges_gt45deg": 433409,
+          "clamped_vertices": 1538
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 0.8754,
+          "mean_sheet_ridge_lock": 0.7108,
+          "fiber_highfreq_contrast": 11.225,
+          "wrap_jump_edges": 109521,
+          "steep_edges_gt45deg": 218771,
+          "clamped_vertices": 20256
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.1116,
+          "mean_sheet_ridge_lock": 0.853,
+          "fiber_highfreq_contrast": 12.1395,
+          "wrap_jump_edges": 3633,
+          "steep_edges_gt45deg": 15342,
+          "clamped_vertices": 15485
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.1116,
+          "mean_sheet_ridge_lock": 0.853,
+          "fiber_highfreq_contrast": 12.1395,
+          "wrap_jump_edges": 3633,
+          "steep_edges_gt45deg": 15342,
+          "clamped_vertices": 15485
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.4115,
+          "mean_sheet_ridge_lock": 0.7171,
+          "fiber_highfreq_contrast": 12.7373,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 17876,
+          "clamped_vertices": 47712
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.2475,
+          "mean_sheet_ridge_lock": 0.7268,
+          "fiber_highfreq_contrast": 12.6019,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 14994,
+          "clamped_vertices": 23651,
+          "d_wrap_vox": 17.0,
+          "abstained_area_frac": 0.6098,
+          "cycle_pass_rate_quarter_wrap": 0.957,
+          "cycle_err_median_vox": 0.213,
+          "cycle_err_p95_vox": 3.91,
+          "seed_return_err_vox": 0.069
+        }
+      },
+      "scroll_id": "PHerc1667",
+      "valid_area_cm2": 2.493
+    },
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHerc0172_S3_secA_8cm2",
+      "tifxyz_dir": "PHerc0172_S3_secA_8cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHerc0172_S3_secA_8cm2",
+        "name": "PHerc0172_S3_secA_8cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.1,
+          0.1
+        ],
+        "bbox": [
+          [
+            2480.67724609375,
+            3085.43408203125,
+            8309.0
+          ],
+          [
+            6384.04638671875,
+            5136.10400390625,
+            10939.0
+          ]
+        ],
+        "area_vx2": 9016026.543,
+        "area_mm2": 564.1157,
+        "area_cm2": 5.6412,
+        "voxel_size_um": 7.91,
+        "valid_vertex_fraction": 0.67047,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 2.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          266,
+          481
+        ],
+        "valid_vertices": 85784,
+        "total_vertices": 127946,
+        "scale": [
+          0.1,
+          0.1
+        ],
+        "area_cm2": 5.6412
+      },
+      "ply_vertices": 21428,
+      "ply_faces": 38425,
+      "metrics": {
+        "corridor_nominal_cm2": 7.98,
+        "corridor_box_cm2": 10.415,
+        "unwrapped_valid_area_cm2": 5.641,
+        "solver_grid_shape": [
+          531,
+          64,
+          961
+        ],
+        "tifxyz_grid_shape": [
+          266,
+          481
+        ],
+        "tifxyz_scale": [
+          0.1,
+          0.1
+        ],
+        "sparse_m7_blocks_evaluated": 642,
+        "zarr_chunks_fetched": 4970,
+        "umbilicus_source": "auto_irls_radial_normals",
+        "seed_zyx_work": [
+          4812,
+          2441.0,
+          2244.0
+        ],
+        "seed_radius_mm": 13.088,
+        "wall_m7_sec": 291.01,
+        "wall_solver_sec": 21.63,
+        "wall_total_sec": 312.68,
+        "intensity_baseline": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.2093,
+          "fiber_highfreq_contrast": 7.2603,
+          "wrap_jump_edges": 1640,
+          "steep_edges_gt45deg": 96067,
+          "clamped_vertices": 0
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 1.0,
+          "mean_sheet_ridge_lock": 0.8217,
+          "fiber_highfreq_contrast": 6.6734,
+          "wrap_jump_edges": 61135,
+          "steep_edges_gt45deg": 80876,
+          "clamped_vertices": 44601
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.6636,
+          "mean_sheet_ridge_lock": 0.8544,
+          "fiber_highfreq_contrast": 6.5496,
+          "wrap_jump_edges": 13300,
+          "steep_edges_gt45deg": 22966,
+          "clamped_vertices": 32987
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.6636,
+          "mean_sheet_ridge_lock": 0.8544,
+          "fiber_highfreq_contrast": 6.5496,
+          "wrap_jump_edges": 13300,
+          "steep_edges_gt45deg": 22966,
+          "clamped_vertices": 32987
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.7317,
+          "mean_sheet_ridge_lock": 0.7044,
+          "fiber_highfreq_contrast": 6.7797,
+          "wrap_jump_edges": 5,
+          "steep_edges_gt45deg": 10410,
+          "clamped_vertices": 31560
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.6714,
+          "mean_sheet_ridge_lock": 0.7189,
+          "fiber_highfreq_contrast": 6.7518,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 9930,
+          "clamped_vertices": 26308,
+          "d_wrap_vox": 11.0,
+          "abstained_area_frac": 0.3286,
+          "cycle_pass_rate_quarter_wrap": 0.9727,
+          "cycle_err_median_vox": 0.121,
+          "cycle_err_p95_vox": 2.033,
+          "seed_return_err_vox": 0.166
+        }
+      },
+      "scroll_id": "PHerc0172",
+      "valid_area_cm2": 5.641
+    },
+    {
+      "mode": "trace-from-seed",
+      "segment_id": "PHerc0172_S3_secB_10cm2",
+      "tifxyz_dir": "PHerc0172_S3_secB_10cm2.tifxyz",
+      "tifxyz_meta": {
+        "uuid": "PHerc0172_S3_secB_10cm2",
+        "name": "PHerc0172_S3_secB_10cm2",
+        "type": "seg",
+        "format": "tifxyz",
+        "scale": [
+          0.1,
+          0.1
+        ],
+        "bbox": [
+          [
+            2530.262939453125,
+            3093.99853515625,
+            10760.0
+          ],
+          [
+            5945.2490234375,
+            5280.400390625,
+            13580.0
+          ]
+        ],
+        "area_vx2": 9425770.171,
+        "area_mm2": 589.7525,
+        "area_cm2": 5.8975,
+        "voxel_size_um": 7.91,
+        "valid_vertex_fraction": 0.59526,
+        "solver": "vc-cycle-sheet/trace-from-seed",
+        "coord_divisor": 2.0
+      },
+      "tifxyz_spec_validation": {
+        "ok": true,
+        "issues": [],
+        "shape": [
+          285,
+          557
+        ],
+        "valid_vertices": 94494,
+        "total_vertices": 158745,
+        "scale": [
+          0.1,
+          0.1
+        ],
+        "area_cm2": 5.8975
+      },
+      "ply_vertices": 23465,
+      "ply_faces": 39972,
+      "metrics": {
+        "corridor_nominal_cm2": 9.9,
+        "corridor_box_cm2": 13.102,
+        "unwrapped_valid_area_cm2": 5.898,
+        "solver_grid_shape": [
+          569,
+          64,
+          1113
+        ],
+        "tifxyz_grid_shape": [
+          285,
+          557
+        ],
+        "tifxyz_scale": [
+          0.1,
+          0.1
+        ],
+        "sparse_m7_blocks_evaluated": 710,
+        "zarr_chunks_fetched": 5236,
+        "umbilicus_source": "auto_irls_radial_normals",
+        "seed_zyx_work": [
+          6085,
+          2580.0,
+          2295.0
+        ],
+        "seed_radius_mm": 13.007,
+        "wall_m7_sec": 315.18,
+        "wall_solver_sec": 26.55,
+        "wall_total_sec": 341.78,
+        "intensity_baseline": {
+          "valid_area_frac": 0.9977,
+          "mean_sheet_ridge_lock": 0.2101,
+          "fiber_highfreq_contrast": 6.7499,
+          "wrap_jump_edges": 1523,
+          "steep_edges_gt45deg": 155059,
+          "clamped_vertices": 0
+        },
+        "greedy_1d_snap": {
+          "valid_area_frac": 0.9966,
+          "mean_sheet_ridge_lock": 0.725,
+          "fiber_highfreq_contrast": 6.2044,
+          "wrap_jump_edges": 87279,
+          "steep_edges_gt45deg": 140617,
+          "clamped_vertices": 38914
+        },
+        "wavefront_growpatch_py": {
+          "valid_area_frac": 0.2927,
+          "mean_sheet_ridge_lock": 0.7893,
+          "fiber_highfreq_contrast": 5.6655,
+          "wrap_jump_edges": 9335,
+          "steep_edges_gt45deg": 18422,
+          "clamped_vertices": 13948
+        },
+        "wavefront_growpatch": {
+          "valid_area_frac": 0.2927,
+          "mean_sheet_ridge_lock": 0.7893,
+          "fiber_highfreq_contrast": 5.6655,
+          "wrap_jump_edges": 9335,
+          "steep_edges_gt45deg": 18422,
+          "clamped_vertices": 13948
+        },
+        "variational_2d_nocycle": {
+          "valid_area_frac": 0.6293,
+          "mean_sheet_ridge_lock": 0.6063,
+          "fiber_highfreq_contrast": 6.1798,
+          "wrap_jump_edges": 58,
+          "steep_edges_gt45deg": 14492,
+          "clamped_vertices": 56139
+        },
+        "variational_2d_cycle": {
+          "valid_area_frac": 0.5957,
+          "mean_sheet_ridge_lock": 0.6166,
+          "fiber_highfreq_contrast": 6.169,
+          "wrap_jump_edges": 0,
+          "steep_edges_gt45deg": 13661,
+          "clamped_vertices": 47441,
+          "d_wrap_vox": 12.0,
+          "abstained_area_frac": 0.3998,
+          "cycle_pass_rate_quarter_wrap": 0.967,
+          "cycle_err_median_vox": 0.259,
+          "cycle_err_p95_vox": 2.562,
+          "seed_return_err_vox": 0.021
+        }
+      },
+      "scroll_id": "PHerc0172",
+      "valid_area_cm2": 5.898
+    }
+  ],
+  "mode2_public_ink_aggregate": {
+    "off_lamina_wiggle_recovery": {
+      "input_mesh": {
+        "mean_gt_rmse_um": 7.95,
+        "mean_laplacian_roughness_vox": 0.0047,
+        "reader_v3": {
+          "mean_roc_auc": 0.8878,
+          "mean_ap": 0.8455,
+          "mean_best_f1": 0.7808
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.8753,
+          "mean_ap": 0.7937,
+          "mean_best_f1": 0.7393
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.8743,
+          "mean_ap": 0.803,
+          "mean_best_f1": 0.7534
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.8882,
+          "mean_ap": 0.8314,
+          "mean_best_f1": 0.7655
+        }
+      },
+      "official_lasagna_default": {
+        "mean_gt_rmse_um": 31.82,
+        "mean_laplacian_roughness_vox": 0.4959,
+        "reader_v3": {
+          "mean_roc_auc": 0.6678,
+          "mean_ap": 0.5307,
+          "mean_best_f1": 0.5579
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.6325,
+          "mean_ap": 0.482,
+          "mean_best_f1": 0.534
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.6874,
+          "mean_ap": 0.5549,
+          "mean_best_f1": 0.5692
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.6821,
+          "mean_ap": 0.5451,
+          "mean_best_f1": 0.5644
+        }
+      },
+      "official_lasagna_snap": {
+        "mean_gt_rmse_um": 25.15,
+        "mean_laplacian_roughness_vox": 0.4519,
+        "reader_v3": {
+          "mean_roc_auc": 0.6628,
+          "mean_ap": 0.4855,
+          "mean_best_f1": 0.5515
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.6781,
+          "mean_ap": 0.5174,
+          "mean_best_f1": 0.5638
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.685,
+          "mean_ap": 0.5179,
+          "mean_best_f1": 0.5721
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.6874,
+          "mean_ap": 0.5132,
+          "mean_best_f1": 0.5735
+        }
+      },
+      "vc_cycle_sheet_ours": {
+        "mean_gt_rmse_um": 14.97,
+        "mean_laplacian_roughness_vox": 0.0118,
+        "reader_v3": {
+          "mean_roc_auc": 0.8984,
+          "mean_ap": 0.8417,
+          "mean_best_f1": 0.7687
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.8731,
+          "mean_ap": 0.791,
+          "mean_best_f1": 0.7328
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.887,
+          "mean_ap": 0.8015,
+          "mean_best_f1": 0.7567
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.9001,
+          "mean_ap": 0.8345,
+          "mean_best_f1": 0.7704
+        }
+      }
+    },
+    "raw_unperturbed_mesh": {
+      "input_mesh": {
+        "mean_gt_rmse_um": 0.0,
+        "mean_laplacian_roughness_vox": 0.0027,
+        "reader_v3": {
+          "mean_roc_auc": 0.898,
+          "mean_ap": 0.8452,
+          "mean_best_f1": 0.7738
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.8749,
+          "mean_ap": 0.7921,
+          "mean_best_f1": 0.7345
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.8771,
+          "mean_ap": 0.7929,
+          "mean_best_f1": 0.7557
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.8952,
+          "mean_ap": 0.834,
+          "mean_best_f1": 0.7664
+        }
+      },
+      "official_lasagna_default": {
+        "mean_gt_rmse_um": 31.31,
+        "mean_laplacian_roughness_vox": 0.4883,
+        "reader_v3": {
+          "mean_roc_auc": 0.6813,
+          "mean_ap": 0.5581,
+          "mean_best_f1": 0.5587
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.6412,
+          "mean_ap": 0.4927,
+          "mean_best_f1": 0.5376
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.6802,
+          "mean_ap": 0.5528,
+          "mean_best_f1": 0.5667
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.6831,
+          "mean_ap": 0.553,
+          "mean_best_f1": 0.5644
+        }
+      },
+      "official_lasagna_snap": {
+        "mean_gt_rmse_um": 24.76,
+        "mean_laplacian_roughness_vox": 0.4408,
+        "reader_v3": {
+          "mean_roc_auc": 0.6601,
+          "mean_ap": 0.4698,
+          "mean_best_f1": 0.5583
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.6918,
+          "mean_ap": 0.5068,
+          "mean_best_f1": 0.5685
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.6832,
+          "mean_ap": 0.4986,
+          "mean_best_f1": 0.5687
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.6881,
+          "mean_ap": 0.4977,
+          "mean_best_f1": 0.5708
+        }
+      },
+      "vc_cycle_sheet_ours": {
+        "mean_gt_rmse_um": 14.87,
+        "mean_laplacian_roughness_vox": 0.0109,
+        "reader_v3": {
+          "mean_roc_auc": 0.8969,
+          "mean_ap": 0.84,
+          "mean_best_f1": 0.7692
+        },
+        "reader_v4": {
+          "mean_roc_auc": 0.872,
+          "mean_ap": 0.7905,
+          "mean_best_f1": 0.7305
+        },
+        "argus_v3": {
+          "mean_roc_auc": 0.8855,
+          "mean_ap": 0.8048,
+          "mean_best_f1": 0.7554
+        },
+        "public_ens": {
+          "mean_roc_auc": 0.8994,
+          "mean_ap": 0.8407,
+          "mean_best_f1": 0.7673
+        }
+      }
+    }
+  },
+  "mode2_public_ink_per_segment": [
+    {
+      "uid": "aligned__phercparis4-w01",
+      "title": "PHercParis4 \u00b7 w01",
+      "scroll_id": "PHercParis4",
+      "window_shape_hw": [
+        448,
+        768
+      ],
+      "voxel_size_um": 9.6,
+      "wiggle_amplitude_um": 15.84,
+      "elapsed_sec": 96.18,
+      "off_lamina_wiggle_recovery": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.9762,
+            "ap": 0.9621,
+            "best_f1": 0.9042
+          },
+          "reader_v4": {
+            "roc_auc": 0.9668,
+            "ap": 0.9523,
+            "best_f1": 0.8877
+          },
+          "argus_v3": {
+            "roc_auc": 0.9771,
+            "ap": 0.9559,
+            "best_f1": 0.8915
+          },
+          "public_ens": {
+            "roc_auc": 0.9799,
+            "ap": 0.966,
+            "best_f1": 0.9003
+          },
+          "gt_rmse_um": 7.95,
+          "ct_mean": 83.7,
+          "air_gap_drop_rate": 0.1124,
+          "laplacian_roughness_vox": 0.0048
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.7735,
+            "ap": 0.6821,
+            "best_f1": 0.6349
+          },
+          "reader_v4": {
+            "roc_auc": 0.7376,
+            "ap": 0.6249,
+            "best_f1": 0.5887
+          },
+          "argus_v3": {
+            "roc_auc": 0.8107,
+            "ap": 0.746,
+            "best_f1": 0.6849
+          },
+          "public_ens": {
+            "roc_auc": 0.8086,
+            "ap": 0.7256,
+            "best_f1": 0.672
+          },
+          "gt_rmse_um": 49.97,
+          "ct_mean": 112.89,
+          "air_gap_drop_rate": 0.007,
+          "laplacian_roughness_vox": 0.8505
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.8244,
+            "ap": 0.7418,
+            "best_f1": 0.6803
+          },
+          "reader_v4": {
+            "roc_auc": 0.843,
+            "ap": 0.7662,
+            "best_f1": 0.6868
+          },
+          "argus_v3": {
+            "roc_auc": 0.8636,
+            "ap": 0.799,
+            "best_f1": 0.7246
+          },
+          "public_ens": {
+            "roc_auc": 0.8648,
+            "ap": 0.7922,
+            "best_f1": 0.7289
+          },
+          "gt_rmse_um": 28.12,
+          "ct_mean": 106.23,
+          "air_gap_drop_rate": 0.0127,
+          "laplacian_roughness_vox": 0.5545
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.9717,
+            "ap": 0.9613,
+            "best_f1": 0.9015
+          },
+          "reader_v4": {
+            "roc_auc": 0.9633,
+            "ap": 0.9491,
+            "best_f1": 0.8824
+          },
+          "argus_v3": {
+            "roc_auc": 0.9758,
+            "ap": 0.9579,
+            "best_f1": 0.895
+          },
+          "public_ens": {
+            "roc_auc": 0.9775,
+            "ap": 0.9663,
+            "best_f1": 0.9014
+          },
+          "gt_rmse_um": 16.43,
+          "ct_mean": 88.08,
+          "air_gap_drop_rate": 0.0696,
+          "laplacian_roughness_vox": 0.0126
+        }
+      },
+      "raw_unperturbed_mesh": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.979,
+            "ap": 0.968,
+            "best_f1": 0.9128
+          },
+          "reader_v4": {
+            "roc_auc": 0.9643,
+            "ap": 0.9484,
+            "best_f1": 0.8777
+          },
+          "argus_v3": {
+            "roc_auc": 0.9805,
+            "ap": 0.965,
+            "best_f1": 0.8967
+          },
+          "public_ens": {
+            "roc_auc": 0.9825,
+            "ap": 0.9717,
+            "best_f1": 0.9052
+          },
+          "gt_rmse_um": 0.0,
+          "ct_mean": 84.05,
+          "air_gap_drop_rate": 0.1039,
+          "laplacian_roughness_vox": 0.003
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.805,
+            "ap": 0.7416,
+            "best_f1": 0.6568
+          },
+          "reader_v4": {
+            "roc_auc": 0.7559,
+            "ap": 0.654,
+            "best_f1": 0.5973
+          },
+          "argus_v3": {
+            "roc_auc": 0.8154,
+            "ap": 0.7443,
+            "best_f1": 0.6747
+          },
+          "public_ens": {
+            "roc_auc": 0.8169,
+            "ap": 0.75,
+            "best_f1": 0.6708
+          },
+          "gt_rmse_um": 50.29,
+          "ct_mean": 112.95,
+          "air_gap_drop_rate": 0.0069,
+          "laplacian_roughness_vox": 0.8472
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.8483,
+            "ap": 0.778,
+            "best_f1": 0.7036
+          },
+          "reader_v4": {
+            "roc_auc": 0.8754,
+            "ap": 0.8216,
+            "best_f1": 0.728
+          },
+          "argus_v3": {
+            "roc_auc": 0.8784,
+            "ap": 0.8134,
+            "best_f1": 0.7355
+          },
+          "public_ens": {
+            "roc_auc": 0.8834,
+            "ap": 0.8228,
+            "best_f1": 0.7399
+          },
+          "gt_rmse_um": 27.82,
+          "ct_mean": 106.2,
+          "air_gap_drop_rate": 0.0116,
+          "laplacian_roughness_vox": 0.5437
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.9771,
+            "ap": 0.9683,
+            "best_f1": 0.913
+          },
+          "reader_v4": {
+            "roc_auc": 0.9615,
+            "ap": 0.945,
+            "best_f1": 0.8655
+          },
+          "argus_v3": {
+            "roc_auc": 0.9807,
+            "ap": 0.9657,
+            "best_f1": 0.9066
+          },
+          "public_ens": {
+            "roc_auc": 0.9822,
+            "ap": 0.9729,
+            "best_f1": 0.9109
+          },
+          "gt_rmse_um": 16.3,
+          "ct_mean": 88.08,
+          "air_gap_drop_rate": 0.0686,
+          "laplacian_roughness_vox": 0.0115
+        }
+      }
+    },
+    {
+      "uid": "aligned__phercparis4-w06",
+      "title": "PHercParis4 \u00b7 w06",
+      "scroll_id": "PHercParis4",
+      "window_shape_hw": [
+        448,
+        768
+      ],
+      "voxel_size_um": 9.6,
+      "wiggle_amplitude_um": 15.84,
+      "elapsed_sec": 101.62,
+      "off_lamina_wiggle_recovery": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.9004,
+            "ap": 0.8901,
+            "best_f1": 0.8183
+          },
+          "reader_v4": {
+            "roc_auc": 0.8774,
+            "ap": 0.8342,
+            "best_f1": 0.814
+          },
+          "argus_v3": {
+            "roc_auc": 0.9083,
+            "ap": 0.878,
+            "best_f1": 0.834
+          },
+          "public_ens": {
+            "roc_auc": 0.9039,
+            "ap": 0.8716,
+            "best_f1": 0.8304
+          },
+          "gt_rmse_um": 7.95,
+          "ct_mean": 92.94,
+          "air_gap_drop_rate": 0.0389,
+          "laplacian_roughness_vox": 0.005
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.7865,
+            "ap": 0.7618,
+            "best_f1": 0.7189
+          },
+          "reader_v4": {
+            "roc_auc": 0.7301,
+            "ap": 0.6906,
+            "best_f1": 0.6878
+          },
+          "argus_v3": {
+            "roc_auc": 0.8246,
+            "ap": 0.7866,
+            "best_f1": 0.7467
+          },
+          "public_ens": {
+            "roc_auc": 0.817,
+            "ap": 0.7739,
+            "best_f1": 0.7387
+          },
+          "gt_rmse_um": 27.07,
+          "ct_mean": 112.72,
+          "air_gap_drop_rate": 0.0015,
+          "laplacian_roughness_vox": 0.5201
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.7487,
+            "ap": 0.7124,
+            "best_f1": 0.6946
+          },
+          "reader_v4": {
+            "roc_auc": 0.7847,
+            "ap": 0.7474,
+            "best_f1": 0.7267
+          },
+          "argus_v3": {
+            "roc_auc": 0.8023,
+            "ap": 0.7854,
+            "best_f1": 0.7331
+          },
+          "public_ens": {
+            "roc_auc": 0.7976,
+            "ap": 0.7672,
+            "best_f1": 0.7378
+          },
+          "gt_rmse_um": 20.72,
+          "ct_mean": 109.93,
+          "air_gap_drop_rate": 0.0019,
+          "laplacian_roughness_vox": 0.4162
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.9028,
+            "ap": 0.8863,
+            "best_f1": 0.8302
+          },
+          "reader_v4": {
+            "roc_auc": 0.8657,
+            "ap": 0.8143,
+            "best_f1": 0.7924
+          },
+          "argus_v3": {
+            "roc_auc": 0.9033,
+            "ap": 0.8607,
+            "best_f1": 0.8362
+          },
+          "public_ens": {
+            "roc_auc": 0.9003,
+            "ap": 0.8585,
+            "best_f1": 0.8324
+          },
+          "gt_rmse_um": 13.36,
+          "ct_mean": 90.85,
+          "air_gap_drop_rate": 0.0557,
+          "laplacian_roughness_vox": 0.0117
+        }
+      },
+      "raw_unperturbed_mesh": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.9052,
+            "ap": 0.8967,
+            "best_f1": 0.8254
+          },
+          "reader_v4": {
+            "roc_auc": 0.8723,
+            "ap": 0.8302,
+            "best_f1": 0.802
+          },
+          "argus_v3": {
+            "roc_auc": 0.9085,
+            "ap": 0.881,
+            "best_f1": 0.8337
+          },
+          "public_ens": {
+            "roc_auc": 0.9048,
+            "ap": 0.8757,
+            "best_f1": 0.8301
+          },
+          "gt_rmse_um": 0.0,
+          "ct_mean": 94.74,
+          "air_gap_drop_rate": 0.0289,
+          "laplacian_roughness_vox": 0.0031
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.7703,
+            "ap": 0.7339,
+            "best_f1": 0.7054
+          },
+          "reader_v4": {
+            "roc_auc": 0.6864,
+            "ap": 0.6491,
+            "best_f1": 0.6748
+          },
+          "argus_v3": {
+            "roc_auc": 0.7895,
+            "ap": 0.7562,
+            "best_f1": 0.7247
+          },
+          "public_ens": {
+            "roc_auc": 0.7856,
+            "ap": 0.7393,
+            "best_f1": 0.7188
+          },
+          "gt_rmse_um": 26.47,
+          "ct_mean": 112.71,
+          "air_gap_drop_rate": 0.0015,
+          "laplacian_roughness_vox": 0.5108
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.7088,
+            "ap": 0.6495,
+            "best_f1": 0.67
+          },
+          "reader_v4": {
+            "roc_auc": 0.7135,
+            "ap": 0.651,
+            "best_f1": 0.6887
+          },
+          "argus_v3": {
+            "roc_auc": 0.7729,
+            "ap": 0.74,
+            "best_f1": 0.7051
+          },
+          "public_ens": {
+            "roc_auc": 0.7621,
+            "ap": 0.7066,
+            "best_f1": 0.6967
+          },
+          "gt_rmse_um": 20.05,
+          "ct_mean": 109.95,
+          "air_gap_drop_rate": 0.0015,
+          "laplacian_roughness_vox": 0.4005
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.9016,
+            "ap": 0.8889,
+            "best_f1": 0.8316
+          },
+          "reader_v4": {
+            "roc_auc": 0.8696,
+            "ap": 0.8205,
+            "best_f1": 0.8032
+          },
+          "argus_v3": {
+            "roc_auc": 0.9041,
+            "ap": 0.8654,
+            "best_f1": 0.8352
+          },
+          "public_ens": {
+            "roc_auc": 0.9007,
+            "ap": 0.8655,
+            "best_f1": 0.8353
+          },
+          "gt_rmse_um": 13.02,
+          "ct_mean": 91.09,
+          "air_gap_drop_rate": 0.0543,
+          "laplacian_roughness_vox": 0.0104
+        }
+      }
+    },
+    {
+      "uid": "aligned__pherc0139-w016",
+      "title": "PHerc0139 \u00b7 w016",
+      "scroll_id": "PHerc0139",
+      "window_shape_hw": [
+        448,
+        768
+      ],
+      "voxel_size_um": 9.596,
+      "wiggle_amplitude_um": 15.83,
+      "elapsed_sec": 116.04,
+      "off_lamina_wiggle_recovery": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.8608,
+            "ap": 0.7277,
+            "best_f1": 0.7201
+          },
+          "reader_v4": {
+            "roc_auc": 0.8988,
+            "ap": 0.7281,
+            "best_f1": 0.7055
+          },
+          "argus_v3": {
+            "roc_auc": 0.8172,
+            "ap": 0.5751,
+            "best_f1": 0.6075
+          },
+          "public_ens": {
+            "roc_auc": 0.8577,
+            "ap": 0.6871,
+            "best_f1": 0.6735
+          },
+          "gt_rmse_um": 7.95,
+          "ct_mean": 78.18,
+          "air_gap_drop_rate": 0.146,
+          "laplacian_roughness_vox": 0.0045
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.6082,
+            "ap": 0.329,
+            "best_f1": 0.4162
+          },
+          "reader_v4": {
+            "roc_auc": 0.5554,
+            "ap": 0.2961,
+            "best_f1": 0.3932
+          },
+          "argus_v3": {
+            "roc_auc": 0.6209,
+            "ap": 0.3359,
+            "best_f1": 0.4044
+          },
+          "public_ens": {
+            "roc_auc": 0.6076,
+            "ap": 0.3513,
+            "best_f1": 0.3984
+          },
+          "gt_rmse_um": 38.37,
+          "ct_mean": 108.54,
+          "air_gap_drop_rate": 0.0212,
+          "laplacian_roughness_vox": 0.4274
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.5921,
+            "ap": 0.3201,
+            "best_f1": 0.3932
+          },
+          "reader_v4": {
+            "roc_auc": 0.557,
+            "ap": 0.2673,
+            "best_f1": 0.3963
+          },
+          "argus_v3": {
+            "roc_auc": 0.624,
+            "ap": 0.3442,
+            "best_f1": 0.4095
+          },
+          "public_ens": {
+            "roc_auc": 0.6056,
+            "ap": 0.3228,
+            "best_f1": 0.4022
+          },
+          "gt_rmse_um": 33.44,
+          "ct_mean": 110.77,
+          "air_gap_drop_rate": 0.0056,
+          "laplacian_roughness_vox": 0.4633
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.8815,
+            "ap": 0.7175,
+            "best_f1": 0.6703
+          },
+          "reader_v4": {
+            "roc_auc": 0.9032,
+            "ap": 0.7376,
+            "best_f1": 0.7215
+          },
+          "argus_v3": {
+            "roc_auc": 0.8446,
+            "ap": 0.5931,
+            "best_f1": 0.6078
+          },
+          "public_ens": {
+            "roc_auc": 0.8798,
+            "ap": 0.6725,
+            "best_f1": 0.6518
+          },
+          "gt_rmse_um": 14.1,
+          "ct_mean": 77.12,
+          "air_gap_drop_rate": 0.1529,
+          "laplacian_roughness_vox": 0.0115
+        }
+      },
+      "raw_unperturbed_mesh": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.9081,
+            "ap": 0.7582,
+            "best_f1": 0.7038
+          },
+          "reader_v4": {
+            "roc_auc": 0.9023,
+            "ap": 0.7429,
+            "best_f1": 0.7138
+          },
+          "argus_v3": {
+            "roc_auc": 0.8276,
+            "ap": 0.5938,
+            "best_f1": 0.619
+          },
+          "public_ens": {
+            "roc_auc": 0.8801,
+            "ap": 0.702,
+            "best_f1": 0.6745
+          },
+          "gt_rmse_um": 0.0,
+          "ct_mean": 78.76,
+          "air_gap_drop_rate": 0.1331,
+          "laplacian_roughness_vox": 0.0025
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.5821,
+            "ap": 0.3123,
+            "best_f1": 0.4084
+          },
+          "reader_v4": {
+            "roc_auc": 0.5481,
+            "ap": 0.2805,
+            "best_f1": 0.3887
+          },
+          "argus_v3": {
+            "roc_auc": 0.5749,
+            "ap": 0.2977,
+            "best_f1": 0.4092
+          },
+          "public_ens": {
+            "roc_auc": 0.5733,
+            "ap": 0.3043,
+            "best_f1": 0.4016
+          },
+          "gt_rmse_um": 37.63,
+          "ct_mean": 108.36,
+          "air_gap_drop_rate": 0.0185,
+          "laplacian_roughness_vox": 0.415
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.5544,
+            "ap": 0.2739,
+            "best_f1": 0.39
+          },
+          "reader_v4": {
+            "roc_auc": 0.6366,
+            "ap": 0.299,
+            "best_f1": 0.4361
+          },
+          "argus_v3": {
+            "roc_auc": 0.6265,
+            "ap": 0.3456,
+            "best_f1": 0.4091
+          },
+          "public_ens": {
+            "roc_auc": 0.6215,
+            "ap": 0.3315,
+            "best_f1": 0.4056
+          },
+          "gt_rmse_um": 33.43,
+          "ct_mean": 110.81,
+          "air_gap_drop_rate": 0.0046,
+          "laplacian_roughness_vox": 0.4578
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.8834,
+            "ap": 0.756,
+            "best_f1": 0.6855
+          },
+          "reader_v4": {
+            "roc_auc": 0.8969,
+            "ap": 0.7409,
+            "best_f1": 0.6942
+          },
+          "argus_v3": {
+            "roc_auc": 0.8516,
+            "ap": 0.6379,
+            "best_f1": 0.6037
+          },
+          "public_ens": {
+            "roc_auc": 0.8826,
+            "ap": 0.7261,
+            "best_f1": 0.6541
+          },
+          "gt_rmse_um": 14.38,
+          "ct_mean": 77.33,
+          "air_gap_drop_rate": 0.1522,
+          "laplacian_roughness_vox": 0.0097
+        }
+      }
+    },
+    {
+      "uid": "aligned__pherc0139-w029",
+      "title": "PHerc0139 \u00b7 w029",
+      "scroll_id": "PHerc0139",
+      "window_shape_hw": [
+        448,
+        768
+      ],
+      "voxel_size_um": 9.596,
+      "wiggle_amplitude_um": 15.83,
+      "elapsed_sec": 108.4,
+      "off_lamina_wiggle_recovery": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.8186,
+            "ap": 0.7771,
+            "best_f1": 0.7254
+          },
+          "reader_v4": {
+            "roc_auc": 0.8144,
+            "ap": 0.6974,
+            "best_f1": 0.6246
+          },
+          "argus_v3": {
+            "roc_auc": 0.8165,
+            "ap": 0.7854,
+            "best_f1": 0.7334
+          },
+          "public_ens": {
+            "roc_auc": 0.8301,
+            "ap": 0.7803,
+            "best_f1": 0.7001
+          },
+          "gt_rmse_um": 7.95,
+          "ct_mean": 90.64,
+          "air_gap_drop_rate": 0.0679,
+          "laplacian_roughness_vox": 0.0034
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.5344,
+            "ap": 0.4932,
+            "best_f1": 0.4474
+          },
+          "reader_v4": {
+            "roc_auc": 0.5208,
+            "ap": 0.4389,
+            "best_f1": 0.431
+          },
+          "argus_v3": {
+            "roc_auc": 0.5277,
+            "ap": 0.4552,
+            "best_f1": 0.431
+          },
+          "public_ens": {
+            "roc_auc": 0.5335,
+            "ap": 0.4755,
+            "best_f1": 0.4311
+          },
+          "gt_rmse_um": 20.34,
+          "ct_mean": 104.43,
+          "air_gap_drop_rate": 0.0447,
+          "laplacian_roughness_vox": 0.3004
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.4939,
+            "ap": 0.2702,
+            "best_f1": 0.4344
+          },
+          "reader_v4": {
+            "roc_auc": 0.5073,
+            "ap": 0.3256,
+            "best_f1": 0.4348
+          },
+          "argus_v3": {
+            "roc_auc": 0.4846,
+            "ap": 0.263,
+            "best_f1": 0.431
+          },
+          "public_ens": {
+            "roc_auc": 0.491,
+            "ap": 0.2758,
+            "best_f1": 0.4317
+          },
+          "gt_rmse_um": 20.57,
+          "ct_mean": 113.8,
+          "air_gap_drop_rate": 0.0039,
+          "laplacian_roughness_vox": 0.4105
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.9143,
+            "ap": 0.8597,
+            "best_f1": 0.7593
+          },
+          "reader_v4": {
+            "roc_auc": 0.8309,
+            "ap": 0.7185,
+            "best_f1": 0.6374
+          },
+          "argus_v3": {
+            "roc_auc": 0.8942,
+            "ap": 0.8341,
+            "best_f1": 0.7619
+          },
+          "public_ens": {
+            "roc_auc": 0.9123,
+            "ap": 0.8691,
+            "best_f1": 0.7833
+          },
+          "gt_rmse_um": 11.09,
+          "ct_mean": 87.12,
+          "air_gap_drop_rate": 0.0909,
+          "laplacian_roughness_vox": 0.0096
+        }
+      },
+      "raw_unperturbed_mesh": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.846,
+            "ap": 0.7929,
+            "best_f1": 0.7348
+          },
+          "reader_v4": {
+            "roc_auc": 0.8157,
+            "ap": 0.7014,
+            "best_f1": 0.6157
+          },
+          "argus_v3": {
+            "roc_auc": 0.8427,
+            "ap": 0.8026,
+            "best_f1": 0.7521
+          },
+          "public_ens": {
+            "roc_auc": 0.8579,
+            "ap": 0.805,
+            "best_f1": 0.7243
+          },
+          "gt_rmse_um": 0.0,
+          "ct_mean": 92.44,
+          "air_gap_drop_rate": 0.0432,
+          "laplacian_roughness_vox": 0.0015
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.5236,
+            "ap": 0.4811,
+            "best_f1": 0.431
+          },
+          "reader_v4": {
+            "roc_auc": 0.5278,
+            "ap": 0.4343,
+            "best_f1": 0.431
+          },
+          "argus_v3": {
+            "roc_auc": 0.5078,
+            "ap": 0.4634,
+            "best_f1": 0.431
+          },
+          "public_ens": {
+            "roc_auc": 0.518,
+            "ap": 0.4767,
+            "best_f1": 0.431
+          },
+          "gt_rmse_um": 19.28,
+          "ct_mean": 105.11,
+          "air_gap_drop_rate": 0.0285,
+          "laplacian_roughness_vox": 0.2943
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.5992,
+            "ap": 0.3274,
+            "best_f1": 0.4564
+          },
+          "reader_v4": {
+            "roc_auc": 0.6179,
+            "ap": 0.3757,
+            "best_f1": 0.4466
+          },
+          "argus_v3": {
+            "roc_auc": 0.5886,
+            "ap": 0.3169,
+            "best_f1": 0.4463
+          },
+          "public_ens": {
+            "roc_auc": 0.6008,
+            "ap": 0.3312,
+            "best_f1": 0.4477
+          },
+          "gt_rmse_um": 19.97,
+          "ct_mean": 113.75,
+          "air_gap_drop_rate": 0.003,
+          "laplacian_roughness_vox": 0.3958
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.8955,
+            "ap": 0.837,
+            "best_f1": 0.7316
+          },
+          "reader_v4": {
+            "roc_auc": 0.811,
+            "ap": 0.6843,
+            "best_f1": 0.6292
+          },
+          "argus_v3": {
+            "roc_auc": 0.8604,
+            "ap": 0.8094,
+            "best_f1": 0.7576
+          },
+          "public_ens": {
+            "roc_auc": 0.8885,
+            "ap": 0.8368,
+            "best_f1": 0.743
+          },
+          "gt_rmse_um": 10.73,
+          "ct_mean": 88.16,
+          "air_gap_drop_rate": 0.0884,
+          "laplacian_roughness_vox": 0.01
+        }
+      }
+    },
+    {
+      "uid": "aligned__pherc1667-w013",
+      "title": "PHerc1667 \u00b7 w013",
+      "scroll_id": "PHerc1667",
+      "window_shape_hw": [
+        448,
+        768
+      ],
+      "voxel_size_um": 9.596,
+      "wiggle_amplitude_um": 15.83,
+      "elapsed_sec": 95.78,
+      "off_lamina_wiggle_recovery": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.8958,
+            "ap": 0.8769,
+            "best_f1": 0.7869
+          },
+          "reader_v4": {
+            "roc_auc": 0.888,
+            "ap": 0.8468,
+            "best_f1": 0.7544
+          },
+          "argus_v3": {
+            "roc_auc": 0.8875,
+            "ap": 0.8524,
+            "best_f1": 0.7623
+          },
+          "public_ens": {
+            "roc_auc": 0.9,
+            "ap": 0.8732,
+            "best_f1": 0.7732
+          },
+          "gt_rmse_um": 7.95,
+          "ct_mean": 92.03,
+          "air_gap_drop_rate": 0.0522,
+          "laplacian_roughness_vox": 0.0054
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.6152,
+            "ap": 0.402,
+            "best_f1": 0.5628
+          },
+          "reader_v4": {
+            "roc_auc": 0.5735,
+            "ap": 0.3611,
+            "best_f1": 0.5489
+          },
+          "argus_v3": {
+            "roc_auc": 0.5982,
+            "ap": 0.4197,
+            "best_f1": 0.5492
+          },
+          "public_ens": {
+            "roc_auc": 0.5969,
+            "ap": 0.3891,
+            "best_f1": 0.5523
+          },
+          "gt_rmse_um": 24.31,
+          "ct_mean": 116.88,
+          "air_gap_drop_rate": 0.0046,
+          "laplacian_roughness_vox": 0.4257
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.6635,
+            "ap": 0.4616,
+            "best_f1": 0.5675
+          },
+          "reader_v4": {
+            "roc_auc": 0.6359,
+            "ap": 0.4185,
+            "best_f1": 0.5529
+          },
+          "argus_v3": {
+            "roc_auc": 0.6046,
+            "ap": 0.4295,
+            "best_f1": 0.5425
+          },
+          "public_ens": {
+            "roc_auc": 0.6354,
+            "ap": 0.4434,
+            "best_f1": 0.5526
+          },
+          "gt_rmse_um": 21.47,
+          "ct_mean": 115.09,
+          "air_gap_drop_rate": 0.0018,
+          "laplacian_roughness_vox": 0.4154
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.8747,
+            "ap": 0.8366,
+            "best_f1": 0.745
+          },
+          "reader_v4": {
+            "roc_auc": 0.8676,
+            "ap": 0.808,
+            "best_f1": 0.71
+          },
+          "argus_v3": {
+            "roc_auc": 0.8782,
+            "ap": 0.8327,
+            "best_f1": 0.7559
+          },
+          "public_ens": {
+            "roc_auc": 0.8858,
+            "ap": 0.8497,
+            "best_f1": 0.7448
+          },
+          "gt_rmse_um": 18.13,
+          "ct_mean": 83.89,
+          "air_gap_drop_rate": 0.1026,
+          "laplacian_roughness_vox": 0.0125
+        }
+      },
+      "raw_unperturbed_mesh": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.8859,
+            "ap": 0.8591,
+            "best_f1": 0.7582
+          },
+          "reader_v4": {
+            "roc_auc": 0.8906,
+            "ap": 0.8466,
+            "best_f1": 0.7554
+          },
+          "argus_v3": {
+            "roc_auc": 0.8833,
+            "ap": 0.8471,
+            "best_f1": 0.7737
+          },
+          "public_ens": {
+            "roc_auc": 0.8953,
+            "ap": 0.8683,
+            "best_f1": 0.7665
+          },
+          "gt_rmse_um": 0.0,
+          "ct_mean": 93.56,
+          "air_gap_drop_rate": 0.0436,
+          "laplacian_roughness_vox": 0.0033
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.6695,
+            "ap": 0.4834,
+            "best_f1": 0.5777
+          },
+          "reader_v4": {
+            "roc_auc": 0.6343,
+            "ap": 0.4023,
+            "best_f1": 0.586
+          },
+          "argus_v3": {
+            "roc_auc": 0.6287,
+            "ap": 0.4324,
+            "best_f1": 0.5591
+          },
+          "public_ens": {
+            "roc_auc": 0.6467,
+            "ap": 0.4365,
+            "best_f1": 0.5743
+          },
+          "gt_rmse_um": 23.85,
+          "ct_mean": 117.03,
+          "air_gap_drop_rate": 0.0039,
+          "laplacian_roughness_vox": 0.4186
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.5858,
+            "ap": 0.3897,
+            "best_f1": 0.5584
+          },
+          "reader_v4": {
+            "roc_auc": 0.6148,
+            "ap": 0.4269,
+            "best_f1": 0.5394
+          },
+          "argus_v3": {
+            "roc_auc": 0.5802,
+            "ap": 0.3888,
+            "best_f1": 0.5409
+          },
+          "public_ens": {
+            "roc_auc": 0.5932,
+            "ap": 0.3948,
+            "best_f1": 0.5525
+          },
+          "gt_rmse_um": 20.96,
+          "ct_mean": 115.23,
+          "air_gap_drop_rate": 0.0015,
+          "laplacian_roughness_vox": 0.4053
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.8532,
+            "ap": 0.7724,
+            "best_f1": 0.7204
+          },
+          "reader_v4": {
+            "roc_auc": 0.8676,
+            "ap": 0.8026,
+            "best_f1": 0.7203
+          },
+          "argus_v3": {
+            "roc_auc": 0.8716,
+            "ap": 0.7895,
+            "best_f1": 0.736
+          },
+          "public_ens": {
+            "roc_auc": 0.8783,
+            "ap": 0.831,
+            "best_f1": 0.7316
+          },
+          "gt_rmse_um": 18.25,
+          "ct_mean": 83.35,
+          "air_gap_drop_rate": 0.1079,
+          "laplacian_roughness_vox": 0.0115
+        }
+      }
+    },
+    {
+      "uid": "aligned__pherc1667-w028",
+      "title": "PHerc1667 \u00b7 w028",
+      "scroll_id": "PHerc1667",
+      "window_shape_hw": [
+        448,
+        768
+      ],
+      "voxel_size_um": 9.596,
+      "wiggle_amplitude_um": 15.83,
+      "elapsed_sec": 107.72,
+      "off_lamina_wiggle_recovery": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.875,
+            "ap": 0.8389,
+            "best_f1": 0.7301
+          },
+          "reader_v4": {
+            "roc_auc": 0.8063,
+            "ap": 0.7036,
+            "best_f1": 0.6499
+          },
+          "argus_v3": {
+            "roc_auc": 0.8391,
+            "ap": 0.7709,
+            "best_f1": 0.692
+          },
+          "public_ens": {
+            "roc_auc": 0.8574,
+            "ap": 0.8102,
+            "best_f1": 0.7154
+          },
+          "gt_rmse_um": 7.95,
+          "ct_mean": 86.07,
+          "air_gap_drop_rate": 0.129,
+          "laplacian_roughness_vox": 0.0051
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.6891,
+            "ap": 0.5159,
+            "best_f1": 0.5675
+          },
+          "reader_v4": {
+            "roc_auc": 0.6775,
+            "ap": 0.4801,
+            "best_f1": 0.5546
+          },
+          "argus_v3": {
+            "roc_auc": 0.7423,
+            "ap": 0.5859,
+            "best_f1": 0.5992
+          },
+          "public_ens": {
+            "roc_auc": 0.7289,
+            "ap": 0.5555,
+            "best_f1": 0.5941
+          },
+          "gt_rmse_um": 30.84,
+          "ct_mean": 113.32,
+          "air_gap_drop_rate": 0.0448,
+          "laplacian_roughness_vox": 0.4515
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.654,
+            "ap": 0.407,
+            "best_f1": 0.5389
+          },
+          "reader_v4": {
+            "roc_auc": 0.7409,
+            "ap": 0.5792,
+            "best_f1": 0.5854
+          },
+          "argus_v3": {
+            "roc_auc": 0.7311,
+            "ap": 0.4862,
+            "best_f1": 0.5919
+          },
+          "public_ens": {
+            "roc_auc": 0.7302,
+            "ap": 0.478,
+            "best_f1": 0.5876
+          },
+          "gt_rmse_um": 26.57,
+          "ct_mean": 118.3,
+          "air_gap_drop_rate": 0.006,
+          "laplacian_roughness_vox": 0.4513
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.8452,
+            "ap": 0.7887,
+            "best_f1": 0.7059
+          },
+          "reader_v4": {
+            "roc_auc": 0.8077,
+            "ap": 0.7182,
+            "best_f1": 0.6531
+          },
+          "argus_v3": {
+            "roc_auc": 0.826,
+            "ap": 0.7305,
+            "best_f1": 0.6835
+          },
+          "public_ens": {
+            "roc_auc": 0.8447,
+            "ap": 0.791,
+            "best_f1": 0.7087
+          },
+          "gt_rmse_um": 16.71,
+          "ct_mean": 90.81,
+          "air_gap_drop_rate": 0.0916,
+          "laplacian_roughness_vox": 0.0131
+        }
+      },
+      "raw_unperturbed_mesh": {
+        "input_mesh": {
+          "reader_v3": {
+            "roc_auc": 0.8637,
+            "ap": 0.7965,
+            "best_f1": 0.7078
+          },
+          "reader_v4": {
+            "roc_auc": 0.8043,
+            "ap": 0.6833,
+            "best_f1": 0.6427
+          },
+          "argus_v3": {
+            "roc_auc": 0.8201,
+            "ap": 0.6676,
+            "best_f1": 0.6592
+          },
+          "public_ens": {
+            "roc_auc": 0.8507,
+            "ap": 0.7813,
+            "best_f1": 0.6981
+          },
+          "gt_rmse_um": 0.0,
+          "ct_mean": 87.38,
+          "air_gap_drop_rate": 0.1193,
+          "laplacian_roughness_vox": 0.0031
+        },
+        "official_lasagna_default": {
+          "reader_v3": {
+            "roc_auc": 0.7375,
+            "ap": 0.5962,
+            "best_f1": 0.5728
+          },
+          "reader_v4": {
+            "roc_auc": 0.695,
+            "ap": 0.5358,
+            "best_f1": 0.5478
+          },
+          "argus_v3": {
+            "roc_auc": 0.7651,
+            "ap": 0.6229,
+            "best_f1": 0.6016
+          },
+          "public_ens": {
+            "roc_auc": 0.7578,
+            "ap": 0.6109,
+            "best_f1": 0.5901
+          },
+          "gt_rmse_um": 30.33,
+          "ct_mean": 113.27,
+          "air_gap_drop_rate": 0.044,
+          "laplacian_roughness_vox": 0.4441
+        },
+        "official_lasagna_snap": {
+          "reader_v3": {
+            "roc_auc": 0.6638,
+            "ap": 0.4004,
+            "best_f1": 0.5711
+          },
+          "reader_v4": {
+            "roc_auc": 0.6926,
+            "ap": 0.4667,
+            "best_f1": 0.5724
+          },
+          "argus_v3": {
+            "roc_auc": 0.6527,
+            "ap": 0.3867,
+            "best_f1": 0.5753
+          },
+          "public_ens": {
+            "roc_auc": 0.6675,
+            "ap": 0.3995,
+            "best_f1": 0.5827
+          },
+          "gt_rmse_um": 26.31,
+          "ct_mean": 118.31,
+          "air_gap_drop_rate": 0.0059,
+          "laplacian_roughness_vox": 0.4416
+        },
+        "vc_cycle_sheet_ours": {
+          "reader_v3": {
+            "roc_auc": 0.8707,
+            "ap": 0.8175,
+            "best_f1": 0.7328
+          },
+          "reader_v4": {
+            "roc_auc": 0.8251,
+            "ap": 0.7496,
+            "best_f1": 0.6708
+          },
+          "argus_v3": {
+            "roc_auc": 0.8449,
+            "ap": 0.7609,
+            "best_f1": 0.6935
+          },
+          "public_ens": {
+            "roc_auc": 0.8642,
+            "ap": 0.812,
+            "best_f1": 0.7288
+          },
+          "gt_rmse_um": 16.53,
+          "ct_mean": 90.8,
+          "air_gap_drop_rate": 0.0923,
+          "laplacian_roughness_vox": 0.0122
+        }
+      }
+    }
+  ],
+  "mode2_dual_official_lasagna_summary": {
+    "lasagna_version": "0.2.0rc7",
+    "aggregate_mode2_9segments_ct_independent": {
+      "mean_ct_orig": 80.05,
+      "mean_ct_official_lasagna": 107.92,
+      "mean_ct_vc_cycle_sheet": 78.87,
+      "mean_otsu_airgap_dropout_orig": 0.3633,
+      "mean_otsu_airgap_dropout_official_lasagna": 0.1327,
+      "mean_otsu_airgap_dropout_vc_cycle_sheet": 0.3805,
+      "mean_roughness_um_official_lasagna": 37.813,
+      "mean_roughness_um_vc_cycle_sheet": 1.893
+    },
+    "aggregate_mode2_gt_wiggle_um": {
+      "mean_rmse_before_um": 10.36,
+      "mean_rmse_official_lasagna_um": 25.9,
+      "mean_rmse_vc_cycle_sheet_um": 6.69
+    },
+    "mode2_9segments_lasagna_vs_ours": [
+      {
+        "segment_id": "pherc0139-w016",
+        "scroll_id": "PHerc0139",
+        "lasagna_placed_frac": 0.9081,
+        "otsu_ct_paper_threshold": 75.0,
+        "original_mesh": {
+          "mean_ct_intensity": 90.5,
+          "ct_otsu_airgap_dropout_frac": 0.243,
+          "ct_fiber_highfreq_sharpness": 10.979
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 117.11,
+          "ct_otsu_airgap_dropout_frac": 0.0374,
+          "ct_fiber_highfreq_sharpness": 6.898,
+          "normal_roughness_um": 37.788
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 88.42,
+          "ct_otsu_airgap_dropout_frac": 0.2756,
+          "ct_fiber_highfreq_sharpness": 11.876,
+          "normal_roughness_um": 1.262
+        }
+      },
+      {
+        "segment_id": "pherc0139-w017",
+        "scroll_id": "PHerc0139",
+        "lasagna_placed_frac": 0.9022,
+        "otsu_ct_paper_threshold": 77.0,
+        "original_mesh": {
+          "mean_ct_intensity": 95.31,
+          "ct_otsu_airgap_dropout_frac": 0.2142,
+          "ct_fiber_highfreq_sharpness": 10.986
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 121.67,
+          "ct_otsu_airgap_dropout_frac": 0.0332,
+          "ct_fiber_highfreq_sharpness": 7.599,
+          "normal_roughness_um": 39.264
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 93.05,
+          "ct_otsu_airgap_dropout_frac": 0.248,
+          "ct_fiber_highfreq_sharpness": 11.896,
+          "normal_roughness_um": 1.298
+        }
+      },
+      {
+        "segment_id": "pherc0139-w029",
+        "scroll_id": "PHerc0139",
+        "lasagna_placed_frac": 0.9081,
+        "otsu_ct_paper_threshold": 72.0,
+        "original_mesh": {
+          "mean_ct_intensity": 89.98,
+          "ct_otsu_airgap_dropout_frac": 0.2403,
+          "ct_fiber_highfreq_sharpness": 11.641
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 116.82,
+          "ct_otsu_airgap_dropout_frac": 0.0396,
+          "ct_fiber_highfreq_sharpness": 7.656,
+          "normal_roughness_um": 38.28
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 87.37,
+          "ct_otsu_airgap_dropout_frac": 0.276,
+          "ct_fiber_highfreq_sharpness": 12.824,
+          "normal_roughness_um": 2.019
+        }
+      },
+      {
+        "segment_id": "pherc1667-w013",
+        "scroll_id": "PHerc1667",
+        "lasagna_placed_frac": 0.897,
+        "otsu_ct_paper_threshold": 77.0,
+        "original_mesh": {
+          "mean_ct_intensity": 86.86,
+          "ct_otsu_airgap_dropout_frac": 0.3454,
+          "ct_fiber_highfreq_sharpness": 13.481
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 121.86,
+          "ct_otsu_airgap_dropout_frac": 0.0645,
+          "ct_fiber_highfreq_sharpness": 8.66,
+          "normal_roughness_um": 37.913
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 82.34,
+          "ct_otsu_airgap_dropout_frac": 0.408,
+          "ct_fiber_highfreq_sharpness": 14.138,
+          "normal_roughness_um": 1.775
+        }
+      },
+      {
+        "segment_id": "pherc1667-w028",
+        "scroll_id": "PHerc1667",
+        "lasagna_placed_frac": 0.7449,
+        "otsu_ct_paper_threshold": 72.0,
+        "original_mesh": {
+          "mean_ct_intensity": 69.56,
+          "ct_otsu_airgap_dropout_frac": 0.5025,
+          "ct_fiber_highfreq_sharpness": 12.535
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 102.07,
+          "ct_otsu_airgap_dropout_frac": 0.222,
+          "ct_fiber_highfreq_sharpness": 9.405,
+          "normal_roughness_um": 40.537
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 70.65,
+          "ct_otsu_airgap_dropout_frac": 0.4894,
+          "ct_fiber_highfreq_sharpness": 12.659,
+          "normal_roughness_um": 2.198
+        }
+      },
+      {
+        "segment_id": "pherc1667-w031",
+        "scroll_id": "PHerc1667",
+        "lasagna_placed_frac": 0.3842,
+        "otsu_ct_paper_threshold": 61.0,
+        "original_mesh": {
+          "mean_ct_intensity": 42.19,
+          "ct_otsu_airgap_dropout_frac": 0.6922,
+          "ct_fiber_highfreq_sharpness": 7.556
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 58.84,
+          "ct_otsu_airgap_dropout_frac": 0.5823,
+          "ct_fiber_highfreq_sharpness": 5.975,
+          "normal_roughness_um": 27.036
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 41.84,
+          "ct_otsu_airgap_dropout_frac": 0.6987,
+          "ct_fiber_highfreq_sharpness": 7.861,
+          "normal_roughness_um": 1.79
+        }
+      },
+      {
+        "segment_id": "phercparis4-w01",
+        "scroll_id": "PHercParis4",
+        "lasagna_placed_frac": 0.8963,
+        "otsu_ct_paper_threshold": 74.0,
+        "original_mesh": {
+          "mean_ct_intensity": 84.53,
+          "ct_otsu_airgap_dropout_frac": 0.2972,
+          "ct_fiber_highfreq_sharpness": 11.485
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 112.53,
+          "ct_otsu_airgap_dropout_frac": 0.0515,
+          "ct_fiber_highfreq_sharpness": 7.786,
+          "normal_roughness_um": 38.265
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 81.05,
+          "ct_otsu_airgap_dropout_frac": 0.3535,
+          "ct_fiber_highfreq_sharpness": 12.487,
+          "normal_roughness_um": 1.697
+        }
+      },
+      {
+        "segment_id": "phercparis4-w03",
+        "scroll_id": "PHercParis4",
+        "lasagna_placed_frac": 0.8888,
+        "otsu_ct_paper_threshold": 77.0,
+        "original_mesh": {
+          "mean_ct_intensity": 82.22,
+          "ct_otsu_airgap_dropout_frac": 0.3889,
+          "ct_fiber_highfreq_sharpness": 12.325
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 115.29,
+          "ct_otsu_airgap_dropout_frac": 0.0633,
+          "ct_fiber_highfreq_sharpness": 7.479,
+          "normal_roughness_um": 41.152
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 85.59,
+          "ct_otsu_airgap_dropout_frac": 0.3371,
+          "ct_fiber_highfreq_sharpness": 12.379,
+          "normal_roughness_um": 2.772
+        }
+      },
+      {
+        "segment_id": "phercparis4-w06",
+        "scroll_id": "PHercParis4",
+        "lasagna_placed_frac": 0.8427,
+        "otsu_ct_paper_threshold": 72.0,
+        "original_mesh": {
+          "mean_ct_intensity": 79.28,
+          "ct_otsu_airgap_dropout_frac": 0.3456,
+          "ct_fiber_highfreq_sharpness": 10.786
+        },
+        "official_lasagna_ct_snap": {
+          "mean_ct_intensity": 105.1,
+          "ct_otsu_airgap_dropout_frac": 0.1001,
+          "ct_fiber_highfreq_sharpness": 7.612,
+          "normal_roughness_um": 40.08
+        },
+        "vc_cycle_sheet_ours": {
+          "mean_ct_intensity": 79.5,
+          "ct_otsu_airgap_dropout_frac": 0.3382,
+          "ct_fiber_highfreq_sharpness": 10.982,
+          "normal_roughness_um": 2.223
+        }
+      }
+    ],
+    "mode2_gt_wiggle_lasagna_vs_ours": [
+      {
+        "segment_id": "pherc0139-w016",
+        "scroll_id": "PHerc0139",
+        "wiggle_rmse_before_um": 10.36,
+        "wiggle_rmse_lasagna_um": 22.91,
+        "wiggle_rmse_vc_cycle_sheet_um": 5.25,
+        "lasagna_placed_frac": 0.8959,
+        "lasagna_error_reduction_pct": -121.26,
+        "vc_cycle_sheet_error_reduction_pct": 49.3
+      },
+      {
+        "segment_id": "pherc1667-w028",
+        "scroll_id": "PHerc1667",
+        "wiggle_rmse_before_um": 10.36,
+        "wiggle_rmse_lasagna_um": 27.83,
+        "wiggle_rmse_vc_cycle_sheet_um": 9.23,
+        "lasagna_placed_frac": 0.7731,
+        "lasagna_error_reduction_pct": -168.7,
+        "vc_cycle_sheet_error_reduction_pct": 10.87
+      },
+      {
+        "segment_id": "phercparis4-w01",
+        "scroll_id": "PHercParis4",
+        "wiggle_rmse_before_um": 10.36,
+        "wiggle_rmse_lasagna_um": 26.95,
+        "wiggle_rmse_vc_cycle_sheet_um": 5.59,
+        "lasagna_placed_frac": 0.8932,
+        "lasagna_error_reduction_pct": -160.1,
+        "vc_cycle_sheet_error_reduction_pct": 46.04
+      }
+    ]
+  },
+  "mode2_rendered_ink_panels": [
+    "mode2_ink_phercparis4-w01.png",
+    "mode2_ink_phercparis4-w06.png",
+    "mode2_ink_pherc0139-w016.png",
+    "mode2_ink_pherc0139-w029.png",
+    "mode2_ink_pherc1667-w013.png",
+    "mode2_ink_pherc1667-w028.png"
+  ],
+  "live_public_quickstart_verification": {
+    "status": "ok",
+    "version": "3.2.0",
+    "mode": "smoke",
+    "mode1_tifxyz": "PHerc0172_sheet.tifxyz",
+    "mode2_ridge_lock_before": 0.7696,
+    "mode2_ridge_lock_after": 0.7878,
+    "batch_vc3d_segments_processed": 1
+  },
+  "community_benchmarks": {
+    "layerslip_20": {
+      "trace": {
+        "650": {
+          "F3": 0.42984,
+          "F5": 0.53671,
+          "F6": 0.57295,
+          "F10": 0.66363,
+          "P6": 0.56217,
+          "R6": 0.58912
+        },
+        "1450": {
+          "F3": 0.26965,
+          "F5": 0.34442,
+          "F6": 0.37089,
+          "F10": 0.43532,
+          "P6": 0.43729,
+          "R6": 0.33085
+        }
+      },
+      "repair": {
+        "650": {
+          "F3": 0.45141,
+          "F5": 0.56657,
+          "F6": 0.60557,
+          "F10": 0.70096,
+          "P6": 0.59473,
+          "R6": 0.622
+        },
+        "1450": {
+          "F3": 0.2978,
+          "F5": 0.38198,
+          "F6": 0.41139,
+          "F10": 0.48219,
+          "P6": 0.48687,
+          "R6": 0.36557
+        }
+      },
+      "vc_cycle_sheet": {
+        "650": {
+          "F3": 0.4539,
+          "F5": 0.57459,
+          "F6": 0.6159,
+          "F10": 0.71043,
+          "P6": 0.62097,
+          "R6": 0.61428
+        },
+        "1450": {
+          "F3": 0.30525,
+          "F5": 0.39135,
+          "F6": 0.42185,
+          "F10": 0.49087,
+          "P6": 0.52443,
+          "R6": 0.36129
+        }
+      },
+      "vc_cycle_sheet_full": {
+        "650": {
+          "F3": 0.44556,
+          "F5": 0.56516,
+          "F6": 0.60556,
+          "F10": 0.70025,
+          "P6": 0.59379,
+          "R6": 0.62295
+        },
+        "1450": {
+          "F3": 0.29723,
+          "F5": 0.38225,
+          "F6": 0.41215,
+          "F10": 0.48148,
+          "P6": 0.48714,
+          "R6": 0.36658
+        }
+      }
+    },
+    "switchbench_natural_v1_rows": [
+      {
+        "name": "vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, high-recall)",
+        "tool": "vc-cycle-sheet@3.3.0",
+        "mode": "high-recall",
+        "notes": "sensitive 0.58-wrap plateau crossing gate for gradual drift audit",
+        "recall": {
+          "hits": 108,
+          "events": 213,
+          "recall": 0.5070422535211268,
+          "wilson95": [
+            0.4403741529209519,
+            0.5734608397797782
+          ],
+          "bootstrap95": [
+            0.43126495706442686,
+            0.5802159819685844
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 239,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 1.456073212666906,
+          "bootstrap95": [
+            0.5371373194556952,
+            2.8123913676895103
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 108,
+            "events": 213,
+            "recall": 0.5070422535211268
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 59,
+            "events": 89,
+            "recall": 0.6629213483146067,
+            "wilson95": [
+              0.6629213483146067,
+              0.5597888036006071,
+              0.7525716479516251
+            ]
+          },
+          "gradual": {
+            "hits": 48,
+            "events": 122,
+            "recall": 0.39344262295081966,
+            "wilson95": [
+              0.39344262295081966,
+              0.31128161661288445,
+              0.48210920828969206
+            ]
+          }
+        },
+        "alarms_sha256": "3b45c2172163de643cf44e00adf7878843214639cb9e11c3b2e85faec6c7eb84"
+      },
+      {
+        "name": "vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, default)",
+        "tool": "vc-cycle-sheet@3.3.0",
+        "mode": "default",
+        "notes": "4x sub-grid surface_m7 + Weingarten curvature-decoupled normal drift + plateau-verified wrap crossings",
+        "recall": {
+          "hits": 81,
+          "events": 213,
+          "recall": 0.38028169014084506,
+          "wilson95": [
+            0.31775373792441497,
+            0.4470513861631711
+          ],
+          "bootstrap95": [
+            0.306527004391326,
+            0.4527386651647423
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 133,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.8102834196012489,
+          "bootstrap95": [
+            0.2186706813891024,
+            1.6892821213757385
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 81,
+            "events": 213,
+            "recall": 0.38028169014084506
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 50,
+            "events": 89,
+            "recall": 0.5617977528089888,
+            "wilson95": [
+              0.5617977528089888,
+              0.4582820759233694,
+              0.6601994746654086
+            ]
+          },
+          "gradual": {
+            "hits": 30,
+            "events": 122,
+            "recall": 0.2459016393442623,
+            "wilson95": [
+              0.2459016393442623,
+              0.17802260046572874,
+              0.3292939819942614
+            ]
+          }
+        },
+        "alarms_sha256": "e8593782aa2ff4dd8d78023a3f0ca95bc5f546fb96668831a2dc23f4b2372625"
+      },
+      {
+        "name": "OneSheet [tuned: cutoff 19 chosen after aggregate scores]",
+        "tool": "onesheet@v0.11.0",
+        "mode": "tuned",
+        "notes": "submitted 2026-12-21 by lazyyboyyy; author-declared post-hoc threshold (v0 clean runs); rescored independently 2026-12-22",
+        "recall": {
+          "hits": 76,
+          "events": 213,
+          "recall": 0.3568075117370892,
+          "wilson95": [
+            0.29553143652344943,
+            0.4231570452283691
+          ],
+          "bootstrap95": [
+            0.28887596899224804,
+            0.4246660958904109
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 58,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.3533566792246048,
+          "bootstrap95": [
+            0.14529583512524302,
+            0.6444046677435955
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 76,
+            "events": 213,
+            "recall": 0.3568075117370892
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 59,
+            "events": 89,
+            "recall": 0.6629213483146067,
+            "wilson95": [
+              0.6629213483146067,
+              0.5597888036006071,
+              0.7525716479516251
+            ]
+          },
+          "gradual": {
+            "hits": 17,
+            "events": 122,
+            "recall": 0.13934426229508196,
+            "wilson95": [
+              0.13934426229508196,
+              0.08885464521670264,
+              0.211852762145864
+            ]
+          }
+        },
+        "alarms_sha256": "38cbf7ae1cb7152fec5d315d36eafb97c239864c947ad7282742b277747b2160"
+      },
+      {
+        "name": "sheet-guard, CT + geometry [tuned: thresholds set on v0 patches]",
+        "tool": "sheet-guard@9990d5c",
+        "mode": "tuned",
+        "notes": "author default CT mode; submitted 2026-12-22 by archie; author-declared freeze on v0 (part of the scored corpus); rescored independently 2026-12-22",
+        "recall": {
+          "hits": 65,
+          "events": 213,
+          "recall": 0.3051643192488263,
+          "wilson95": [
+            0.24722949085950152,
+            0.37000237775362865
+          ],
+          "bootstrap95": [
+            0.24255641261800598,
+            0.37383282815525803
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 63,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.3838184619163811,
+          "bootstrap95": [
+            0.19713306537233666,
+            0.6066223191449451
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 65,
+            "events": 213,
+            "recall": 0.3051643192488263
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 43,
+            "events": 89,
+            "recall": 0.48314606741573035,
+            "wilson95": [
+              0.48314606741573035,
+              0.38219270234386304,
+              0.5854941474955613
+            ]
+          },
+          "gradual": {
+            "hits": 22,
+            "events": 122,
+            "recall": 0.18032786885245902,
+            "wilson95": [
+              0.18032786885245902,
+              0.1222092022264004,
+              0.2579632724813291
+            ]
+          }
+        },
+        "alarms_sha256": "36220560e095025d26ea4d846ede5e846939a1a1ce2599f6df5f300955ca21d4"
+      },
+      {
+        "name": "sheet-guard, CT only [tuned: thresholds set on v0 patches]",
+        "tool": "sheet-guard@9990d5c",
+        "mode": "tuned",
+        "notes": "--pure-ct-only; submitted 2026-12-22 by archie; author-declared freeze on v0 (part of the scored corpus); rescored independently 2026-12-22",
+        "recall": {
+          "hits": 59,
+          "events": 213,
+          "recall": 0.27699530516431925,
+          "wilson95": [
+            0.22125109949423383,
+            0.3406407983159754
+          ],
+          "bootstrap95": [
+            0.21494529291087303,
+            0.3424689244038559
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 49,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.2985254703794075,
+          "bootstrap95": [
+            0.13823475752200887,
+            0.482731383436002
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 59,
+            "events": 213,
+            "recall": 0.27699530516431925
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 40,
+            "events": 89,
+            "recall": 0.449438202247191,
+            "wilson95": [
+              0.449438202247191,
+              0.35032388104201406,
+              0.5527366684762587
+            ]
+          },
+          "gradual": {
+            "hits": 19,
+            "events": 122,
+            "recall": 0.1557377049180328,
+            "wilson95": [
+              0.1557377049180328,
+              0.10202734884743364,
+              0.2304660854531982
+            ]
+          }
+        },
+        "alarms_sha256": "d61848e8eb9eb69bf008ce6ae0963e3c52e48f0002c24559713ae9f1768efc54"
+      },
+      {
+        "name": "sheet-guard, geometry only [tuned: thresholds set on v0 patches]",
+        "tool": "sheet-guard@9990d5c",
+        "mode": "tuned",
+        "notes": "no CT; alarms also regenerated from the released code, identical; submitted 2026-12-22 by archie; author-declared freeze on v0 (part of the scored corpus); rescored independently 2026-12-22",
+        "recall": {
+          "hits": 47,
+          "events": 213,
+          "recall": 0.22065727699530516,
+          "wilson95": [
+            0.17018950435879474,
+            0.2810224518455724
+          ],
+          "bootstrap95": [
+            0.16354915528396835,
+            0.2757131731197151
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 80,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.48738852306842045,
+          "bootstrap95": [
+            0.23419854643835833,
+            0.8257558303677986
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 47,
+            "events": 213,
+            "recall": 0.22065727699530516
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 36,
+            "events": 89,
+            "recall": 0.4044943820224719,
+            "wilson95": [
+              0.4044943820224719,
+              0.3085343968169969,
+              0.5083577522730738
+            ]
+          },
+          "gradual": {
+            "hits": 11,
+            "events": 122,
+            "recall": 0.09016393442622951,
+            "wilson95": [
+              0.09016393442622951,
+              0.05109254384260639,
+              0.15425678270576482
+            ]
+          }
+        },
+        "alarms_sha256": "47349fa2aa561b230f9f5879b344ad9ea5530c65d5a53b355dc075c42b569105"
+      },
+      {
+        "name": "tifxyz-doctor (any cue)",
+        "tool": "tifxyz-doctor@5ca0444",
+        "mode": "default",
+        "notes": "any review cue, uncapped union",
+        "recall": {
+          "hits": 25,
+          "events": 213,
+          "recall": 0.11737089201877934,
+          "wilson95": [
+            0.08077672149795292,
+            0.16752200842903742
+          ],
+          "bootstrap95": [
+            0.07476286790347328,
+            0.16433748119786673
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 71,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.43255731422322313,
+          "bootstrap95": [
+            0.14619681929561607,
+            0.8358537832284605
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 25,
+            "events": 213,
+            "recall": 0.11737089201877934
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 23,
+            "events": 89,
+            "recall": 0.25842696629213485,
+            "wilson95": [
+              0.25842696629213485,
+              0.1788154348613038,
+              0.3580294128371103
+            ]
+          },
+          "gradual": {
+            "hits": 2,
+            "events": 122,
+            "recall": 0.01639344262295082,
+            "wilson95": [
+              0.01639344262295082,
+              0.004507246613595466,
+              0.05780495871348255
+            ]
+          }
+        },
+        "alarms_sha256": "4c10a8f6dba09a117c6aec08e363ab662451573d4d1c6f3f06ab6f801d9aac6c"
+      },
+      {
+        "name": "tifxyz-doctor (coherent-normal-step)",
+        "tool": "tifxyz-doctor@5ca0444",
+        "mode": "default",
+        "notes": "C1 detector: coherent-normal-step, uncapped union (API mask + CLI examples)",
+        "recall": {
+          "hits": 24,
+          "events": 213,
+          "recall": 0.11267605633802817,
+          "wilson95": [
+            0.0768963761734975,
+            0.16217902528633937
+          ],
+          "bootstrap95": [
+            0.07142010832769126,
+            0.15859751327761534
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 70,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.42646495768486786,
+          "bootstrap95": [
+            0.1448535786954164,
+            0.825909951303734
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 24,
+            "events": 213,
+            "recall": 0.11267605633802817
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 22,
+            "events": 89,
+            "recall": 0.24719101123595505,
+            "wilson95": [
+              0.24719101123595505,
+              0.16928236444786654,
+              0.3460203831434971
+            ]
+          },
+          "gradual": {
+            "hits": 2,
+            "events": 122,
+            "recall": 0.01639344262295082,
+            "wilson95": [
+              0.01639344262295082,
+              0.004507246613595466,
+              0.05780495871348255
+            ]
+          }
+        },
+        "alarms_sha256": "283d385b1220d4771397ecc276c73c65f989842c71fc0d4f8f751fc8d2b68f38"
+      },
+      {
+        "name": "windcheck [author-intended: patch mode, no cell floor]",
+        "tool": "windcheck@2b0fb2f",
+        "mode": "author-intended",
+        "notes": "bench/patch_audit.py audit_one, no cell floor",
+        "recall": {
+          "hits": 1,
+          "events": 213,
+          "recall": 0.004694835680751174,
+          "wilson95": [
+            0.0008292350759758448,
+            0.026109611639330656
+          ],
+          "bootstrap95": [
+            0.0,
+            0.014423076923076924
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 0,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.0,
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            237,
+            237
+          ],
+          "events": [
+            213,
+            213
+          ],
+          "negative_mm": [
+            16414.009812202657,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 1,
+            "events": 213,
+            "recall": 0.004694835680751174
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 1,
+            "events": 89,
+            "recall": 0.011235955056179775,
+            "wilson95": [
+              0.011235955056179775,
+              0.001986183228256385,
+              0.060932462115046646
+            ]
+          },
+          "gradual": {
+            "hits": 0,
+            "events": 122,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              0.0,
+              0.030526178389012868
+            ]
+          }
+        },
+        "alarms_sha256": "7fadfbead6ede7a10c458e9233b6e1f181629b953ce4f84b7bf82db1f9d66ed7"
+      },
+      {
+        "name": "seamcheck [secondary, added after freeze]",
+        "tool": "seamcheck@6d6bc2d",
+        "mode": "author-intended",
+        "notes": "C2 only; added after the freeze",
+        "recall": {
+          "hits": 0,
+          "events": 213,
+          "recall": 0.0,
+          "wilson95": [
+            0.0,
+            0.017715518248153008
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 0,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.0,
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            236,
+            237
+          ],
+          "events": [
+            210,
+            213
+          ],
+          "negative_mm": [
+            15991.717345838566,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 0,
+            "events": 210,
+            "recall": 0.0
+          },
+          "limited_scope": false
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 0,
+            "events": 89,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              3.469446951953614e-18,
+              0.04137654523625252
+            ]
+          },
+          "gradual": {
+            "hits": 0,
+            "events": 122,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              0.0,
+              0.030526178389012868
+            ]
+          }
+        },
+        "alarms_sha256": "f4bc4286ebdc388d5dc581dd8ea5ba6ba95e7c076997301e0105f16be235111e"
+      },
+      {
+        "name": "windcheck",
+        "tool": "windcheck@2b0fb2f",
+        "mode": "default",
+        "notes": "refuses <5,000 valid cells (no verdict)",
+        "recall": {
+          "hits": 0,
+          "events": 213,
+          "recall": 0.0,
+          "wilson95": [
+            0.0,
+            0.017715518248153008
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 0,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.0,
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            28,
+            237
+          ],
+          "events": [
+            24,
+            213
+          ],
+          "negative_mm": [
+            7761.929153062776,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 0,
+            "events": 24,
+            "recall": 0.0
+          },
+          "limited_scope": true
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 0,
+            "events": 89,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              3.469446951953614e-18,
+              0.04137654523625252
+            ]
+          },
+          "gradual": {
+            "hits": 0,
+            "events": 122,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              0.0,
+              0.030526178389012868
+            ]
+          }
+        },
+        "alarms_sha256": "b41c26ca7b467827a526d0641b736e960e8a32668dba0ec3702c4b7139f557c4"
+      },
+      {
+        "name": "windaudit",
+        "tool": "windaudit@aba5633",
+        "mode": "default",
+        "notes": "WIDE_ATTACHMENT_GAP=1, tolerance 2.5 vx",
+        "recall": {
+          "hits": 0,
+          "events": 213,
+          "recall": 0.0,
+          "wilson95": [
+            0.0,
+            0.017715518248153008
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 0,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.0,
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            31,
+            237
+          ],
+          "events": [
+            26,
+            213
+          ],
+          "negative_mm": [
+            5393.274997932093,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 0,
+            "events": 26,
+            "recall": 0.0
+          },
+          "limited_scope": true
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 0,
+            "events": 89,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              3.469446951953614e-18,
+              0.04137654523625252
+            ]
+          },
+          "gradual": {
+            "hits": 0,
+            "events": 122,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              0.0,
+              0.030526178389012868
+            ]
+          }
+        },
+        "alarms_sha256": "0b55c4504d927f0a25665a9ad93710e337b34a8c8eeb7744ec2576b57176d2f1"
+      },
+      {
+        "name": "#1621-style annotation check",
+        "tool": "ours (annot.check_1621)",
+        "mode": "default",
+        "notes": "as v0",
+        "recall": {
+          "hits": 0,
+          "events": 213,
+          "recall": 0.0,
+          "wilson95": [
+            0.0,
+            0.017715518248153008
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 0,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.0,
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            13,
+            237
+          ],
+          "events": [
+            13,
+            213
+          ],
+          "negative_mm": [
+            2314.950983805843,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 0,
+            "events": 13,
+            "recall": 0.0
+          },
+          "limited_scope": true
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 0,
+            "events": 89,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              3.469446951953614e-18,
+              0.04137654523625252
+            ]
+          },
+          "gradual": {
+            "hits": 0,
+            "events": 122,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              0.0,
+              0.030526178389012868
+            ]
+          }
+        },
+        "alarms_sha256": "1cefb9b5bf868b1bc121f27539c573571973c7806e5cb3309abd024299294001"
+      },
+      {
+        "name": "windaudit [author-intended: attachment 0.45 D]",
+        "tool": "windaudit@aba5633",
+        "mode": "author-intended",
+        "notes": "widest same-sheet tolerance in its own docs, 10.485 vx",
+        "recall": {
+          "hits": 0,
+          "events": 213,
+          "recall": 0.0,
+          "wilson95": [
+            0.0,
+            0.017715518248153008
+          ],
+          "bootstrap95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_patches": 175
+        },
+        "false_alarms": {
+          "count": 6,
+          "negative_mm": 16414.00981220263,
+          "per_100mm": 0.03655413923013153,
+          "bootstrap95": [
+            0.0,
+            0.09875339700452863
+          ],
+          "bootstrap_patches": 237
+        },
+        "coverage": {
+          "patches": [
+            48,
+            237
+          ],
+          "events": [
+            39,
+            213
+          ],
+          "negative_mm": [
+            6887.27058703773,
+            16414.00981220263
+          ],
+          "recall_where_verdict": {
+            "hits": 0,
+            "events": 39,
+            "recall": 0.0
+          },
+          "limited_scope": true
+        },
+        "strata": {
+          "abrupt": {
+            "hits": 0,
+            "events": 89,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              3.469446951953614e-18,
+              0.04137654523625252
+            ]
+          },
+          "gradual": {
+            "hits": 0,
+            "events": 122,
+            "recall": 0.0,
+            "wilson95": [
+              0.0,
+              0.0,
+              0.030526178389012868
+            ]
+          }
+        },
+        "alarms_sha256": "1a1a06ffdedd58b7e09150ec41a23431cccd9c24bcdb34079e9e8f0fbbe1c4a1"
+      }
+    ]
+  }
+}

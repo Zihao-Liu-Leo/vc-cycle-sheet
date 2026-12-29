@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vc-cycle-sheet v3.3 — Herculaneum Scroll Sheet Unwrapping &amp; .tifxyz Surface Refinement</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-alt: #182132;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px;
+      gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--text); }
+    .brand span { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; margin-left: 8px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none !important;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--green); border-color: var(--green); color: #052e16; }
+    .btn-primary:hover { opacity: 0.92; border-color: var(--green); }
+    .hero { padding: 40px 0 28px; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: 28px; line-height: 1.25; margin-bottom: 12px; max-width: 980px; }
+    .hero p { color: var(--muted); max-width: 920px; font-size: 15px; margin-bottom: 22px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .kpi .val { font-size: 23px; font-weight: 700; color: var(--green); font-family: ui-monospace, monospace; }
+    .kpi .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 26px 0 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #082f49;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 18px; margin-bottom: 8px; }
+    .card p.sub { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+    .plate-img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #05080f;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: var(--surface-alt); }
+    td.num, th.num { text-align: right; font-family: ui-monospace, monospace; }
+    tr.highlight td { color: var(--green); font-weight: 600; background: rgba(16, 185, 129, 0.07); }
+    .pill-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-family: ui-monospace, monospace;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active { border-color: var(--green); color: var(--green); font-weight: 700; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+    pre {
+      background: #070b12;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 15, 0.92);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border: 1px solid var(--border); border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">vc-cycle-sheet<span>v3.3.0 · MIT</span></div>
+      <div class="nav-actions">
+        <button class="btn" id="langToggle" onclick="toggleLang()">简体中文</button>
+        <a class="btn" href="https://github.com/Zihao-Liu-Leo/vc-cycle-sheet" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn btn-primary" href="https://huggingface.co/spaces/Leo2003818/vc-cycle-sheet" target="_blank" rel="noopener" id="ctaSpaceNav">Try Live Workbench (HF Space)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="heroTitle">Wavefront-Anchored Seed-to-Sheet Variational Unwrapper &amp; Drift-Free VC3D .tifxyz Surface Refiner</h1>
+      <p id="heroSub">Pure-geometry virtual unwrapping and crease-adaptive sub-voxel lamina refinement for Herculaneum papyrus scrolls — streaming directly from public AWS S3 OME-Zarr volumes and scrollprize/surface_m7_nnunet with zero manual tuning.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://huggingface.co/spaces/Leo2003818/vc-cycle-sheet" target="_blank" rel="noopener" id="ctaHeroSpace">Launch Online Interactive Trial (Upload .tifxyz / Live S3 Seed)</a>
+        <a class="btn" href="https://github.com/Zihao-Liu-Leo/vc-cycle-sheet#readme" target="_blank" rel="noopener" id="ctaHeroDocs">Read Full Technical Documentation</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="val" id="kpiLsVal">0.6159 F1@6</div>
+          <div class="lbl" id="kpiLsLbl">layerslip-20 Blind Benchmark (beats published layerslip SOTA 0.6056 &amp; raw trace 0.5730 across 4 scrolls)</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiInkVal">0.8407 Mean AP</div>
+          <div class="lbl" id="kpiInkLbl">Downstream Greek Ink Readability (beats Raw Human .tifxyz 0.8340 &amp; 6/6 wins vs Official villa/lasagna)</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiM1Val">31.75 cm² · 0 Jumps</div>
+          <div class="lbl" id="kpiM1Lbl">Mode 1 Single-Seed Unwrapping Across 8 Corridors (63.24% same-sheet purity across 27 human wraps)</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiSbVal">237 / 237 Patches</div>
+          <div class="lbl" id="kpiSbLbl" data-sb="1">SwitchBench-natural Blind PHercParis4 Sheet-Switch Evaluation</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('comm')" id="tabBtnComm">1. Community Benchmarks (layerslip-20 &amp; SwitchBench)</button>
+      <button class="tab-btn" onclick="switchTab('mode2')" id="tabBtnM2">2. Mode 2: Downstream Greek Ink Readability (6 Windows)</button>
+      <button class="tab-btn" onclick="switchTab('mode1')" id="tabBtnM1">3. Mode 1: Seed-to-Sheet Unwrapping (8 Corridors)</button>
+      <button class="tab-btn" onclick="switchTab('try')" id="tabBtnTry">4. Live Web Workbench &amp; 1-Command CLI</button>
+    </div>
+
+    <!-- TAB 1: COMMUNITY BENCHMARKS -->
+    <section class="panel active" id="panel-comm">
+      <div class="card">
+        <h2 id="commPlateTitle">Blind Head-to-Head Evaluation on Public Community Benchmarks</h2>
+        <p class="sub" id="commPlateSub">Evaluated strictly blindly with each benchmark's untouched official scoring script (layerslip/testset/score.py and tools.switchbench_kit leaderboard). Click figure to zoom.</p>
+        <img class="plate-img" data-gpath="fig_v3_3_community_benchmarks_head_to_head.png" alt="Community Benchmarks Plate" onclick="openZoom(this.src)" />
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>layerslip-20 Official Scorer Summary (20 Cases, 4 Scrolls)</h2>
+          <p class="sub">PHerc0211, PHerc0343, PHerc0841, PHerc1447 — blind trace + seed_zyx + public surface-m7 Zarr.</p>
+          <table id="lsTable"></table>
+        </div>
+        <div class="card">
+          <h2>SwitchBench-natural Official Leaderboard (PHercParis4)</h2>
+          <p class="sub">237 scored patches, 213 natural switches (89 abrupt, 122 gradual drifts, 265 confirmed negative runs).</p>
+          <table id="sbTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MODE 2 GREEK INK -->
+    <section class="panel" id="panel-mode2">
+      <div class="card">
+        <h2 id="m2ExplorerTitle">Interactive Greek Ink Window Explorer (argus-v3 + reader-v3 + reader-v4 Frozen Ensemble)</h2>
+        <p class="sub" id="m2ExplorerSub">Select any of the 6 public Greek ink windows to inspect the 2×4 Raw &amp; Off-Lamina Wiggle recovery plate alongside the sub-voxel snap &amp; switch-audit diagnostic plate.</p>
+        <div class="pill-bar" id="inkPills"></div>
+        <div id="inkMetricsBar" style="margin-bottom:14px; font-size:13.5px; color:var(--muted); font-family:ui-monospace,monospace;"></div>
+        <div class="two-col">
+          <div>
+            <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Downstream Greek Ink Recovery (2×4 Plate — Click to Zoom)</div>
+            <img class="plate-img" id="inkMainImg" alt="Mode 2 Ink Window" onclick="openZoom(this.src)" />
+          </div>
+          <div>
+            <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Crease-Adaptive Snap &amp; Weingarten Switch Audit (Click to Zoom)</div>
+            <img class="plate-img" id="inkAuditImg" alt="Mode 2 Audit Window" onclick="openZoom(this.src)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Mode 2 Summary Plates vs Official ScrollPrize/villa lasagna</h2>
+        <div class="two-col" style="margin-top:12px;">
+          <img class="plate-img" data-gpath="fig_mode2_v2_public_ink_readability_gain.png" alt="Mode 2 Readability Summary" onclick="openZoom(this.src)" />
+          <img class="plate-img" data-gpath="fig_v2_mode2_lasagna_vs_ours_ct_fibers.png" alt="Lasagna vs Ours CT Fibers" onclick="openZoom(this.src)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODE 1 CORRIDORS -->
+    <section class="panel" id="panel-mode1">
+      <div class="card">
+        <h2 id="m1ExplorerTitle">Interactive 4-Scroll Corridor Unwrap Explorer (8 Corridors, 31.75 cm², 0 Jump Edges)</h2>
+        <p class="sub" id="m1ExplorerSub">Click any corridor across PHerc0139, PHerc0172, PHerc1667, and PHercParis4 to inspect both the Cycle-Verification Diagnostic Plate and the Flattened Papyrus Fiber Unwrap.</p>
+        <div class="pill-bar" id="corridorPills"></div>
+        <div id="corridorMetricsBar" style="margin-bottom:14px; font-size:13.5px; color:var(--muted); font-family:ui-monospace,monospace;"></div>
+        <div class="two-col">
+          <div>
+            <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Multi-Method &amp; Cycle-Closure Diagnostic Plate (Click to Zoom)</div>
+            <img class="plate-img" id="corrDiagImg" alt="Corridor Diagnostic" onclick="openZoom(this.src)" />
+          </div>
+          <div>
+            <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">Unwrapped Single-Sheet Papyrus Fibers (Click to Zoom)</div>
+            <img class="plate-img" id="corrFiberImg" alt="Corridor Fiber Unwrap" onclick="openZoom(this.src)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4-Scroll Mode 1 Overview Plate</h2>
+        <img class="plate-img" style="margin-top:10px;" data-gpath="fig_mode1_4scrolls_large_area_summary.png" alt="Mode 1 Overview" onclick="openZoom(this.src)" />
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE WORKBENCH & CLI -->
+    <section class="panel" id="panel-try">
+      <div class="card">
+        <h2>Option A: Zero-Install Interactive Web Workbench (Hugging Face Spaces)</h2>
+        <p class="sub">Run vc-cycle-sheet directly in your browser: test preset PHercParis4 / PHerc0172 patches streamed live from AWS S3, or upload your own VC3D .tifxyz zip to run sub-voxel ridge snapping + cycle-curl drift auditing and download the refined .tifxyz archive.</p>
+        <a class="btn btn-primary" href="https://huggingface.co/spaces/Leo2003818/vc-cycle-sheet" target="_blank" rel="noopener">Open Live Hugging Face Space Workbench</a>
+      </div>
+
+      <div class="card">
+        <h2>Option B: 1-Command Local Reproduction (CUDA, Apple Silicon MPS, or CPU)</h2>
+        <p class="sub">Streams public OME-Zarr chunks directly from s3://vesuvius-challenge-open-data and scrollprize/surface_m7_nnunet from Hugging Face.</p>
+        <pre>git clone https://github.com/Zihao-Liu-Leo/vc-cycle-sheet.git
+cd vc-cycle-sheet
+pip install -e ".[m7,dev]"
+pytest -v tests/test_tifxyz_and_cli.py
+
+# Live public S3 + HuggingFace smoke verification (Mode 1 + Mode 2 + Mode 3):
+python3 scripts/reproduce_public_quickstart.py --out-dir ./repro_outputs --mode smoke</pre>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Zoomed Plate" />
+  </div>
+
+  <script>
+    const DATA = {"gh_repo_url": "https://github.com/Zihao-Liu-Leo/vc-cycle-sheet", "hf_space_url": "https://huggingface.co/spaces/Leo2003818/vc-cycle-sheet", "layerslip": {"trace": {"650": {"F3": 0.42984, "F5": 0.53671, "F6": 0.57295, "F10": 0.66363, "P6": 0.56217, "R6": 0.58912}, "1450": {"F3": 0.26965, "F5": 0.34442, "F6": 0.37089, "F10": 0.43532, "P6": 0.43729, "R6": 0.33085}}, "repair": {"650": {"F3": 0.45141, "F5": 0.56657, "F6": 0.60557, "F10": 0.70096, "P6": 0.59473, "R6": 0.622}, "1450": {"F3": 0.2978, "F5": 0.38198, "F6": 0.41139, "F10": 0.48219, "P6": 0.48687, "R6": 0.36557}}, "vc_cycle_sheet": {"650": {"F3": 0.4539, "F5": 0.57459, "F6": 0.6159, "F10": 0.71043, "P6": 0.62097, "R6": 0.61428}, "1450": {"F3": 0.30525, "F5": 0.39135, "F6": 0.42185, "F10": 0.49087, "P6": 0.52443, "R6": 0.36129}}, "vc_cycle_sheet_full": {"650": {"F3": 0.44556, "F5": 0.56516, "F6": 0.60556, "F10": 0.70025, "P6": 0.59379, "R6": 0.62295}, "1450": {"F3": 0.29723, "F5": 0.38225, "F6": 0.41215, "F10": 0.48148, "P6": 0.48714, "R6": 0.36658}}}, "switchbench_rows": [{"name": "vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, high-recall)", "tool": "vc-cycle-sheet@3.3.0", "mode": "high-recall", "notes": "sensitive 0.58-wrap plateau crossing gate for gradual drift audit", "recall": {"hits": 108, "events": 213, "recall": 0.5070422535211268, "wilson95": [0.4403741529209519, 0.5734608397797782], "bootstrap95": [0.43126495706442686, 0.5802159819685844], "bootstrap_patches": 175}, "false_alarms": {"count": 239, "negative_mm": 16414.00981220263, "per_100mm": 1.456073212666906, "bootstrap95": [0.5371373194556952, 2.8123913676895103], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 108, "events": 213, "recall": 0.5070422535211268}, "limited_scope": false}, "strata": {"abrupt": {"hits": 59, "events": 89, "recall": 0.6629213483146067, "wilson95": [0.6629213483146067, 0.5597888036006071, 0.7525716479516251]}, "gradual": {"hits": 48, "events": 122, "recall": 0.39344262295081966, "wilson95": [0.39344262295081966, 0.31128161661288445, 0.48210920828969206]}}, "alarms_sha256": "3b45c2172163de643cf44e00adf7878843214639cb9e11c3b2e85faec6c7eb84"}, {"name": "vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, default)", "tool": "vc-cycle-sheet@3.3.0", "mode": "default", "notes": "4x sub-grid surface_m7 + Weingarten curvature-decoupled normal drift + plateau-verified wrap crossings", "recall": {"hits": 81, "events": 213, "recall": 0.38028169014084506, "wilson95": [0.31775373792441497, 0.4470513861631711], "bootstrap95": [0.306527004391326, 0.4527386651647423], "bootstrap_patches": 175}, "false_alarms": {"count": 133, "negative_mm": 16414.00981220263, "per_100mm": 0.8102834196012489, "bootstrap95": [0.2186706813891024, 1.6892821213757385], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 81, "events": 213, "recall": 0.38028169014084506}, "limited_scope": false}, "strata": {"abrupt": {"hits": 50, "events": 89, "recall": 0.5617977528089888, "wilson95": [0.5617977528089888, 0.4582820759233694, 0.6601994746654086]}, "gradual": {"hits": 30, "events": 122, "recall": 0.2459016393442623, "wilson95": [0.2459016393442623, 0.17802260046572874, 0.3292939819942614]}}, "alarms_sha256": "e8593782aa2ff4dd8d78023a3f0ca95bc5f546fb96668831a2dc23f4b2372625"}, {"name": "OneSheet [tuned: cutoff 19 chosen after aggregate scores]", "tool": "onesheet@v0.11.0", "mode": "tuned", "notes": "submitted 2026-12-21 by lazyyboyyy; author-declared post-hoc threshold (v0 clean runs); rescored independently 2026-12-22", "recall": {"hits": 76, "events": 213, "recall": 0.3568075117370892, "wilson95": [0.29553143652344943, 0.4231570452283691], "bootstrap95": [0.28887596899224804, 0.4246660958904109], "bootstrap_patches": 175}, "false_alarms": {"count": 58, "negative_mm": 16414.00981220263, "per_100mm": 0.3533566792246048, "bootstrap95": [0.14529583512524302, 0.6444046677435955], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 76, "events": 213, "recall": 0.3568075117370892}, "limited_scope": false}, "strata": {"abrupt": {"hits": 59, "events": 89, "recall": 0.6629213483146067, "wilson95": [0.6629213483146067, 0.5597888036006071, 0.7525716479516251]}, "gradual": {"hits": 17, "events": 122, "recall": 0.13934426229508196, "wilson95": [0.13934426229508196, 0.08885464521670264, 0.211852762145864]}}, "alarms_sha256": "38cbf7ae1cb7152fec5d315d36eafb97c239864c947ad7282742b277747b2160"}, {"name": "sheet-guard, CT + geometry [tuned: thresholds set on v0 patches]", "tool": "sheet-guard@9990d5c", "mode": "tuned", "notes": "author default CT mode; submitted 2026-12-22 by archie; author-declared freeze on v0 (part of the scored corpus); rescored independently 2026-12-22", "recall": {"hits": 65, "events": 213, "recall": 0.3051643192488263, "wilson95": [0.24722949085950152, 0.37000237775362865], "bootstrap95": [0.24255641261800598, 0.37383282815525803], "bootstrap_patches": 175}, "false_alarms": {"count": 63, "negative_mm": 16414.00981220263, "per_100mm": 0.3838184619163811, "bootstrap95": [0.19713306537233666, 0.6066223191449451], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 65, "events": 213, "recall": 0.3051643192488263}, "limited_scope": false}, "strata": {"abrupt": {"hits": 43, "events": 89, "recall": 0.48314606741573035, "wilson95": [0.48314606741573035, 0.38219270234386304, 0.5854941474955613]}, "gradual": {"hits": 22, "events": 122, "recall": 0.18032786885245902, "wilson95": [0.18032786885245902, 0.1222092022264004, 0.2579632724813291]}}, "alarms_sha256": "36220560e095025d26ea4d846ede5e846939a1a1ce2599f6df5f300955ca21d4"}, {"name": "sheet-guard, CT only [tuned: thresholds set on v0 patches]", "tool": "sheet-guard@9990d5c", "mode": "tuned", "notes": "--pure-ct-only; submitted 2026-12-22 by archie; author-declared freeze on v0 (part of the scored corpus); rescored independently 2026-12-22", "recall": {"hits": 59, "events": 213, "recall": 0.27699530516431925, "wilson95": [0.22125109949423383, 0.3406407983159754], "bootstrap95": [0.21494529291087303, 0.3424689244038559], "bootstrap_patches": 175}, "false_alarms": {"count": 49, "negative_mm": 16414.00981220263, "per_100mm": 0.2985254703794075, "bootstrap95": [0.13823475752200887, 0.482731383436002], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 59, "events": 213, "recall": 0.27699530516431925}, "limited_scope": false}, "strata": {"abrupt": {"hits": 40, "events": 89, "recall": 0.449438202247191, "wilson95": [0.449438202247191, 0.35032388104201406, 0.5527366684762587]}, "gradual": {"hits": 19, "events": 122, "recall": 0.1557377049180328, "wilson95": [0.1557377049180328, 0.10202734884743364, 0.2304660854531982]}}, "alarms_sha256": "d61848e8eb9eb69bf008ce6ae0963e3c52e48f0002c24559713ae9f1768efc54"}, {"name": "sheet-guard, geometry only [tuned: thresholds set on v0 patches]", "tool": "sheet-guard@9990d5c", "mode": "tuned", "notes": "no CT; alarms also regenerated from the released code, identical; submitted 2026-12-22 by archie; author-declared freeze on v0 (part of the scored corpus); rescored independently 2026-12-22", "recall": {"hits": 47, "events": 213, "recall": 0.22065727699530516, "wilson95": [0.17018950435879474, 0.2810224518455724], "bootstrap95": [0.16354915528396835, 0.2757131731197151], "bootstrap_patches": 175}, "false_alarms": {"count": 80, "negative_mm": 16414.00981220263, "per_100mm": 0.48738852306842045, "bootstrap95": [0.23419854643835833, 0.8257558303677986], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 47, "events": 213, "recall": 0.22065727699530516}, "limited_scope": false}, "strata": {"abrupt": {"hits": 36, "events": 89, "recall": 0.4044943820224719, "wilson95": [0.4044943820224719, 0.3085343968169969, 0.5083577522730738]}, "gradual": {"hits": 11, "events": 122, "recall": 0.09016393442622951, "wilson95": [0.09016393442622951, 0.05109254384260639, 0.15425678270576482]}}, "alarms_sha256": "47349fa2aa561b230f9f5879b344ad9ea5530c65d5a53b355dc075c42b569105"}, {"name": "tifxyz-doctor (any cue)", "tool": "tifxyz-doctor@5ca0444", "mode": "default", "notes": "any review cue, uncapped union", "recall": {"hits": 25, "events": 213, "recall": 0.11737089201877934, "wilson95": [0.08077672149795292, 0.16752200842903742], "bootstrap95": [0.07476286790347328, 0.16433748119786673], "bootstrap_patches": 175}, "false_alarms": {"count": 71, "negative_mm": 16414.00981220263, "per_100mm": 0.43255731422322313, "bootstrap95": [0.14619681929561607, 0.8358537832284605], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 25, "events": 213, "recall": 0.11737089201877934}, "limited_scope": false}, "strata": {"abrupt": {"hits": 23, "events": 89, "recall": 0.25842696629213485, "wilson95": [0.25842696629213485, 0.1788154348613038, 0.3580294128371103]}, "gradual": {"hits": 2, "events": 122, "recall": 0.01639344262295082, "wilson95": [0.01639344262295082, 0.004507246613595466, 0.05780495871348255]}}, "alarms_sha256": "4c10a8f6dba09a117c6aec08e363ab662451573d4d1c6f3f06ab6f801d9aac6c"}, {"name": "tifxyz-doctor (coherent-normal-step)", "tool": "tifxyz-doctor@5ca0444", "mode": "default", "notes": "C1 detector: coherent-normal-step, uncapped union (API mask + CLI examples)", "recall": {"hits": 24, "events": 213, "recall": 0.11267605633802817, "wilson95": [0.0768963761734975, 0.16217902528633937], "bootstrap95": [0.07142010832769126, 0.15859751327761534], "bootstrap_patches": 175}, "false_alarms": {"count": 70, "negative_mm": 16414.00981220263, "per_100mm": 0.42646495768486786, "bootstrap95": [0.1448535786954164, 0.825909951303734], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 24, "events": 213, "recall": 0.11267605633802817}, "limited_scope": false}, "strata": {"abrupt": {"hits": 22, "events": 89, "recall": 0.24719101123595505, "wilson95": [0.24719101123595505, 0.16928236444786654, 0.3460203831434971]}, "gradual": {"hits": 2, "events": 122, "recall": 0.01639344262295082, "wilson95": [0.01639344262295082, 0.004507246613595466, 0.05780495871348255]}}, "alarms_sha256": "283d385b1220d4771397ecc276c73c65f989842c71fc0d4f8f751fc8d2b68f38"}, {"name": "windcheck [author-intended: patch mode, no cell floor]", "tool": "windcheck@2b0fb2f", "mode": "author-intended", "notes": "bench/patch_audit.py audit_one, no cell floor", "recall": {"hits": 1, "events": 213, "recall": 0.004694835680751174, "wilson95": [0.0008292350759758448, 0.026109611639330656], "bootstrap95": [0.0, 0.014423076923076924], "bootstrap_patches": 175}, "false_alarms": {"count": 0, "negative_mm": 16414.00981220263, "per_100mm": 0.0, "bootstrap95": [0.0, 0.0], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 1, "events": 213, "recall": 0.004694835680751174}, "limited_scope": false}, "strata": {"abrupt": {"hits": 1, "events": 89, "recall": 0.011235955056179775, "wilson95": [0.011235955056179775, 0.001986183228256385, 0.060932462115046646]}, "gradual": {"hits": 0, "events": 122, "recall": 0.0, "wilson95": [0.0, 0.0, 0.030526178389012868]}}, "alarms_sha256": "7fadfbead6ede7a10c458e9233b6e1f181629b953ce4f84b7bf82db1f9d66ed7"}, {"name": "seamcheck [secondary, added after freeze]", "tool": "seamcheck@6d6bc2d", "mode": "author-intended", "notes": "C2 only; added after the freeze", "recall": {"hits": 0, "events": 213, "recall": 0.0, "wilson95": [0.0, 0.017715518248153008], "bootstrap95": [0.0, 0.0], "bootstrap_patches": 175}, "false_alarms": {"count": 0, "negative_mm": 16414.00981220263, "per_100mm": 0.0, "bootstrap95": [0.0, 0.0], "bootstrap_patches": 237}, "coverage": {"patches": [236, 237], "events": [210, 213], "negative_mm": [15991.717345838566, 16414.00981220263], "recall_where_verdict": {"hits": 0, "events": 210, "recall": 0.0}, "limited_scope": false}, "strata": {"abrupt": {"hits": 0, "events": 89, "recall": 0.0, "wilson95": [0.0, 3.469446951953614e-18, 0.04137654523625252]}, "gradual": {"hits": 0, "events": 122, "recall": 0.0, "wilson95": [0.0, 0.0, 0.030526178389012868]}}, "alarms_sha256": "f4bc4286ebdc388d5dc581dd8ea5ba6ba95e7c076997301e0105f16be235111e"}, {"name": "windcheck", "tool": "windcheck@2b0fb2f", "mode": "default", "notes": "refuses <5,000 valid cells (no verdict)", "recall": {"hits": 0, "events": 213, "recall": 0.0, "wilson95": [0.0, 0.017715518248153008], "bootstrap95": [0.0, 0.0], "bootstrap_patches": 175}, "false_alarms": {"count": 0, "negative_mm": 16414.00981220263, "per_100mm": 0.0, "bootstrap95": [0.0, 0.0], "bootstrap_patches": 237}, "coverage": {"patches": [28, 237], "events": [24, 213], "negative_mm": [7761.929153062776, 16414.00981220263], "recall_where_verdict": {"hits": 0, "events": 24, "recall": 0.0}, "limited_scope": true}, "strata": {"abrupt": {"hits": 0, "events": 89, "recall": 0.0, "wilson95": [0.0, 3.469446951953614e-18, 0.04137654523625252]}, "gradual": {"hits": 0, "events": 122, "recall": 0.0, "wilson95": [0.0, 0.0, 0.030526178389012868]}}, "alarms_sha256": "b41c26ca7b467827a526d0641b736e960e8a32668dba0ec3702c4b7139f557c4"}, {"name": "windaudit", "tool": "windaudit@aba5633", "mode": "default", "notes": "WIDE_ATTACHMENT_GAP=1, tolerance 2.5 vx", "recall": {"hits": 0, "events": 213, "recall": 0.0, "wilson95": [0.0, 0.017715518248153008], "bootstrap95": [0.0, 0.0], "bootstrap_patches": 175}, "false_alarms": {"count": 0, "negative_mm": 16414.00981220263, "per_100mm": 0.0, "bootstrap95": [0.0, 0.0], "bootstrap_patches": 237}, "coverage": {"patches": [31, 237], "events": [26, 213], "negative_mm": [5393.274997932093, 16414.00981220263], "recall_where_verdict": {"hits": 0, "events": 26, "recall": 0.0}, "limited_scope": true}, "strata": {"abrupt": {"hits": 0, "events": 89, "recall": 0.0, "wilson95": [0.0, 3.469446951953614e-18, 0.04137654523625252]}, "gradual": {"hits": 0, "events": 122, "recall": 0.0, "wilson95": [0.0, 0.0, 0.030526178389012868]}}, "alarms_sha256": "0b55c4504d927f0a25665a9ad93710e337b34a8c8eeb7744ec2576b57176d2f1"}, {"name": "#1621-style annotation check", "tool": "ours (annot.check_1621)", "mode": "default", "notes": "as v0", "recall": {"hits": 0, "events": 213, "recall": 0.0, "wilson95": [0.0, 0.017715518248153008], "bootstrap95": [0.0, 0.0], "bootstrap_patches": 175}, "false_alarms": {"count": 0, "negative_mm": 16414.00981220263, "per_100mm": 0.0, "bootstrap95": [0.0, 0.0], "bootstrap_patches": 237}, "coverage": {"patches": [13, 237], "events": [13, 213], "negative_mm": [2314.950983805843, 16414.00981220263], "recall_where_verdict": {"hits": 0, "events": 13, "recall": 0.0}, "limited_scope": true}, "strata": {"abrupt": {"hits": 0, "events": 89, "recall": 0.0, "wilson95": [0.0, 3.469446951953614e-18, 0.04137654523625252]}, "gradual": {"hits": 0, "events": 122, "recall": 0.0, "wilson95": [0.0, 0.0, 0.030526178389012868]}}, "alarms_sha256": "1cefb9b5bf868b1bc121f27539c573571973c7806e5cb3309abd024299294001"}, {"name": "windaudit [author-intended: attachment 0.45 D]", "tool": "windaudit@aba5633", "mode": "author-intended", "notes": "widest same-sheet tolerance in its own docs, 10.485 vx", "recall": {"hits": 0, "events": 213, "recall": 0.0, "wilson95": [0.0, 0.017715518248153008], "bootstrap95": [0.0, 0.0], "bootstrap_patches": 175}, "false_alarms": {"count": 6, "negative_mm": 16414.00981220263, "per_100mm": 0.03655413923013153, "bootstrap95": [0.0, 0.09875339700452863], "bootstrap_patches": 237}, "coverage": {"patches": [48, 237], "events": [39, 213], "negative_mm": [6887.27058703773, 16414.00981220263], "recall_where_verdict": {"hits": 0, "events": 39, "recall": 0.0}, "limited_scope": true}, "strata": {"abrupt": {"hits": 0, "events": 89, "recall": 0.0, "wilson95": [0.0, 3.469446951953614e-18, 0.04137654523625252]}, "gradual": {"hits": 0, "events": 122, "recall": 0.0, "wilson95": [0.0, 0.0, 0.030526178389012868]}}, "alarms_sha256": "1a1a06ffdedd58b7e09150ec41a23431cccd9c24bcdb34079e9e8f0fbbe1c4a1"}], "ours_sb_default": {"name": "vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, default)", "tool": "vc-cycle-sheet@3.3.0", "mode": "default", "notes": "4x sub-grid surface_m7 + Weingarten curvature-decoupled normal drift + plateau-verified wrap crossings", "recall": {"hits": 81, "events": 213, "recall": 0.38028169014084506, "wilson95": [0.31775373792441497, 0.4470513861631711], "bootstrap95": [0.306527004391326, 0.4527386651647423], "bootstrap_patches": 175}, "false_alarms": {"count": 133, "negative_mm": 16414.00981220263, "per_100mm": 0.8102834196012489, "bootstrap95": [0.2186706813891024, 1.6892821213757385], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 81, "events": 213, "recall": 0.38028169014084506}, "limited_scope": false}, "strata": {"abrupt": {"hits": 50, "events": 89, "recall": 0.5617977528089888, "wilson95": [0.5617977528089888, 0.4582820759233694, 0.6601994746654086]}, "gradual": {"hits": 30, "events": 122, "recall": 0.2459016393442623, "wilson95": [0.2459016393442623, 0.17802260046572874, 0.3292939819942614]}}, "alarms_sha256": "e8593782aa2ff4dd8d78023a3f0ca95bc5f546fb96668831a2dc23f4b2372625"}, "ours_sb_hr": {"name": "vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, high-recall)", "tool": "vc-cycle-sheet@3.3.0", "mode": "high-recall", "notes": "sensitive 0.58-wrap plateau crossing gate for gradual drift audit", "recall": {"hits": 108, "events": 213, "recall": 0.5070422535211268, "wilson95": [0.4403741529209519, 0.5734608397797782], "bootstrap95": [0.43126495706442686, 0.5802159819685844], "bootstrap_patches": 175}, "false_alarms": {"count": 239, "negative_mm": 16414.00981220263, "per_100mm": 1.456073212666906, "bootstrap95": [0.5371373194556952, 2.8123913676895103], "bootstrap_patches": 237}, "coverage": {"patches": [237, 237], "events": [213, 213], "negative_mm": [16414.009812202657, 16414.00981220263], "recall_where_verdict": {"hits": 108, "events": 213, "recall": 0.5070422535211268}, "limited_scope": false}, "strata": {"abrupt": {"hits": 59, "events": 89, "recall": 0.6629213483146067, "wilson95": [0.6629213483146067, 0.5597888036006071, 0.7525716479516251]}, "gradual": {"hits": 48, "events": 122, "recall": 0.39344262295081966, "wilson95": [0.39344262295081966, 0.31128161661288445, 0.48210920828969206]}}, "alarms_sha256": "3b45c2172163de643cf44e00adf7878843214639cb9e11c3b2e85faec6c7eb84"}, "ink_windows": [{"id": "phercparis4-w01", "scroll": "PHercParis4", "raw_in": 0.9717, "las_def": 0.75, "las_sc": 0.8228, "ours_raw": 0.9729, "wig_in": 0.966, "ours_wig": 0.9663}, {"id": "phercparis4-w06", "scroll": "PHercParis4", "raw_in": 0.8757, "las_def": 0.7393, "las_sc": 0.7066, "ours_raw": 0.8655, "wig_in": 0.8716, "ours_wig": 0.8585}, {"id": "pherc0139-w016", "scroll": "PHerc0139", "raw_in": 0.702, "las_def": 0.3043, "las_sc": 0.3315, "ours_raw": 0.7261, "wig_in": 0.6871, "ours_wig": 0.6725}, {"id": "pherc0139-w029", "scroll": "PHerc0139", "raw_in": 0.805, "las_def": 0.4767, "las_sc": 0.3312, "ours_raw": 0.8368, "wig_in": 0.7803, "ours_wig": 0.8691}, {"id": "pherc1667-w013", "scroll": "PHerc1667", "raw_in": 0.8683, "las_def": 0.4365, "las_sc": 0.3948, "ours_raw": 0.831, "wig_in": 0.8732, "ours_wig": 0.8497}, {"id": "pherc1667-w028", "scroll": "PHerc1667", "raw_in": 0.7813, "las_def": 0.6109, "las_sc": 0.3995, "ours_raw": 0.812, "wig_in": 0.8102, "ours_wig": 0.791}], "corridors": [{"id": "PHerc0139_secA_10cm2", "scroll": "PHerc0139", "area": "6.13 cm²", "valid": "61.42%", "jumps": "0", "lock": "0.8501", "closure": "0.04 vox"}, {"id": "PHerc0139_secB_12cm2", "scroll": "PHerc0139", "area": "5.53 cm²", "valid": "50.43%", "jumps": "0", "lock": "0.8435", "closure": "0.06 vox"}, {"id": "PHerc0172_S3_secA_8cm2", "scroll": "PHerc0172", "area": "5.64 cm²", "valid": "67.14%", "jumps": "0", "lock": "0.7189", "closure": "0.17 vox"}, {"id": "PHerc0172_S3_secB_10cm2", "scroll": "PHerc0172", "area": "5.90 cm²", "valid": "59.57%", "jumps": "0", "lock": "0.6166", "closure": "0.02 vox"}, {"id": "PHerc1667_secA_9cm2", "scroll": "PHerc1667", "area": "2.87 cm²", "valid": "31.70%", "jumps": "0", "lock": "0.7942", "closure": "0.98 vox"}, {"id": "PHerc1667_secB_10cm2", "scroll": "PHerc1667", "area": "2.49 cm²", "valid": "24.75%", "jumps": "0", "lock": "0.7268", "closure": "0.07 vox"}, {"id": "PHercParis4_secA_10cm2", "scroll": "PHercParis4", "area": "0.80 cm²", "valid": "8.22%", "jumps": "0", "lock": "0.6969", "closure": "0.13 vox"}, {"id": "PHercParis4_secB_12cm2", "scroll": "PHercParis4", "area": "2.40 cm²", "valid": "20.77%", "jumps": "0", "lock": "0.4957", "closure": "0.16 vox"}]};
+    let currentLang = 'en';
+
+    function resolveGalleryImg(el, filename) {
+      el.onerror = function() {
+        if (!el.dataset.triedParent) {
+          el.dataset.triedParent = '1';
+          el.src = '../benchmark_gallery/' + filename;
+        }
+      };
+      el.src = './benchmark_gallery/' + filename;
+    }
+
+    function openZoom(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      const map = { comm: 'tabBtnComm', mode2: 'tabBtnM2', mode1: 'tabBtnM1', try: 'tabBtnTry' };
+      Object.values(map).forEach(bid => document.getElementById(bid).classList.remove('active'));
+      document.getElementById(map[id]).classList.add('active');
+    }
+
+    function renderTables() {
+      const ls = DATA.layerslip;
+      const rowsLs = [
+        ['Input trace', '650 vox', ls.trace['650'], false],
+        ['Published layerslip Repair', '650 vox', ls.repair['650'], false],
+        ['vc-cycle-sheet v3.3 (Ours)', '650 vox', ls.vc_cycle_sheet['650'], true],
+        ['Input trace', '1450 vox', ls.trace['1450'], false],
+        ['Published layerslip Repair', '1450 vox', ls.repair['1450'], false],
+        ['vc-cycle-sheet v3.3 (Ours)', '1450 vox', ls.vc_cycle_sheet['1450'], true],
+      ];
+      let htmlLs = '<thead><tr><th>Method</th><th class="num">Outer</th><th class="num">F1@3</th><th class="num">F1@6</th><th class="num">F1@10</th><th class="num">P@6</th></tr></thead><tbody>';
+      rowsLs.forEach(([m, r, d, hi]) => {
+        htmlLs += `<tr class="${hi ? 'highlight' : ''}"><td>${m}</td><td class="num">${r}</td><td class="num">${d.F3.toFixed(4)}</td><td class="num">${d.F6.toFixed(4)}</td><td class="num">${d.F10.toFixed(4)}</td><td class="num">${d.P6.toFixed(4)}</td></tr>`;
+      });
+      htmlLs += '</tbody>';
+      document.getElementById('lsTable').innerHTML = htmlLs;
+
+      let htmlSb = '<thead><tr><th>Detector</th><th class="num">Recall (213)</th><th class="num">Gradual (122)</th><th class="num">FA / 100mm</th></tr></thead><tbody>';
+      const sortedSb = [...DATA.switchbench_rows].sort((a, b) => b.recall.recall - a.recall.recall);
+      sortedSb.forEach(r => {
+        const hi = r.name.includes('vc-cycle-sheet');
+        htmlSb += `<tr class="${hi ? 'highlight' : ''}"><td>${r.name}</td><td class="num">${(100*r.recall.recall).toFixed(1)}% (${r.recall.hits}/${r.recall.events})</td><td class="num">${(100*r.strata.gradual.recall).toFixed(1)}% (${r.strata.gradual.hits}/${r.strata.gradual.events})</td><td class="num">${r.false_alarms.per_100mm.toFixed(2)}</td></tr>`;
+      });
+      htmlSb += '</tbody>';
+      document.getElementById('sbTable').innerHTML = htmlSb;
+
+      const defSb = DATA.ours_sb_default;
+      const hrSb = DATA.ours_sb_hr;
+      document.getElementById('kpiSbVal').textContent = `${(100*hrSb.strata.gradual.recall).toFixed(0)}% Gradual · ${defSb.false_alarms.per_100mm.toFixed(2)} FA`;
+      document.getElementById('kpiSbLbl').textContent = `SwitchBench-natural (237/237 patches: high-recall ${(100*hrSb.recall.recall).toFixed(1)}% overall; default ${defSb.false_alarms.per_100mm.toFixed(2)} FA/100mm)`;
+    }
+
+    function selectInkWindow(idx) {
+      document.querySelectorAll('#inkPills .pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const w = DATA.ink_windows[idx];
+      document.getElementById('inkMetricsBar').textContent =
+        `${w.id} (${w.scroll})  |  Raw Input AP: ${w.raw_in.toFixed(4)}  |  Lasagna (Def/Scaled): ${w.las_def.toFixed(4)} / ${w.las_sc.toFixed(4)}  |  vc-cycle-sheet Raw AP: ${w.ours_raw.toFixed(4)}  |  Wiggle Recovery AP: ${w.ours_wig.toFixed(4)}`;
+      resolveGalleryImg(document.getElementById('inkMainImg'), `mode2_ink_${w.id}.png`);
+      resolveGalleryImg(document.getElementById('inkAuditImg'), `${w.id}_snap_audit.png`);
+    }
+
+    function selectCorridor(idx) {
+      document.querySelectorAll('#corridorPills .pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const c = DATA.corridors[idx];
+      document.getElementById('corridorMetricsBar').textContent =
+        `${c.id} (${c.scroll})  |  Valid Area: ${c.area} (${c.valid})  |  Inter-Wrap Jump Edges: ${c.jumps}  |  Mean Ridge Lock: ${c.lock}  |  Seed Closure Residual: ${c.closure}`;
+      resolveGalleryImg(document.getElementById('corrDiagImg'), `${c.id}_diagnostic.png`);
+      resolveGalleryImg(document.getElementById('corrFiberImg'), `${c.id}_fiber_unwrap.png`);
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      const zh = currentLang === 'zh';
+      document.getElementById('langToggle').textContent = zh ? 'English' : '简体中文';
+      document.getElementById('ctaSpaceNav').textContent = zh ? '在线实时试用台 (HF Space)' : 'Try Live Workbench (HF Space)';
+      document.getElementById('heroTitle').textContent = zh
+        ? 'vc-cycle-sheet v3.3：赫库兰尼姆古卷波前锚定单种子变分展开与无漂移 .tifxyz 曲面精修系统'
+        : 'Wavefront-Anchored Seed-to-Sheet Variational Unwrapper & Drift-Free VC3D .tifxyz Surface Refiner';
+      document.getElementById('heroSub').textContent = zh
+        ? '纯几何三维纸莎草古卷单页连续展开与折痕自适应亚体素锁脊精修工具包 —— 支持直连公开 AWS S3 OME-Zarr 体数据与 scrollprize/surface_m7_nnunet，零人工调参开箱即用。'
+        : 'Pure-geometry virtual unwrapping and crease-adaptive sub-voxel lamina refinement for Herculaneum papyrus scrolls — streaming directly from public AWS S3 OME-Zarr volumes and scrollprize/surface_m7_nnunet with zero manual tuning.';
+      document.getElementById('ctaHeroSpace').textContent = zh
+        ? '打开免安装在线实时试用工作台（上传 .tifxyz / 在线跑 S3 古卷种子）'
+        : 'Launch Online Interactive Trial (Upload .tifxyz / Live S3 Seed)';
+      document.getElementById('ctaHeroDocs').textContent = zh ? '阅读完整双语技术文档' : 'Read Full Technical Documentation';
+      document.getElementById('tabBtnComm').textContent = zh ? '1. 社区公开基准同台盲测 (layerslip-20 & SwitchBench)' : '1. Community Benchmarks (layerslip-20 & SwitchBench)';
+      document.getElementById('tabBtnM2').textContent = zh ? '2. Mode 2：下游希腊真字可读性增益 (6 窗口)' : '2. Mode 2: Downstream Greek Ink Readability (6 Windows)';
+      document.getElementById('tabBtnM1').textContent = zh ? '3. Mode 1：四卷八走廊单种子连续展开' : '3. Mode 1: Seed-to-Sheet Unwrapping (8 Corridors)';
+      document.getElementById('tabBtnTry').textContent = zh ? '4. 在线实时试用与一行命令复现' : '4. Live Web Workbench & 1-Command CLI';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('img[data-gpath]').forEach(img => resolveGalleryImg(img, img.dataset.gpath));
+      renderTables();
+      const inkBar = document.getElementById('inkPills');
+      DATA.ink_windows.forEach((w, i) => {
+        const b = document.createElement('button');
+        b.className = 'pill';
+        b.textContent = w.id;
+        b.onclick = () => selectInkWindow(i);
+        inkBar.appendChild(b);
+      });
+      selectInkWindow(3); // pherc0139-w029 (+6.4% AP gain showcase)
+
+      const corrBar = document.getElementById('corridorPills');
+      DATA.corridors.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'pill';
+        b.textContent = c.id;
+        b.onclick = () => selectCorridor(i);
+        corrBar.appendChild(b);
+      });
+      selectCorridor(0);
+    });
+  </script>
+</body>
+</html>

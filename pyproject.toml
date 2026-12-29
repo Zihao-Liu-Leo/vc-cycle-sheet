@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vc-cycle-sheet"
+version = "3.3.0"
+description = "Wavefront-Anchored Seed-to-Sheet Variational Unwrapper & Drift-Free VC3D .tifxyz Surface Refiner for Herculaneum Scrolls"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch>=2.1",
+    "tifffile>=2023.7",
+    "Pillow>=10.0",
+    "numcodecs>=0.11",
+    "urllib3>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "matplotlib>=3.7"]
+m7 = ["dynamic-network-architectures>=0.3", "huggingface-hub>=0.20"]
+
+[project.scripts]
+vc-cycle-sheet = "vc_cycle_sheet.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vc_cycle_sheet*"]

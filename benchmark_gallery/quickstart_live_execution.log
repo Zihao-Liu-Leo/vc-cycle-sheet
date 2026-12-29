@@ -1,0 +1,143 @@
+[quickstart] Starting live AWS S3 + HuggingFace verification (mode=smoke, device=mps)...
+[quickstart] Step 1/2: Streaming s3://vesuvius-challenge-open-data/PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr/1 + scrollprize/surface_m7_nnunet...
+{
+  "corridor_nominal_cm2": 1.76,
+  "corridor_box_cm2": 2.347,
+  "unwrapped_valid_area_cm2": 1.887,
+  "solver_grid_shape": [
+    279,
+    64,
+    405
+  ],
+  "tifxyz_grid_shape": [
+    140,
+    203
+  ],
+  "tifxyz_scale": [
+    0.1,
+    0.1
+  ],
+  "sparse_m7_blocks_evaluated": 52,
+  "zarr_chunks_fetched": 1011,
+  "umbilicus_source": "auto_irls_radial_normals",
+  "seed_zyx_work": [
+    4802,
+    2442.0,
+    2239.0
+  ],
+  "seed_radius_mm": 13.035,
+  "wall_m7_sec": 465.8,
+  "wall_solver_sec": 12.3,
+  "wall_total_sec": 478.11,
+  "intensity_baseline": {
+    "valid_area_frac": 1.0,
+    "mean_sheet_ridge_lock": 0.2255,
+    "fiber_highfreq_contrast": 7.4314,
+    "wrap_jump_edges": 181,
+    "steep_edges_gt45deg": 21981,
+    "clamped_vertices": 0
+  },
+  "greedy_1d_snap": {
+    "valid_area_frac": 1.0,
+    "mean_sheet_ridge_lock": 0.8216,
+    "fiber_highfreq_contrast": 6.9191,
+    "wrap_jump_edges": 12840,
+    "steep_edges_gt45deg": 14195,
+    "clamped_vertices": 2242
+  },
+  "wavefront_growpatch_py": {
+    "valid_area_frac": 0.9678,
+    "mean_sheet_ridge_lock": 0.8284,
+    "fiber_highfreq_contrast": 6.5378,
+    "wrap_jump_edges": 3893,
+    "steep_edges_gt45deg": 5279,
+    "clamped_vertices": 580
+  },
+  "wavefront_growpatch": {
+    "valid_area_frac": 0.9678,
+    "mean_sheet_ridge_lock": 0.8284,
+    "fiber_highfreq_contrast": 6.5378,
+    "wrap_jump_edges": 3893,
+    "steep_edges_gt45deg": 5279,
+    "clamped_vertices": 580
+  },
+  "variational_2d_nocycle": {
+    "valid_area_frac": 0.9601,
+    "mean_sheet_ridge_lock": 0.7615,
+    "fiber_highfreq_contrast": 6.6829,
+    "wrap_jump_edges": 0,
+    "steep_edges_gt45deg": 319,
+    "clamped_vertices": 0
+  },
+  "variational_2d_cycle": {
+    "valid_area_frac": 0.9592,
+    "mean_sheet_ridge_lock": 0.762,
+    "fiber_highfreq_contrast": 6.6829,
+    "wrap_jump_edges": 0,
+    "steep_edges_gt45deg": 312,
+    "clamped_vertices": 0,
+    "d_wrap_vox": 11.0,
+    "abstained_area_frac": 0.0408,
+    "cycle_pass_rate_quarter_wrap": 0.998,
+    "cycle_err_median_vox": 0.038,
+    "cycle_err_p95_vox": 0.888,
+    "seed_return_err_vox": 0.134
+  }
+}
+[quickstart] Step 1/2 OK: Validated VC3D .tifxyz -> PHerc0172_sheet.tifxyz
+[quickstart] Step 2/2: Running Mode 2 snap-and-audit-tifxyz off-lamina recovery...
+{
+  "roi_uv_bbox": [
+    0,
+    140,
+    0,
+    203
+  ],
+  "mesh_shape": [
+    140,
+    203
+  ],
+  "valid_area_cm2": 1.892,
+  "d_wrap_work_vox": 11.0,
+  "use_weingarten_curvature": true,
+  "mean_ridge_lock_before": 0.7696,
+  "mean_ridge_lock_local_ct_snap": 0.3691,
+  "mean_ridge_lock_local_m7_snap": 0.8417,
+  "mean_ridge_lock_after": 0.7878,
+  "ridge_lock_gain": 0.0181,
+  "mean_papyrus_ct_before": 150.29,
+  "mean_papyrus_ct_local_ct_snap": 161.43,
+  "mean_papyrus_ct_local_m7_snap": 150.85,
+  "mean_papyrus_ct_after": 150.74,
+  "fiber_sharpness_before": 7.643,
+  "fiber_sharpness_local_ct_snap": 6.497,
+  "fiber_sharpness_local_m7_snap": 7.566,
+  "fiber_sharpness_after": 7.579,
+  "normal_roughness_local_ct_vox": 3.4019,
+  "normal_roughness_local_m7_vox": 2.8376,
+  "normal_roughness_ours_vox": 0.3749,
+  "off_lamina_moire_frac_before": 0.1303,
+  "off_lamina_moire_frac_local_ct_snap": 0.5631,
+  "off_lamina_moire_frac_local_m7_snap": 0.0482,
+  "off_lamina_moire_frac_after": 0.1107,
+  "off_lamina_reduction_pct": 15.01,
+  "mean_abs_snap_work_vox": 0.148,
+  "mean_abs_snap_um": 2.34,
+  "p95_abs_snap_um": 11.0,
+  "flagged_switch_vertex_frac": 0.7966,
+  "sparse_m7_blocks_evaluated": 34,
+  "zarr_chunks_fetched": 286,
+  "wall_total_sec": 318.61
+}
+[quickstart] Step 3/3: Verifying batch-vc3d-dir workspace refinement...
+{
+  "mode": "batch-vc3d-dir",
+  "in_dir": "mode2_PHerc0172_wiggle",
+  "out_dir": "mode3_batch_vc3d_refined",
+  "segments_processed": 1,
+  "segments_flagged_for_switch_review": 1,
+  "total_valid_area_cm2": 1.892,
+  "mean_ridge_lock_before": 0.7696,
+  "mean_ridge_lock_after": 0.7878
+}
+[REPRO COMPLETE] Verified outputs saved -> ./repro_outputs
