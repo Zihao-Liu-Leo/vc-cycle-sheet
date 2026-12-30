@@ -30,6 +30,8 @@ import numpy as np
 from PIL import Image
 import torch
 
+from .seam_gated_v34 import repair_tifxyz_seam_gated_v34
+from .switch_detector_v34 import SWITCH_OPERATING_THRESHOLDS, detect_switches_tifxyz_v34
 from .tifxyz_io import (
     read_vc3d_tifxyz,
     validate_vc3d_tifxyz_dir,
@@ -182,7 +184,13 @@ def _cmd_snap_and_audit(args: argparse.Namespace) -> int:
         roi_max_rows=args.roi_max_rows,
         roi_max_cols=args.roi_max_cols,
     )
-    res = snap_and_audit_tifxyz(surf_in=surf_in, streamer=streamer, m7_predictor=m7, cfg=cfg, device=dev)
+    seed_rc = (int(args.seed_rc[0]), int(args.seed_rc[1])) if getattr(args, "seed_rc", None) is not None else None
+    if getattr(args, "seam_gated_v34", False):
+        res = repair_tifxyz_seam_gated_v34(surf_in=surf_in, streamer=streamer, m7_predictor=m7, cfg=cfg, device=dev, seed_rc=seed_rc)
+        solver_tag = "vc-cycle-sheet/snap-and-audit-tifxyz+seam-gated-v34"
+    else:
+        res = snap_and_audit_tifxyz(surf_in=surf_in, streamer=streamer, m7_predictor=m7, cfg=cfg, device=dev)
+        solver_tag = "vc-cycle-sheet/snap-and-audit-tifxyz"
 
     out_tif = Path(args.out_tifxyz)
     stem = args.segment_id or out_tif.stem
@@ -200,7 +208,7 @@ def _cmd_snap_and_audit(args: argparse.Namespace) -> int:
             "switch_seam_score": res.switch_seam_score,
             "ridge_lock": res.ridge_after,
         },
-        extra_meta={"solver": "vc-cycle-sheet/snap-and-audit-tifxyz", "coord_divisor": args.coord_divisor},
+        extra_meta={"solver": solver_tag, "coord_divisor": args.coord_divisor},
     )
     spec_check = validate_vc3d_tifxyz_dir(out_tif)
     if not spec_check["ok"]:
@@ -276,7 +284,12 @@ def _cmd_batch_vc3d_dir(args: argparse.Namespace) -> int:
     leaderboard: list[dict] = []
     for seg_path in seg_dirs:
         surf_in = read_vc3d_tifxyz(seg_path)
-        res = snap_and_audit_tifxyz(surf_in=surf_in, streamer=streamer, m7_predictor=m7, cfg=cfg, device=dev)
+        if getattr(args, "seam_gated_v34", False):
+            res = repair_tifxyz_seam_gated_v34(surf_in=surf_in, streamer=streamer, m7_predictor=m7, cfg=cfg, device=dev)
+            solver_tag = "vc-cycle-sheet/batch-vc3d-dir+seam-gated-v34"
+        else:
+            res = snap_and_audit_tifxyz(surf_in=surf_in, streamer=streamer, m7_predictor=m7, cfg=cfg, device=dev)
+            solver_tag = "vc-cycle-sheet/batch-vc3d-dir"
         out_seg = out_root / seg_path.name
         stem = seg_path.stem if seg_path.name.endswith(".tifxyz") else seg_path.name
         write_vc3d_tifxyz_from_xyz(
@@ -293,7 +306,7 @@ def _cmd_batch_vc3d_dir(args: argparse.Namespace) -> int:
                 "switch_seam_score": res.switch_seam_score,
                 "ridge_lock": res.ridge_after,
             },
-            extra_meta={"solver": "vc-cycle-sheet/batch-vc3d-dir", "coord_divisor": args.coord_divisor},
+            extra_meta={"solver": solver_tag, "coord_divisor": args.coord_divisor},
         )
         spec_check = validate_vc3d_tifxyz_dir(out_seg)
         if not spec_check["ok"]:
@@ -329,6 +342,73 @@ def _cmd_batch_vc3d_dir(args: argparse.Namespace) -> int:
     }
     (out_root / "batch_audit_leaderboard.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "leaderboard"}, indent=2))
+    return 0
+
+
+def _cmd_detect_switches(args: argparse.Namespace) -> int:
+    dev = _resolve_device(args.device)
+    in_path = Path(args.in_tifxyz)
+    if args.surface_zarr:
+        surf_streamer = OpenScrollZarrStreamer(
+            zarr_source=args.surface_zarr,
+            cache_dir=args.cache_dir,
+            max_workers=args.io_workers,
+        )
+        ct_streamer = None
+        m7 = None
+    else:
+        if not args.zarr:
+            raise ValueError("Provide either `--surface-zarr` (precomputed surface-m7 OME-Zarr) or `--zarr` (raw CT OME-Zarr).")
+        surf_streamer = None
+        ct_streamer = OpenScrollZarrStreamer(
+            zarr_source=args.zarr,
+            s3_fallback_url=args.s3_fallback_url,
+            cache_dir=args.cache_dir,
+            max_workers=args.io_workers,
+        )
+        m7 = SurfaceM7PurePredictor(
+            model_dir=args.m7_model_dir,
+            device=dev,
+            auto_download_hf=not args.no_hf_download,
+        )
+
+    thr = float(args.threshold) if args.threshold is not None else float(SWITCH_OPERATING_THRESHOLDS[args.operating_mode])
+    seg_dirs = _discover_vc3d_segments(in_path) if (in_path.is_dir() and not (in_path / "x.tif").is_file()) else [in_path]
+
+    alarms_map: dict[str, list[list[float]]] = {}
+    details: dict[str, dict] = {}
+    for seg_p in seg_dirs:
+        pid = seg_p.stem if seg_p.name.endswith(".tifxyz") else seg_p.name
+        res = detect_switches_tifxyz_v34(
+            seg_p,
+            surface_streamer=surf_streamer,
+            ct_streamer=ct_streamer,
+            m7_predictor=m7,
+            coord_divisor=args.coord_divisor,
+            threshold=thr,
+            device=dev,
+        )
+        alarms_map[pid] = res["alarms_xyz"]
+        details[pid] = res
+
+    if args.out_alarms_json:
+        out_al = Path(args.out_alarms_json)
+        out_al.parent.mkdir(parents=True, exist_ok=True)
+        out_al.write_text(json.dumps(alarms_map, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if args.out_candidates_json:
+        out_cd = Path(args.out_candidates_json)
+        out_cd.parent.mkdir(parents=True, exist_ok=True)
+        out_cd.write_text(json.dumps(details, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    summary_out = {
+        "mode": "detect-switches",
+        "operating_mode": args.operating_mode if args.threshold is None else "custom",
+        "threshold": round(thr, 4),
+        "patches_processed": len(seg_dirs),
+        "total_alarms": sum(len(v) for v in alarms_map.values()),
+        "total_scored_candidates": sum(len(v["candidates"]) for v in details.values()),
+    }
+    print(json.dumps(summary_out, indent=2))
     return 0
 
 
@@ -378,6 +458,8 @@ def build_parser() -> argparse.ArgumentParser:
     p2.add_argument("--roi-max-rows", type=int, default=960, help="Max UV rows to process (0 = entire .tifxyz)")
     p2.add_argument("--roi-max-cols", type=int, default=1280, help="Max UV cols to process (0 = entire .tifxyz)")
     p2.add_argument("--opt-steps", type=int, default=80)
+    p2.add_argument("--seam-gated-v34", action="store_true", help="Enable Seam-Gated V3.4 5-layer foliated Roof-Duality QPBO selective layer-slip repair")
+    p2.add_argument("--seed-rc", nargs=2, type=int, default=None, metavar=("ROW", "COL"), help="Optional anchor (row, col) on the crop grid for V3.4 layer-slip repair")
     p2.add_argument("--io-workers", type=int, default=24)
     p2.add_argument("--device", default="auto")
     p2.add_argument("--segment-id", default=None)
@@ -403,11 +485,38 @@ def build_parser() -> argparse.ArgumentParser:
     p3.add_argument("--roi-max-rows", type=int, default=960)
     p3.add_argument("--roi-max-cols", type=int, default=1280)
     p3.add_argument("--opt-steps", type=int, default=80)
+    p3.add_argument("--seam-gated-v34", action="store_true", help="Enable Seam-Gated V3.4 selective layer-slip repair across all segments")
     p3.add_argument("--max-segments", type=int, default=0, help="Optional cap on segments processed (0 = all)")
     p3.add_argument("--skip-png", action="store_true", help="Skip diagnostic PNG rendering for maximum throughput")
     p3.add_argument("--io-workers", type=int, default=24)
     p3.add_argument("--device", default="auto")
     p3.set_defaults(func=_cmd_batch_vc3d_dir)
+
+    # Subcommand 4: detect-switches (SwitchBench-compatible V3.4 continuous-score sheet-switch detector)
+    p4 = sub.add_parser(
+        "detect-switches",
+        help="Run V3.4 adaptive-d_wrap sheet-switch detector and export SwitchBench-compatible [x,y,z] alarms + continuous scores",
+    )
+    p4.add_argument("--in-tifxyz", required=True, help="Single .tifxyz patch directory OR parent directory of multiple patches")
+    p4.add_argument("--surface-zarr", default=None, help="Precomputed surface-m7 OME-Zarr path or s3:// / https:// URL")
+    p4.add_argument("--zarr", default=None, help="Raw CT OME-Zarr path or s3:// / https:// URL (used if --surface-zarr is omitted)")
+    p4.add_argument("--s3-fallback-url", default=None)
+    p4.add_argument("--cache-dir", default=None)
+    p4.add_argument("--m7-model-dir", default="scrollprize_m7_cache")
+    p4.add_argument("--no-hf-download", action="store_true")
+    p4.add_argument("--coord-divisor", type=float, default=1.0, help="Patch / Zarr voxel ratio (1.0 for L2 SwitchBench patches, 4.0 for L0->L2)")
+    p4.add_argument(
+        "--operating-mode",
+        choices=list(SWITCH_OPERATING_THRESHOLDS.keys()),
+        default="matched-fa",
+        help="Preset threshold mode: ultra-low-fa (0.9023), matched-fa (0.8648, <= OneSheet FA), balanced (0.5829), high-recall (0.35)",
+    )
+    p4.add_argument("--threshold", type=float, default=None, help="Optional explicit confidence threshold in [0, 1]")
+    p4.add_argument("--out-alarms-json", default=None, help="Output JSON path in official SwitchBench {'patch_id': [[x,y,z], ...]} format")
+    p4.add_argument("--out-candidates-json", default=None, help="Optional output JSON path with full continuous candidate scores & metadata")
+    p4.add_argument("--io-workers", type=int, default=24)
+    p4.add_argument("--device", default="auto")
+    p4.set_defaults(func=_cmd_detect_switches)
 
     return p
 

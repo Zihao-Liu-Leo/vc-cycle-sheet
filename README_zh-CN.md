@@ -1,15 +1,51 @@
-# `vc-cycle-sheet` (`v3.3.0`)：面向赫库兰尼姆古卷虚拟展开的波前锚定单种子变分展平与无漂移 VC3D `.tifxyz` 曲面精修工具包
+# `vc-cycle-sheet` (`v3.4.0`)：面向赫库兰尼姆古卷虚拟展开的波前锚定单种子变分展平与门控分层 `.tifxyz` 错层选择性修复工具包
 
 > **语言切换**：**[English](README.md)** | **[简体中文](README_zh-CN.md)**  
 > **在线门户**：**[交互式成果与图集展示站 (GitHub Pages)](https://zihao-liu-leo.github.io/vc-cycle-sheet/)** · **[免安装在线实时试用工作台 (Hugging Face Space)](https://huggingface.co/spaces/Leo2003818/vc-cycle-sheet)** · **[MIT 开源许可](LICENSE)** · **[第三方声明](THIRD_PARTY_NOTICES.md)**
 
-`vc-cycle-sheet` (`v3.3.0`) 是一套纯几何、开箱即用的赫库兰尼姆炭化纸莎草卷三维虚拟展开命令行工具与 Python 库，仅依赖原始 X-ray CT OME-Zarr 体数据（支持本地读取或从 `s3://vesuvius-challenge-open-data` 匿名流式直连）与公开三维表面检测模型 [`scrollprize/surface_m7_nnunet`](https://huggingface.co/scrollprize/surface_m7_nnunet)，统一打通三大核心生产环节：
+`vc-cycle-sheet` (`v3.4.0`) 是一套纯几何、开箱即用的赫库兰尼姆炭化纸莎草卷三维虚拟展开命令行工具与 Python 库，仅依赖原始 X-ray CT OME-Zarr 体数据（支持本地读取或从 `s3://vesuvius-challenge-open-data` 匿名流式直连）与公开三维表面检测模型 [`scrollprize/surface_m7_nnunet`](https://huggingface.co/scrollprize/surface_m7_nnunet)，统一打通三大核心生产环节：
 
 1. **Mode 1（`trace-from-seed`，单种子连续成面）**：波前骨架锚定二维耦合变分片层求解 + 测地信任视界 + 多环 `A -> B_m -> A` 往返闭环门控，在 `4` 卷公开古卷 `8` 条长程走廊上展开 **`31.75 cm²`** 有效单页（**`0` 条离散跨层突跳边**，在 `27` 层独立人工真值 `.tifxyz` 检验中同层纯度达 **`63.24%`**，削减 **`61.42%`** 错层渗漏顶点）。
-2. **Mode 2（`snap-and-audit-tifxyz`，已有 `.tifxyz` 亚体素锁脊精修与渐进漂移自检）**：折痕自适应抗弯曲亚体素法向锁定 + 精确 Weingarten 第二基本形式曲率解耦，在冻结 `3` 个公开社区墨迹识别模型集成下，将 `6` 个真实希腊字窗的未扰动原始人工 `.tifxyz` Mean AP 从 `0.8340` 推高至 **`0.8407`**（`4/6` 窗口超越人工精标原图，**`6/6` 窗口全胜两套官方 `ScrollPrize/villa` `lasagna` 参数** `0.5530 / 0.4977`），离层扰动恢复达 **`0.8345`**。
-3. **Mode 3（`batch-vc3d-dir`，VC3D 工作区一键批量精修与错层排序）**：直接指向任意 VC3D `paths/` 目录即可输出无缝替换的 `paths_refined/` 与错层风险排行榜 `batch_audit_leaderboard.json`。
+2. **Mode 2（`snap-and-audit-tifxyz [--seam-gated-v34]`，已有 `.tifxyz` 亚体素锁脊精修 + V3.4 五层 Roof-Duality QPBO 错层选择性修复）**：融合精确 Weingarten 第二基本形式曲率解耦、三维 `surface_m7` 跨叶层 Pfaffian 1-形式全纯积分、五层（`m ∈ {-2,-1,0,+1,+2}`）Roof-Duality QPBO / Alpha-Expansion 图割与八通道正交各向异性草纸纤维条码先验；通过**零退化接缝门控（Seam Gate）**在无错层干净网格上 `100%` 保持 `V3.3` 亚体素坐标零退化，在自然跳层或跨层错接网格上选择性将跑层区域拉回种子所在真实纸层。
+3. **Mode 3（`batch-vc3d-dir [--seam-gated-v34]`，VC3D 工作区一键批量精修与错层修复）**：直接指向任意 VC3D `paths/` 目录即可输出无缝替换的 `paths_refined/` 与错层风险排行榜 `batch_audit_leaderboard.json`。
+4. **Mode 4（`detect-switches`，兼容 `SwitchBench-natural` 协议的连续打分跨层错层检测）**：直接对任意 `.tifxyz` 输出 `[x, y, z]` 错层告警坐标与连续置信度得分（支持 `matched-fa`、`low-fa`、`balanced` 等预设阈值档位）。
 
-本仓库内所有汇总指标均由 [`benchmark_gallery/v3_3_master_benchmark_summary.json`](benchmark_gallery/v3_3_master_benchmark_summary.json) 自动生成并经脚本校验。
+本仓库内所有汇总指标均由 [`benchmark_gallery/v3_4_natural_growpatch_repair_summary.json`](benchmark_gallery/v3_4_natural_growpatch_repair_summary.json)、[`benchmark_gallery/v3_4_master_benchmark_summary.json`](benchmark_gallery/v3_4_master_benchmark_summary.json) 与 [`benchmark_gallery/v3_3_master_benchmark_summary.json`](benchmark_gallery/v3_3_master_benchmark_summary.json) 自动生成并经脚本校验。
+
+---
+
+## 0. `v3.4.0` 核心实证：真实自然跳层（零人工注入）`.tifxyz` 选择性修复与 `4` 卷 `24` 窗跨卷泛化基准
+
+### 0.1 真实自然 `GrowPatch-Py` 跳层 `.tifxyz` 选择性修复实证（**100% 零人工偏移 / 零注入接缝**）
+
+![真实自然 GrowPatch-Py 跳层选择性修复与希腊墨迹恢复对比图](benchmark_gallery/fig_v3_4_natural_growpatch_slip_ink_recovery.png)
+
+为彻底检验无人工合成干预下的真实追层错层修复能力，我们在全部 **`24` 个真实人工标注希腊墨迹窗口**（涵盖 `PHercParis4`、`PHerc0139`、`PHerc1667`、`PHerc0814`）上仅从左缘单一确定性种子出发运行未修改的 `GrowPatch-Py` 波前追层生成 `.tifxyz`（零人工注入偏移、零预设错层掩膜），并冻结 `3` 个公开墨迹识别模型集成（`argus-v3 + reader-v3 + reader-v4`）盲测评分（完整逐窗 JSON 见 [`benchmark_gallery/v3_4_natural_growpatch_repair_summary.json`](benchmark_gallery/v3_4_natural_growpatch_repair_summary.json)，可直接拖入 `VC3D` 查看的真实自然跳层修复前后 `.tifxyz` 样例对见 [`benchmark_gallery/natural_slip_tifxyz_examples/`](benchmark_gallery/natural_slip_tifxyz_examples/)）：
+
+- 在真实古卷折痕与压紧贴合层上，`GrowPatch-Py` 在 **`13 / 24` 个窗口自然发生跨层跳层**（跳层面积 `>= 5%`），其余 **`11 / 24` 个窗口保持无跳层干净单层**（其中 `10 / 11` 个干净窗口 `seam_gate_triggered = False`，与 `V3.3` 保持 **`0.00%` 坐标零变动**；唯一边界案例 `PHerc0139 · w039` 在 `4.3%` 锐角折痕处触发门控，已在 [`v3_4_natural_growpatch_repair_summary.json`](benchmark_gallery/v3_4_natural_growpatch_repair_summary.json) 中如实披露）。
+
+| 方法（零人工注入，冻结公开墨迹集成评测） | 全部 `24` 窗 Mean Ink AP | **`13` 个真实自然跳层窗 (`>=5%`) Mean Ink AP** | `13` 窗单层同层纯度 (`↑`) | `13` 窗错层面积占比 (`↓`) |
+|---|---:|---:|---:|---:|
+| 原始自然 `GrowPatch-Py`（`.tifxyz` 输入） | `84.61%` | `80.99%` | `76.70%` | `21.15%` |
+| 官方 `ScrollPrize/villa` `lasagna.offset_ct_snap` | `63.25%` | `63.17%` | `71.37%` | `24.41%` |
+| `vc-cycle-sheet v3.3`（仅亚体素锁脊） | `84.42%` | `80.76%` | `76.73%` | `21.09%` |
+| **`vc-cycle-sheet v3.4` (`--seam-gated-v34` 选择性修复)** | **`85.11%`** | **`82.69%` (`+1.70 AP` vs GP / `+1.93 AP` vs V3.3)** | **`80.43%` (`+3.73%`)** | **`17.36%`** |
+| **`vc-cycle-sheet v3.4` (`五层 Foliated QPBO 全量解`)** | **`85.80%`** | **`83.94%` (`+2.95 AP` vs GP / `+3.18 AP` vs V3.3，`9胜1负`)** | **`83.74%` (`+7.04%`)** | **`14.01%`** |
+| 人工精标纸面真值上界 (Oracle GT) | `89.80%` | `89.91%` | `100.00%` | `0.00%` |
+
+- **典型真实自然跳层 `.tifxyz` 修复案例**（均收录于 [`benchmark_gallery/natural_slip_tifxyz_examples/`](benchmark_gallery/natural_slip_tifxyz_examples/)）：
+  - **`PHerc1667 · w028`**：自然 `GrowPatch-Py` 在右侧折痕处大面积跳往邻层（错层占比 `45.2%`，单层纯度 `53.2%`，`Ink AP = 35.19%`）→ `Seam-Gated V3.4` 将右侧错层区整体拉回种子层，**单层纯度跃升至 `82.0%`（`+28.8%`），`Ink AP` 飙升至 `56.24%`（`+21.05 AP`）**，清晰浮现中央希腊字母 `Α`。
+  - **`PHercParis4 · w03`（未见留出窗）**：自然 `GrowPatch-Py` 在右上角跨层导致希腊字母组合 `ΘΗ` 右竖笔断裂（`Ink AP = 82.41%`，官方 `Lasagna = 52.11%`）→ `Seam-Gated V3.4` 选择性拉回右上错层块，**补齐 `Η` 右竖笔（`Ink AP = 85.01%`，`+2.60 AP`）**。
+  - **`PHerc1667 · w029` / `w031`（未见留出窗）**：`w029` 墨迹 `Ink AP` 从 `74.23%` 提升至 **`75.92%`（`+1.69 AP`）**；`w031` 单层纯度从 `90.8%` 提升至 **`95.7%`（`+4.9%`）**。
+
+### 0.2 四卷 `24` 窗口受控错层基准与 `18` 个未见留出窗口零样本泛化
+
+![四卷 24 窗口未见留出集希腊字母恢复画廊](benchmark_gallery/fig_v3_4_24window_4scroll_holdout_gallery.png)
+
+在跨越 `4` 卷古卷的全部 **`24` 个希腊字窗**（`6` 个开发窗 + **`18` 个零调参未见留出窗**，含跨卷留出 `PHerc0814 · 46527`；完整数据见 [`benchmark_gallery/v3_4_master_benchmark_summary.json`](benchmark_gallery/v3_4_master_benchmark_summary.json)）上：
+- **全部 `24` 窗**：错层输入 `74.47%` / 官方 `Lasagna` `59.40%` / `V3.3` `75.29%` → **`Seam-Gated V3.4` 达 `84.82%`（`+9.53 AP`，`23/24` 胜，`0` 退化）**，同层纯度 `62.66% → 92.85%`。
+- **`18` 个未见留出窗**：`V3.3` `76.50%` → **`Seam-Gated V3.4` 达 `86.94%`（`+10.44 AP`，`18/18` 全胜，`0` 退化）**。
+- **`24` 个无错层干净真值对照窗**：**`0 / 24` 退化**（门控精确保持 `V3.3` `89.64%` 亚体素坐标不变）。
 
 ---
 
@@ -32,18 +68,22 @@
 
 ### 1.2 `SwitchBench-natural` 自然跨层错层检测榜单（`PHercParis4`，`237` 评分切片 / `213` 自然错层事件）
 
-直接调用未修改的官方 `python -m tools.switchbench_kit leaderboard`（完整榜单见 [`benchmark_gallery/switchbench_natural_leaderboard.md`](benchmark_gallery/switchbench_natural_leaderboard.md)）：
+直接调用未修改的官方 `python -m tools.switchbench_kit leaderboard`（完整榜单见 [`benchmark_gallery/switchbench_natural_leaderboard.md`](benchmark_gallery/switchbench_natural_leaderboard.md)，可通过 `vc-cycle-sheet detect-switches` 与 `scripts/run_switchbench_froc_v3_4.py` 完整复现），同时报告**严格等误报预算（`<= OneSheet`：`57` vs `58` 个误报）**与**跨轴向空间两折留出盲测交叉验证**（按 `PHercParis4` 轴向 `Z` 中位数将 `237` 个切片划分为上下半卷，仅在对侧半卷锁定阈值、零样本内调参）：
 
-| 检测器 / 模式 | 总召回率 (`213`) | 突变错层 (`89`) | **渐进漂移 (`122`)** | 误报率 / `100 mm` (`↓`) | 评分切片覆盖率 |
+| 检测器 / 模式 | 总召回率 (`213`) | 突变错层 (`89`) | **渐进漂移 (`122`)** | 误报率 / `100 mm` (`总误报数`) | 评分切片覆盖率 |
 |---|---:|---:|---:|---:|---:|
-| **vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, high-recall)** | **`50.7%` (`108/213`)** | `66.3%` (`59/89`) | **`39.3%` (`48/122`)** | **`1.46`** | `237/237` |
-| **vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, default)** | **`38.0%` (`81/213`)** | `56.2%` (`50/89`) | **`24.6%` (`30/122`)** | **`0.81`** | `237/237` |
-| OneSheet [tuned: cutoff 19 chosen after aggregate scores] | `35.7%` (`76/213`) | `66.3%` (`59/89`) | `13.9%` (`17/122`) | `0.35` | `237/237` |
-| sheet-guard, CT + geometry [tuned: thresholds set on v0 patches] | `30.5%` (`65/213`) | `48.3%` (`43/89`) | `18.0%` (`22/122`) | `0.38` | `237/237` |
-| sheet-guard, CT only [tuned: thresholds set on v0 patches] | `27.7%` (`59/213`) | `44.9%` (`40/89`) | `15.6%` (`19/122`) | `0.30` | `237/237` |
-| sheet-guard, geometry only [tuned: thresholds set on v0 patches] | `22.1%` (`47/213`) | `40.4%` (`36/89`) | `9.0%` (`11/122`) | `0.49` | `237/237` |
-| tifxyz-doctor (any cue) | `11.7%` (`25/213`) | `25.8%` (`23/89`) | `1.6%` (`2/122`) | `0.43` | `237/237` |
-| tifxyz-doctor (coherent-normal-step) | `11.3%` (`24/213`) | `24.7%` (`22/89`) | `1.6%` (`2/122`) | `0.43` | `237/237` |
+| **`vc-cycle-sheet v3.4` (`adaptive-dwrap`, balanced)** | **`49.3%` (`105/213`)** | **`64.0%` (`57/89`)** | **`38.5%` (`47/122`)** | **`0.68` (`112`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (跨轴向空间两折留出盲测 CV，零样本内调参)** | **`43.2%` (`92/213`)** | **`62.9%` (`56/89`)** | **`28.7%` (`35/122`) (`2.06×` OneSheet)** | **`0.43` (`70`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (`matched-FA <= OneSheet`: `57` vs `58` 误报)** | **`40.8%` (`87/213`)** | **`58.4%` (`52/89`)** | **`27.9%` (`34/122`) (`2.00×` OneSheet)** | **`0.35` (`57`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (`low-FA`: `45` vs `58` 误报)** | **`39.4%` (`84/213`)** | **`58.4%` (`52/89`)** | **`25.4%` (`31/122`) (`1.82×` OneSheet)** | **`0.27` (`45`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (`ultra-low-FA`: `26` vs `58` 误报)** | **`32.9%` (`70/213`)** | **`49.4%` (`44/89`)** | **`21.3%` (`26/122`) (`1.53×` OneSheet)** | **`0.16` (`26`)** | `237/237` |
+| `vc-cycle-sheet v3.3` (high-recall) | `50.7%` (`108/213`) | `66.3%` (`59/89`) | `39.3%` (`48/122`) | `1.46` (`239`) | `237/237` |
+| OneSheet [tuned: cutoff 19 chosen after aggregate scores] | `35.7%` (`76/213`) | `66.3%` (`59/89`) | `13.9%` (`17/122`) | `0.35` (`58`) | `237/237` |
+| sheet-guard, CT + geometry [tuned: thresholds set on v0 patches] | `30.5%` (`65/213`) | `48.3%` (`43/89`) | `18.0%` (`22/122`) | `0.38` (`63`) | `237/237` |
+| sheet-guard, CT only [tuned: thresholds set on v0 patches] | `27.7%` (`59/213`) | `44.9%` (`40/89`) | `15.6%` (`19/122`) | `0.30` (`49`) | `237/237` |
+| sheet-guard, geometry only [tuned: thresholds set on v0 patches] | `22.1%` (`47/213`) | `40.4%` (`36/89`) | `9.0%` (`11/122`) | `0.49` (`80`) | `237/237` |
+| tifxyz-doctor (any cue) | `11.7%` (`25/213`) | `25.8%` (`23/89`) | `1.6%` (`2/122`) | `0.43` (`71`) | `237/237` |
+| tifxyz-doctor (coherent-normal-step) | `11.3%` (`24/213`) | `24.7%` (`22/89`) | `1.6%` (`2/122`) | `0.43` (`70`) | `237/237` |
 | windcheck [author-intended: patch mode, no cell floor] | `0.5%` (`1/213`) | `1.1%` (`1/89`) | `0.0%` (`0/122`) | `0.00` | `237/237` |
 | seamcheck [secondary, added after freeze] | `0.0%` (`0/213`) | `0.0%` (`0/89`) | `0.0%` (`0/122`) | `0.00` | `236/237` |
 | windcheck | `0.0%` (`0/213`) | `0.0%` (`0/89`) | `0.0%` (`0/122`) | `0.00` | `28/237` |
@@ -83,12 +123,13 @@ vc-cycle-sheet trace-from-seed \
   --coord-divisor 2.0 --output-voxel-size-um 7.91 --tifxyz-step-vx 10.0 \
   --out-tifxyz ./outputs/PHerc0172_S3_10cm2.tifxyz
 
-# 3. 对单个 VC3D .tifxyz 切片执行折痕自适应亚体素锁脊精修与跨层审计
+# 3. 对单个 VC3D .tifxyz 切片执行亚体素锁脊精修 + V3.4 选择性错层拉回修复
 vc-cycle-sheet snap-and-audit-tifxyz \
-  --in-tifxyz ./input_segments/pherc0139-w016.tifxyz \
-  --zarr s3://vesuvius-challenge-open-data/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr/2 \
+  --in-tifxyz ./benchmark_gallery/natural_slip_tifxyz_examples/aligned__pherc1667-w028/aligned__pherc1667-w028_natural_growpatch.tifxyz \
+  --zarr s3://vesuvius-challenge-open-data/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/2 \
   --coord-divisor 4.0 --output-voxel-size-um 2.399 \
-  --out-tifxyz ./outputs/pherc0139-w016_snapped.tifxyz
+  --seam-gated-v34 \
+  --out-tifxyz ./outputs/pherc1667-w028_repaired.tifxyz
 ```
 
 ---

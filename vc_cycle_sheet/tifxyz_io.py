@@ -73,6 +73,19 @@ def compute_quadmesh_area_vx2(
     return float(np.sum(a1 + a2))
 
 
+def _imread_tif_safe(p: Path) -> np.ndarray:
+    """Read a TIFF array via `tifffile`, falling back cleanly to `PIL.Image` for LZW TIFFs when `imagecodecs` is absent."""
+    try:
+        return tifffile.imread(p)
+    except ValueError as exc:
+        if "imagecodecs" in str(exc):
+            from PIL import Image
+
+            with Image.open(p) as im:
+                return np.array(im)
+        raise
+
+
 def read_vc3d_tifxyz(tifxyz_dir: str | Path) -> TifxyzSurface:
     """Read a VC3D `.tifxyz` directory following `lasagna/tifxyz_format.md` load semantics."""
     d = Path(tifxyz_dir)
@@ -80,9 +93,9 @@ def read_vc3d_tifxyz(tifxyz_dir: str | Path) -> TifxyzSurface:
         if not (d / req).is_file():
             raise FileNotFoundError(f"Missing required .tifxyz file: {d / req}")
 
-    x = tifffile.imread(d / "x.tif").astype(np.float32)
-    y = tifffile.imread(d / "y.tif").astype(np.float32)
-    z = tifffile.imread(d / "z.tif").astype(np.float32)
+    x = _imread_tif_safe(d / "x.tif").astype(np.float32)
+    y = _imread_tif_safe(d / "y.tif").astype(np.float32)
+    z = _imread_tif_safe(d / "z.tif").astype(np.float32)
     if not (x.ndim == 2 and x.shape == y.shape == z.shape):
         raise ValueError(f"Mismatched or non-2D .tifxyz shapes: x={x.shape}, y={y.shape}, z={z.shape}")
 
@@ -99,7 +112,7 @@ def read_vc3d_tifxyz(tifxyz_dir: str | Path) -> TifxyzSurface:
 
     mask_p = d / "mask.tif"
     if mask_p.is_file():
-        m_img = tifffile.imread(mask_p)
+        m_img = _imread_tif_safe(mask_p)
         if m_img.shape == x.shape:
             valid = valid & (m_img >= 255)
 
@@ -109,10 +122,12 @@ def read_vc3d_tifxyz(tifxyz_dir: str | Path) -> TifxyzSurface:
 
     extra: Dict[str, np.ndarray] = {}
     for p in sorted(d.glob("*.tif")):
+        if p.name.startswith("."):
+            continue
         stem = p.stem
         if stem in CORE_TIFXYZ_STEMS:
             continue
-        arr = tifffile.imread(p)
+        arr = _imread_tif_safe(p)
         if arr.shape[:2] == x.shape:
             extra[stem] = arr.astype(np.float32)
 

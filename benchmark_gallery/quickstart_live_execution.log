@@ -1,9 +1,9 @@
-[quickstart] Starting live AWS S3 + HuggingFace verification (mode=smoke, device=mps)...
-[quickstart] Step 1/2: Streaming s3://vesuvius-challenge-open-data/PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr/1 + scrollprize/surface_m7_nnunet...
+[quickstart v3.4.0] Starting live AWS S3 + HuggingFace verification (mode=smoke, device=auto)...
+[quickstart] Step 1/4: Streaming s3://vesuvius-challenge-open-data/PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr/1 + scrollprize/surface_m7_nnunet...
 {
   "corridor_nominal_cm2": 1.76,
-  "corridor_box_cm2": 2.347,
-  "unwrapped_valid_area_cm2": 1.887,
+  "corridor_box_cm2": 2.339,
+  "unwrapped_valid_area_cm2": 1.889,
   "solver_grid_shape": [
     279,
     64,
@@ -26,118 +26,197 @@
     2239.0
   ],
   "seed_radius_mm": 13.035,
-  "wall_m7_sec": 465.8,
-  "wall_solver_sec": 12.3,
-  "wall_total_sec": 478.11,
+  "wall_m7_sec": 34.88,
+  "wall_solver_sec": 6.1,
+  "wall_total_sec": 40.99,
   "intensity_baseline": {
     "valid_area_frac": 1.0,
-    "mean_sheet_ridge_lock": 0.2255,
-    "fiber_highfreq_contrast": 7.4314,
-    "wrap_jump_edges": 181,
-    "steep_edges_gt45deg": 21981,
+    "mean_sheet_ridge_lock": 0.2248,
+    "fiber_highfreq_contrast": 7.4647,
+    "wrap_jump_edges": 180,
+    "steep_edges_gt45deg": 21612,
     "clamped_vertices": 0
   },
   "greedy_1d_snap": {
     "valid_area_frac": 1.0,
-    "mean_sheet_ridge_lock": 0.8216,
-    "fiber_highfreq_contrast": 6.9191,
-    "wrap_jump_edges": 12840,
-    "steep_edges_gt45deg": 14195,
-    "clamped_vertices": 2242
+    "mean_sheet_ridge_lock": 0.821,
+    "fiber_highfreq_contrast": 6.9345,
+    "wrap_jump_edges": 13116,
+    "steep_edges_gt45deg": 14481,
+    "clamped_vertices": 2261
   },
   "wavefront_growpatch_py": {
-    "valid_area_frac": 0.9678,
-    "mean_sheet_ridge_lock": 0.8284,
-    "fiber_highfreq_contrast": 6.5378,
-    "wrap_jump_edges": 3893,
-    "steep_edges_gt45deg": 5279,
-    "clamped_vertices": 580
+    "valid_area_frac": 0.9734,
+    "mean_sheet_ridge_lock": 0.8323,
+    "fiber_highfreq_contrast": 6.5336,
+    "wrap_jump_edges": 3981,
+    "steep_edges_gt45deg": 5456,
+    "clamped_vertices": 225
   },
   "wavefront_growpatch": {
-    "valid_area_frac": 0.9678,
-    "mean_sheet_ridge_lock": 0.8284,
-    "fiber_highfreq_contrast": 6.5378,
-    "wrap_jump_edges": 3893,
-    "steep_edges_gt45deg": 5279,
-    "clamped_vertices": 580
+    "valid_area_frac": 0.9734,
+    "mean_sheet_ridge_lock": 0.8323,
+    "fiber_highfreq_contrast": 6.5336,
+    "wrap_jump_edges": 3981,
+    "steep_edges_gt45deg": 5456,
+    "clamped_vertices": 225
   },
   "variational_2d_nocycle": {
-    "valid_area_frac": 0.9601,
-    "mean_sheet_ridge_lock": 0.7615,
-    "fiber_highfreq_contrast": 6.6829,
+    "valid_area_frac": 0.9617,
+    "mean_sheet_ridge_lock": 0.7667,
+    "fiber_highfreq_contrast": 6.66,
     "wrap_jump_edges": 0,
-    "steep_edges_gt45deg": 319,
+    "steep_edges_gt45deg": 728,
     "clamped_vertices": 0
   },
   "variational_2d_cycle": {
-    "valid_area_frac": 0.9592,
-    "mean_sheet_ridge_lock": 0.762,
-    "fiber_highfreq_contrast": 6.6829,
+    "valid_area_frac": 0.9605,
+    "mean_sheet_ridge_lock": 0.7676,
+    "fiber_highfreq_contrast": 6.6586,
     "wrap_jump_edges": 0,
-    "steep_edges_gt45deg": 312,
+    "steep_edges_gt45deg": 722,
     "clamped_vertices": 0,
     "d_wrap_vox": 11.0,
-    "abstained_area_frac": 0.0408,
-    "cycle_pass_rate_quarter_wrap": 0.998,
-    "cycle_err_median_vox": 0.038,
-    "cycle_err_p95_vox": 0.888,
-    "seed_return_err_vox": 0.134
+    "abstained_area_frac": 0.0395,
+    "cycle_pass_rate_quarter_wrap": 0.9947,
+    "cycle_err_median_vox": 0.039,
+    "cycle_err_p95_vox": 1.049,
+    "seed_return_err_vox": 0.141
   }
 }
-[quickstart] Step 1/2 OK: Validated VC3D .tifxyz -> PHerc0172_sheet.tifxyz
-[quickstart] Step 2/2: Running Mode 2 snap-and-audit-tifxyz off-lamina recovery...
+[quickstart] Step 1/4 OK: Validated VC3D .tifxyz -> PHerc0172_sheet.tifxyz
+[quickstart] Step 2/4: Running Mode 2 snap-and-audit-tifxyz --seam-gated-v34 (clean wiggle + real natural slip)...
 {
   "roi_uv_bbox": [
     0,
-    140,
+    56,
     0,
-    203
+    72
   ],
   "mesh_shape": [
-    140,
-    203
+    56,
+    72
   ],
-  "valid_area_cm2": 1.892,
+  "valid_area_cm2": 0.255,
   "d_wrap_work_vox": 11.0,
   "use_weingarten_curvature": true,
-  "mean_ridge_lock_before": 0.7696,
-  "mean_ridge_lock_local_ct_snap": 0.3691,
-  "mean_ridge_lock_local_m7_snap": 0.8417,
-  "mean_ridge_lock_after": 0.7878,
-  "ridge_lock_gain": 0.0181,
-  "mean_papyrus_ct_before": 150.29,
-  "mean_papyrus_ct_local_ct_snap": 161.43,
-  "mean_papyrus_ct_local_m7_snap": 150.85,
-  "mean_papyrus_ct_after": 150.74,
-  "fiber_sharpness_before": 7.643,
-  "fiber_sharpness_local_ct_snap": 6.497,
-  "fiber_sharpness_local_m7_snap": 7.566,
-  "fiber_sharpness_after": 7.579,
-  "normal_roughness_local_ct_vox": 3.4019,
-  "normal_roughness_local_m7_vox": 2.8376,
-  "normal_roughness_ours_vox": 0.3749,
-  "off_lamina_moire_frac_before": 0.1303,
-  "off_lamina_moire_frac_local_ct_snap": 0.5631,
-  "off_lamina_moire_frac_local_m7_snap": 0.0482,
-  "off_lamina_moire_frac_after": 0.1107,
-  "off_lamina_reduction_pct": 15.01,
-  "mean_abs_snap_work_vox": 0.148,
-  "mean_abs_snap_um": 2.34,
-  "p95_abs_snap_um": 11.0,
-  "flagged_switch_vertex_frac": 0.7966,
-  "sparse_m7_blocks_evaluated": 34,
-  "zarr_chunks_fetched": 286,
-  "wall_total_sec": 318.61
+  "mean_ridge_lock_before": 0.8748,
+  "mean_ridge_lock_local_ct_snap": 0.3815,
+  "mean_ridge_lock_local_m7_snap": 0.9094,
+  "mean_ridge_lock_after": 0.8765,
+  "ridge_lock_gain": 0.0012,
+  "mean_papyrus_ct_before": 149.03,
+  "mean_papyrus_ct_local_ct_snap": 163.35,
+  "mean_papyrus_ct_local_m7_snap": 149.2,
+  "mean_papyrus_ct_after": 149.45,
+  "fiber_sharpness_before": 7.9,
+  "fiber_sharpness_local_ct_snap": 6.043,
+  "fiber_sharpness_local_m7_snap": 7.777,
+  "fiber_sharpness_after": 7.846,
+  "normal_roughness_local_ct_vox": 3.6884,
+  "normal_roughness_local_m7_vox": 2.247,
+  "normal_roughness_ours_vox": 0.1613,
+  "off_lamina_moire_frac_before": 0.0676,
+  "off_lamina_moire_frac_local_ct_snap": 0.5579,
+  "off_lamina_moire_frac_local_m7_snap": 0.0264,
+  "off_lamina_moire_frac_after": 0.0644,
+  "off_lamina_reduction_pct": 4.78,
+  "mean_abs_snap_work_vox": 0.658,
+  "mean_abs_snap_um": 1.13,
+  "p95_abs_snap_um": 5.41,
+  "flagged_switch_vertex_frac": 0.2412,
+  "sparse_m7_blocks_evaluated": 6,
+  "zarr_chunks_fetched": 90,
+  "wall_total_sec": 9.77,
+  "v34_seam_gated": {
+    "dwrap_global_work_vox": 11.0,
+    "seed_rc": [
+      24,
+      50
+    ],
+    "slipped_holonomy_frac": 0.3334,
+    "non_anchor_frac": 0.7158,
+    "repaired_area_frac": 0.0569,
+    "seam_gate_triggered": true,
+    "qpbo_half_integral_events": 2991,
+    "qpbo_abstain_fraction": 0.01771
+  }
 }
-[quickstart] Step 3/3: Verifying batch-vc3d-dir workspace refinement...
+{
+  "roi_uv_bbox": [
+    0,
+    112,
+    0,
+    192
+  ],
+  "mesh_shape": [
+    112,
+    192
+  ],
+  "valid_area_cm2": 0.344,
+  "d_wrap_work_vox": 8.5,
+  "use_weingarten_curvature": true,
+  "mean_ridge_lock_before": 0.8523,
+  "mean_ridge_lock_local_ct_snap": 0.4784,
+  "mean_ridge_lock_local_m7_snap": 0.8629,
+  "mean_ridge_lock_after": 0.8291,
+  "ridge_lock_gain": -0.0237,
+  "mean_papyrus_ct_before": 94.4,
+  "mean_papyrus_ct_local_ct_snap": 123.26,
+  "mean_papyrus_ct_local_m7_snap": 94.04,
+  "mean_papyrus_ct_after": 93.85,
+  "fiber_sharpness_before": 14.633,
+  "fiber_sharpness_local_ct_snap": 9.552,
+  "fiber_sharpness_local_m7_snap": 14.409,
+  "fiber_sharpness_after": 14.447,
+  "normal_roughness_local_ct_vox": 2.4847,
+  "normal_roughness_local_m7_vox": 1.149,
+  "normal_roughness_ours_vox": 0.234,
+  "off_lamina_moire_frac_before": 0.0506,
+  "off_lamina_moire_frac_local_ct_snap": 0.4362,
+  "off_lamina_moire_frac_local_m7_snap": 0.0375,
+  "off_lamina_moire_frac_after": 0.0422,
+  "off_lamina_reduction_pct": 16.54,
+  "mean_abs_snap_work_vox": 1.227,
+  "mean_abs_snap_um": 0.82,
+  "p95_abs_snap_um": 3.7,
+  "flagged_switch_vertex_frac": 0.5037,
+  "sparse_m7_blocks_evaluated": 27,
+  "zarr_chunks_fetched": 226,
+  "wall_total_sec": 77.14,
+  "v34_seam_gated": {
+    "dwrap_global_work_vox": 8.5,
+    "seed_rc": [
+      56,
+      42
+    ],
+    "slipped_holonomy_frac": 0.7099,
+    "non_anchor_frac": 0.9761,
+    "repaired_area_frac": 0.1008,
+    "seam_gate_triggered": true,
+    "qpbo_half_integral_events": 2513,
+    "qpbo_abstain_fraction": 0.06667
+  }
+}
+[quickstart] Step 2b/4 OK: Real natural-slip PHerc1667-w028 repaired (seam_gate_triggered=True)
+[quickstart] Step 3/4: Verifying batch-vc3d-dir --seam-gated-v34 workspace refinement...
 {
   "mode": "batch-vc3d-dir",
   "in_dir": "mode2_PHerc0172_wiggle",
   "out_dir": "mode3_batch_vc3d_refined",
   "segments_processed": 1,
   "segments_flagged_for_switch_review": 1,
-  "total_valid_area_cm2": 1.892,
-  "mean_ridge_lock_before": 0.7696,
-  "mean_ridge_lock_after": 0.7878
+  "total_valid_area_cm2": 0.255,
+  "mean_ridge_lock_before": 0.8748,
+  "mean_ridge_lock_after": 0.8765
 }
-[REPRO COMPLETE] Verified outputs saved -> ./repro_outputs
+[quickstart] Step 4/4: Verifying detect-switches continuous-score CLI...
+{
+  "mode": "detect-switches",
+  "operating_mode": "matched-fa",
+  "threshold": 0.8648,
+  "patches_processed": 1,
+  "total_alarms": 7,
+  "total_scored_candidates": 7
+}
+[REPRO COMPLETE v3.4.0] Verified outputs saved -> ./repro_outputs

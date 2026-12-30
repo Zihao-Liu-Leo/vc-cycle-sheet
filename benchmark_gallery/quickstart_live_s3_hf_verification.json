@@ -1,9 +1,18 @@
 {
   "status": "ok",
-  "version": "3.2.0",
+  "version": "3.4.0",
   "mode": "smoke",
+  "cli_subcommands_verified": [
+    "trace-from-seed",
+    "snap-and-audit-tifxyz --seam-gated-v34",
+    "batch-vc3d-dir --seam-gated-v34",
+    "detect-switches"
+  ],
   "mode1_tifxyz": "PHerc0172_sheet.tifxyz",
-  "mode2_ridge_lock_before": 0.7696,
-  "mode2_ridge_lock_after": 0.7878,
-  "batch_vc3d_segments_processed": 1
+  "mode2_clean_wiggle_seam_gate_triggered": true,
+  "mode2_ridge_lock_before": 0.8748,
+  "mode2_ridge_lock_after": 0.8765,
+  "mode2_real_natural_slip_pherc1667_w028_seam_gate_triggered": true,
+  "batch_vc3d_segments_processed": 1,
+  "detect_switches_scored_candidates_on_pherc1667_w028": 7
 }

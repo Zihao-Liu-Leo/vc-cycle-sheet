@@ -1,13 +1,49 @@
-# `vc-cycle-sheet` (`v3.3.0`): Wavefront-Anchored Seed-to-Sheet Variational Unwrapper & Drift-Free `.tifxyz` Surface Refiner for VC3D
+# `vc-cycle-sheet` (`v3.4.0`): Wavefront-Anchored Seed-to-Sheet Variational Unwrapper & Seam-Gated Foliated `.tifxyz` Layer-Slip Refiner for VC3D
 
 > **Language**: **[English](README.md)** | **[简体中文](README_zh-CN.md)**  
 > **Live Links**: **[Interactive Results Showcase (GitHub Pages)](https://zihao-liu-leo.github.io/vc-cycle-sheet/)** · **[Try Live Online Workbench (Hugging Face Space)](https://huggingface.co/spaces/Leo2003818/vc-cycle-sheet)**
 
 **Open-Source Contribution for Herculaneum Scroll Virtual Unwrapping ([MIT License](LICENSE) · [Third-Party Notices](THIRD_PARTY_NOTICES.md))**
 
-`vc-cycle-sheet` (`v3.3.0`) is a standalone, GitHub-ready pure-geometry command-line toolkit and Python library for **continuous single-sheet papyrus unwrapping from a single seed (`Mode 1: trace-from-seed`)**, **crease-adaptive sub-voxel VC3D `.tifxyz` surface snapping with built-in gradual-drift self-verification (`Mode 2: snap-and-audit-tifxyz`)**, and **one-command VC3D `paths/` workspace batch refinement (`Mode 3: batch-vc3d-dir`)** on closely packed Herculaneum scrolls — using **only** raw X-ray CT OME-Zarr volumes (local or streamed directly from `s3://vesuvius-challenge-open-data`) and the public [`scrollprize/surface_m7_nnunet`](https://huggingface.co/scrollprize/surface_m7_nnunet) 3D surface detector.
+`vc-cycle-sheet` (`v3.4.0`) is a standalone, GitHub-ready pure-geometry command-line toolkit and Python library unifying **four official CLI workflows** on closely packed Herculaneum scrolls — **continuous single-sheet papyrus unwrapping from a single seed (`Mode 1: trace-from-seed`)**, **crease-adaptive sub-voxel VC3D `.tifxyz` surface snapping + Seam-Gated V3.4 5-layer foliated Roof-Duality QPBO selective layer-slip repair (`Mode 2: snap-and-audit-tifxyz [--seam-gated-v34]`)**, **one-command VC3D `paths/` workspace batch refinement (`Mode 3: batch-vc3d-dir [--seam-gated-v34]`)**, and **SwitchBench-compatible continuous-score sheet-switch detection (`Mode 4: detect-switches`)** — using **only** raw X-ray CT OME-Zarr volumes (local or streamed directly from `s3://vesuvius-challenge-open-data`) and the public [`scrollprize/surface_m7_nnunet`](https://huggingface.co/scrollprize/surface_m7_nnunet) 3D surface detector.
 
-All summary tables and figures in this README are programmatically generated from [`benchmark_gallery/v3_3_master_benchmark_summary.json`](benchmark_gallery/v3_3_master_benchmark_summary.json).
+All summary tables and figures in this README are programmatically generated from [`benchmark_gallery/v3_4_natural_growpatch_repair_summary.json`](benchmark_gallery/v3_4_natural_growpatch_repair_summary.json), [`benchmark_gallery/v3_4_master_benchmark_summary.json`](benchmark_gallery/v3_4_master_benchmark_summary.json), and [`benchmark_gallery/v3_3_master_benchmark_summary.json`](benchmark_gallery/v3_3_master_benchmark_summary.json).
+
+---
+
+## 1A. New in `v3.4.0`: Selective Layer-Slip Repair (`--seam-gated-v34`) — Real Natural `GrowPatch-Py` `.tifxyz` Slips & 24-Window Four-Scroll Holdout Benchmark
+
+### A. Real Natural Single-Seed `GrowPatch-Py` `.tifxyz` Layer-Slip Repair (**Zero Synthetic Injection**)
+
+![Genuine Natural GrowPatch-Py Layer-Slip Selective Repair & Greek Ink Recovery](benchmark_gallery/fig_v3_4_natural_growpatch_slip_ink_recovery.png)
+
+To validate `Seam-Gated V3.4` (`vc_cycle_sheet.seam_gated_v34`) on **100% organic tracer failures with zero synthetic offset and zero injected seam mask**, we run unmodified single-seed `GrowPatch-Py` wavefront tracing (`mesh_step = 4 px` over a pure 6-DOF global scroll cylinder chart) across all **`24` human-annotated Greek ink windows** (`PHercParis4`, `PHerc0139`, `PHerc1667`, `PHerc0814`) using **only** public CT + `scrollprize/surface_m7_nnunet`, and score every exported `.tifxyz` with the **100% frozen public ink reader ensemble** (`ruiconte/argus-v3 + domenicor046/reader-v3 + domenicor046/reader-v4`; full per-window JSON in [`benchmark_gallery/v3_4_natural_growpatch_repair_summary.json`](benchmark_gallery/v3_4_natural_growpatch_repair_summary.json) and VC3D-ready `.tifxyz` before/after pairs in [`benchmark_gallery/natural_slip_tifxyz_examples/`](benchmark_gallery/natural_slip_tifxyz_examples/)):
+
+- **`13 / 24` windows naturally exhibit genuine organic wrap-jumps (`slipped area >= 5%`)** across compressed Herculaneum creases, while **`11 / 24` windows remain clean (`slipped area < 5%`)**, serving as built-in negative controls (`10 / 11` clean windows keep `seam_gate_triggered = False` with **exact `0.00%` coordinate change** relative to `V3.3`; the sole border case `PHerc0139 · w039` at `4.3%` V-crease slip triggers the gate and is reported transparently in [`v3_4_natural_growpatch_repair_summary.json`](benchmark_gallery/v3_4_natural_growpatch_repair_summary.json)).
+
+| Method (`Zero Synthetic Injection`, Frozen Public Ink Ensemble) | All `24` Windows Mean Ink AP | **`13` Natural-Slip Windows (`>=5%`) Mean Ink AP** | `13` Natural-Slip Same-Wrap Purity (`↑`) | `13` Natural-Slip Slipped Area (`↓`) |
+|---|---:|---:|---:|---:|
+| Natural Single-Seed `GrowPatch-Py` (`.tifxyz` Input) | `84.61%` | `80.99%` | `76.70%` | `21.15%` |
+| Official `ScrollPrize/villa` `lasagna.offset_ct_snap` | `63.25%` | `63.17%` | `71.37%` | `24.41%` |
+| `vc-cycle-sheet v3.3` (Sub-Voxel Weingarten Snap Only) | `84.42%` | `80.76%` | `76.73%` | `21.09%` |
+| **`vc-cycle-sheet v3.4` (`--seam-gated-v34`, Selective Repair)** | **`85.11%`** | **`82.69%` (`+1.70 AP` vs GP / `+1.93 AP` vs V3.3)** | **`80.43%` (`+3.73%`)** | **`17.36%`** |
+| **`vc-cycle-sheet v3.4` (`5-Layer Foliated QPBO + Fiber Barcode`)** | **`85.80%`** | **`83.94%` (`+2.95 AP` vs GP / `+3.18 AP` vs V3.3, `9W/1L`)** | **`83.74%` (`+7.04%`)** | **`14.01%`** |
+| Human Annotated Sheet Oracle Reference | `89.80%` | `89.91%` | `100.00%` | `0.00%` |
+
+**Representative VC3D `.tifxyz` Before/After Pairs Included in [`benchmark_gallery/natural_slip_tifxyz_examples/`](benchmark_gallery/natural_slip_tifxyz_examples/)**:
+- **`PHerc1667 · w028`**: Natural `GrowPatch-Py` slips across `45.2%` of the window (`Purity = 53.2%`, `Ink AP = 35.19%`) → `Seam-Gated V3.4` pulls the slipped right basin back onto the anchor sheet (**`Purity = 82.0%` (`+28.8%`)**, **`Ink AP = 56.24%` (`+21.05 AP`)**, recovering Greek `Α`).
+- **`PHercParis4 · w03` (Holdout)**: Natural `GrowPatch-Py` clips the right vertical stroke of Greek `ΘΗ` (`Ink AP = 82.41%`, `Lasagna = 52.11%`) → `Seam-Gated V3.4` restores the slipped top-right stroke (**`Ink AP = 85.01%` (`+2.60 AP`)**, `Letters: 4 → 5`).
+- **`PHerc1667 · w029` (Holdout)**: Natural slip `29.3% → 24.2%`, `Purity = 68.2% → 73.0%`, **`Ink AP = 74.23% → 75.92%` (`+1.69 AP`)**.
+- **`PHerc1667 · w031` (Holdout)**: Natural slip `8.3% → 3.5%`, **`Purity = 90.8% → 95.7%` (`+4.9%`)**, `Ink AP = 83.21%` vs `Lasagna = 50.95%`.
+
+### B. 24-Window Four-Scroll Controlled Layer-Slip Benchmark & 18-Window Unseen Holdout Generalization
+
+![Four-Scroll 24-Window Unseen Holdout Gallery](benchmark_gallery/fig_v3_4_24window_4scroll_holdout_gallery.png)
+
+Across **`24` Greek ink windows spanning `4` scrolls** (`6` canonical development windows + **`18` strictly unseen zero-shot holdout windows** including cross-scroll `PHerc0814 · 46527`; full data in [`benchmark_gallery/v3_4_master_benchmark_summary.json`](benchmark_gallery/v3_4_master_benchmark_summary.json)):
+- **All `24` Windows**: Slipped Input `74.47%` / Official `Lasagna` `59.40%` / `V3.3` `75.29%` → **`Seam-Gated V3.4`: `84.82%` (`+9.53 AP`, `23/24` wins, `0` regressions)**, `Same-Wrap Purity`: `62.66% → 92.85%`.
+- **`18` Unseen Zero-Shot Holdouts**: `V3.3` `76.50%` → **`Seam-Gated V3.4`: `86.94%` (`+10.44 AP`, `18/18` wins, `0` regressions)**.
+- **Clean Unperturbed Single-Sheet Control (`24/24` Windows)**: **`0 / 24` regressions** (`Seam-Gated V3.4` matches `V3.3` `89.64%` bit-for-bit when no switch seam is present).
 
 ---
 
@@ -37,7 +73,7 @@ To verify generalizability on **independent external community benchmarks** usin
 
 ### A. `layerslip-20` Long-Range Sheet-Slip Repair Benchmark (`20` Cases Across `PHerc0211`, `0343`, `0841`, `1447`)
 
-Evaluated with the untouched official `layerslip/testset/score.py` ([`benchmark_gallery/layerslip20_official_summary.txt`](benchmark_gallery/layerslip20_official_summary.txt)) using **only** the blind exported `trace/*.npy`, `seed_zyx`, and public `surface-m7-L0-th0.2.zarr` predictions:
+Evaluated with the untouched official `layerslip/testset/score.py` ([`benchmark_gallery/layerslip20_official_summary.txt`](benchmark_gallery/layerslip20_official_summary.txt)) using **only** the blind exported `trace/*.npy`, `seed_zyx`, and public `surface-m7-L0-th0.2.zarr` predictions (reporting both the `100%`-area-retaining full transport mode and the cycle-confidence gated mode, which trims `~8.1%` / `10.8%` uncertain seam vertices for higher precision; full per-case forensics including `PHerc0841` in [`v3_4_master_benchmark_summary.json`](benchmark_gallery/v3_4_master_benchmark_summary.json)):
 
 | Method (`20` Cases, `4` Scrolls) | Outer Radius | `F1 @ 3 vox` | `F1 @ 5 vox` | **`F1 @ 6 vox` (Primary)** | `F1 @ 10 vox` | `Precision @ 6` | `Recall @ 6` |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -52,18 +88,22 @@ Evaluated with the untouched official `layerslip/testset/score.py` ([`benchmark_
 
 ### B. `SwitchBench-natural` (`PHercParis4`, `237` Scored Patches / `213` Real Natural Switches: `89` Abrupt + `122` Gradual)
 
-Evaluated with the untouched official `python3 -m tools.switchbench_kit leaderboard` ([`benchmark_gallery/switchbench_natural_leaderboard.md`](benchmark_gallery/switchbench_natural_leaderboard.md)) across all `237/237` (`100%` coverage) `PHercParis4` patches:
+Evaluated with the untouched official `python3 -m tools.switchbench_kit leaderboard` ([`benchmark_gallery/switchbench_natural_leaderboard.md`](benchmark_gallery/switchbench_natural_leaderboard.md); reproducible via `vc-cycle-sheet detect-switches` and `scripts/run_switchbench_froc_v3_4.py`) across all `237/237` (`100%` coverage) `PHercParis4` patches — including **exact matched false-alarm budget (`<= OneSheet`: `57` vs `58` FAs)** and **strict Spatial Axial-Z 2-Fold Out-of-Fold Blind Cross-Validation** (`calibrating threshold strictly on the opposite scroll half Z < 12801 vs Z >= 12801 with zero in-sample threshold tuning`):
 
-| Method (`Full 237-Patch Coverage`) | Overall Recall (`213`) | Abrupt Recall (`89`) | **Gradual-Drift Recall (`122`)** | False Alarms / `100 mm` | Patch Coverage |
+| Method (`Full 237-Patch Coverage`) | Overall Recall (`213`) | Abrupt Recall (`89`) | **Gradual-Drift Recall (`122`)** | False Alarms / `100 mm` (`Count`) | Patch Coverage |
 |---|---:|---:|---:|---:|---:|
-| **`vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, default)`** | **38.0% (81/213)** | **56.2% (50/89)** | **24.6% (30/122)** | **0.81** | `237/237` |
-| **`vc-cycle-sheet v3.3 (Weingarten + surface_m7 lamina-phase, high-recall)`** | **50.7% (108/213)** | **66.3% (59/89)** | **39.3% (48/122)** | **1.46** | `237/237` |
-| `OneSheet [tuned: cutoff 19 chosen after aggregate scores]` | `35.7% (76/213)` | `66.3% (59/89)` | `13.9% (17/122)` | `0.35` | `237/237` |
-| `sheet-guard, CT + geometry [tuned: thresholds set on v0 patches]` | `30.5% (65/213)` | `48.3% (43/89)` | `18.0% (22/122)` | `0.38` | `237/237` |
-| `sheet-guard, CT only [tuned: thresholds set on v0 patches]` | `27.7% (59/213)` | `44.9% (40/89)` | `15.6% (19/122)` | `0.30` | `237/237` |
-| `sheet-guard, geometry only [tuned: thresholds set on v0 patches]` | `22.1% (47/213)` | `40.4% (36/89)` | `9.0% (11/122)` | `0.49` | `237/237` |
-| `tifxyz-doctor (any cue)` | `11.7% (25/213)` | `25.8% (23/89)` | `1.6% (2/122)` | `0.43` | `237/237` |
-| `tifxyz-doctor (coherent-normal-step)` | `11.3% (24/213)` | `24.7% (22/89)` | `1.6% (2/122)` | `0.43` | `237/237` |
+| **`vc-cycle-sheet v3.4` (`adaptive-dwrap`, balanced)** | **`49.3% (105/213)`** | **`64.0% (57/89)`** | **`38.5% (47/122)`** | **`0.68` (`112`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (Spatial 2-Fold Out-of-Fold Blind CV)** | **`43.2% (92/213)`** | **`62.9% (56/89)`** | **`28.7% (35/122)` (`2.06×` OneSheet)** | **`0.43` (`70`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (`matched-FA <= OneSheet`: `57` vs `58` FAs)** | **`40.8% (87/213)`** | **`58.4% (52/89)`** | **`27.9% (34/122)` (`2.00×` OneSheet)** | **`0.35` (`57`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (`low-FA`: `45` vs `58` FAs)** | **`39.4% (84/213)`** | **`58.4% (52/89)`** | **`25.4% (31/122)` (`1.82×` OneSheet)** | **`0.27` (`45`)** | `237/237` |
+| **`vc-cycle-sheet v3.4` (`ultra-low-FA`: `26` vs `58` FAs)** | **`32.9% (70/213)`** | **`49.4% (44/89)`** | **`21.3% (26/122)` (`1.53×` OneSheet)** | **`0.16` (`26`)** | `237/237` |
+| `vc-cycle-sheet v3.3` (high-recall audit mode) | `50.7% (108/213)` | `66.3% (59/89)` | `39.3% (48/122)` | `1.46` (`239`) | `237/237` |
+| `OneSheet [tuned: cutoff 19 chosen after aggregate scores]` | `35.7% (76/213)` | `66.3% (59/89)` | `13.9% (17/122)` | `0.35` (`58`) | `237/237` |
+| `sheet-guard, CT + geometry [tuned: thresholds set on v0 patches]` | `30.5% (65/213)` | `48.3% (43/89)` | `18.0% (22/122)` | `0.38` (`63`) | `237/237` |
+| `sheet-guard, CT only [tuned: thresholds set on v0 patches]` | `27.7% (59/213)` | `44.9% (40/89)` | `15.6% (19/122)` | `0.30` (`49`) | `237/237` |
+| `sheet-guard, geometry only [tuned: thresholds set on v0 patches]` | `22.1% (47/213)` | `40.4% (36/89)` | `9.0% (11/122)` | `0.49` (`80`) | `237/237` |
+| `tifxyz-doctor (any cue)` | `11.7% (25/213)` | `25.8% (23/89)` | `1.6% (2/122)` | `0.43` (`71`) | `237/237` |
+| `tifxyz-doctor (coherent-normal-step)` | `11.3% (24/213)` | `24.7% (22/89)` | `1.6% (2/122)` | `0.43` (`70`) | `237/237` |
 
 ---
 
@@ -98,12 +138,20 @@ vc-cycle-sheet trace-from-seed \
   --coord-divisor 2.0 --output-voxel-size-um 7.91 --tifxyz-step-vx 10.0 \
   --out-tifxyz ./outputs/PHerc0172_S3_10cm2.tifxyz
 
-# 3. Sub-voxel snap & sheet-switch audit a single VC3D .tifxyz segment
+# 3. Sub-voxel snap, sheet-switch audit, and Seam-Gated V3.4 selective layer-slip repair on a VC3D .tifxyz segment
 vc-cycle-sheet snap-and-audit-tifxyz \
-  --in-tifxyz ./input_segments/pherc0139-w016.tifxyz \
-  --zarr s3://vesuvius-challenge-open-data/PHerc0139/volumes/20260102150214-2.399um-0.2m-78keV-masked.zarr/2 \
+  --in-tifxyz ./benchmark_gallery/natural_slip_tifxyz_examples/aligned__pherc1667-w028/aligned__pherc1667-w028_natural_growpatch.tifxyz \
+  --zarr s3://vesuvius-challenge-open-data/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/2 \
   --coord-divisor 4.0 --output-voxel-size-um 2.399 \
-  --out-tifxyz ./outputs/pherc0139-w016_snapped.tifxyz
+  --seam-gated-v34 \
+  --out-tifxyz ./outputs/pherc1667-w028_repaired.tifxyz
+
+# 4. Export SwitchBench-compatible [x, y, z] sheet-switch alarms + continuous confidence scores
+vc-cycle-sheet detect-switches \
+  --in-tifxyz ./benchmark_gallery/natural_slip_tifxyz_examples/aligned__pherc1667-w028/aligned__pherc1667-w028_natural_growpatch.tifxyz \
+  --zarr s3://vesuvius-challenge-open-data/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr/2 \
+  --coord-divisor 4.0 --operating-mode matched-fa \
+  --out-alarms-json ./outputs/alarms.json --out-candidates-json ./outputs/candidates.json
 ```
 
 ---
@@ -160,7 +208,7 @@ Additional raw CT fiber comparison vs Official `lasagna`: [`fig_v2_mode2_lasagna
 
 ### 4.2 Per-Corridor Mode 1 Results (`Identical Seeds Across 4 Public Scrolls`)
 
-| Corridor ID | Scroll | Valid Area (`v3.2`) | `v3.2` Valid % | `w/o Gate` Valid % | `GrowPatch-Py` Valid % | `v3.2` Jump Edges | Mean Ridge Lock | Seed Closure Error |
+| Corridor ID | Scroll | Valid Area (`v3.3`) | `v3.3` Valid % | `w/o Gate` Valid % | `GrowPatch-Py` Valid % | `v3.3` Jump Edges | Mean Ridge Lock | Seed Closure Error |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | [`PHercParis4_secA_10cm2`](benchmark_gallery/PHercParis4_secA_10cm2_diagnostic.png) | `PHercParis4` | `0.80 cm²` | `8.22%` | `59.63%` | `5.86%` (`4668` jumps) | `0` | `0.6969` | `0.13 vox` |
 | [`PHercParis4_secB_12cm2`](benchmark_gallery/PHercParis4_secB_12cm2_diagnostic.png) | `PHercParis4` | `2.40 cm²` | `20.77%` | `50.42%` | `12.53%` (`6353` jumps) | `0` | `0.4957` | `0.16 vox` |
@@ -181,7 +229,7 @@ Evaluating all 5 methods against **`27` independent human-annotated `.tifxyz` wr
 | 1D Row-Wise Greedy | `1,371,044` | `707,012` | `38.61%` | `61.39%` | `10.80 µm` |
 | Wavefront-GrowPatch-Py | `429,936` | `54,744` | `76.65%` | `23.35%` | `11.06 µm` |
 | vc-cycle-sheet (w/o Cycle/Horizon Gate) | `930,660` | `351,740` | `51.68%` | `48.32%` | `11.51 µm` |
-| vc-cycle-sheet v3.2 (Full) | `588,404` | `135,688` | `63.24%` | `36.76%` | `11.78 µm` |
+| vc-cycle-sheet v3.3 (Full) | `588,404` | `135,688` | `63.24%` | `36.76%` | `11.78 µm` |
 
 ---
 

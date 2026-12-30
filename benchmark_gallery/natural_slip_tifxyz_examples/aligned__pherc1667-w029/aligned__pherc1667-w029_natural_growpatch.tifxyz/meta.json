@@ -1,0 +1,32 @@
+{
+  "uuid": "aligned__pherc1667-w029_natural_growpatch",
+  "name": "aligned__pherc1667-w029_natural_growpatch",
+  "type": "seg",
+  "format": "tifxyz",
+  "scale": [
+    0.0625,
+    0.0625
+  ],
+  "bbox": [
+    [
+      3382.1875,
+      8806.2890625,
+      8863.0537109375
+    ],
+    [
+      6097.15478515625,
+      10860.6484375,
+      10738.70703125
+    ]
+  ],
+  "area_vx2": 6832721.955,
+  "area_mm2": 39.3237,
+  "area_cm2": 0.3932,
+  "voxel_size_um": 2.399,
+  "valid_vertex_fraction": 1.0,
+  "tracer": "GrowPatch-Py (single-seed natural trace, zero synthetic injection)",
+  "seed_rc": [
+    224,
+    169
+  ]
+}

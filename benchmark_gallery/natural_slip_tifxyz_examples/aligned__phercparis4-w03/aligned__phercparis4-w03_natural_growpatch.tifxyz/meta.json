@@ -1,0 +1,32 @@
+{
+  "uuid": "aligned__phercparis4-w03_natural_growpatch",
+  "name": "aligned__phercparis4-w03_natural_growpatch",
+  "type": "seg",
+  "format": "tifxyz",
+  "scale": [
+    0.0625,
+    0.0625
+  ],
+  "bbox": [
+    [
+      15823.6044921875,
+      12666.8193359375,
+      44809.90625
+    ],
+    [
+      17202.623046875,
+      16091.9404296875,
+      47279.82421875
+    ]
+  ],
+  "area_vx2": 6593330.685,
+  "area_mm2": 37.9776,
+  "area_cm2": 0.3798,
+  "voxel_size_um": 2.4,
+  "valid_vertex_fraction": 1.0,
+  "tracer": "GrowPatch-Py (single-seed natural trace, zero synthetic injection)",
+  "seed_rc": [
+    224,
+    169
+  ]
+}

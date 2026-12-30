@@ -1,0 +1,32 @@
+{
+  "uuid": "aligned__pherc1667-w031_v34_seam_repaired",
+  "name": "aligned__pherc1667-w031_v34_seam_repaired",
+  "type": "seg",
+  "format": "tifxyz",
+  "scale": [
+    0.0625,
+    0.0625
+  ],
+  "bbox": [
+    [
+      6386.591796875,
+      2819.447021484375,
+      24473.70703125
+    ],
+    [
+      9656.326171875,
+      3907.483154296875,
+      26498.8515625
+    ]
+  ],
+  "area_vx2": 5461750.155,
+  "area_mm2": 31.4335,
+  "area_cm2": 0.3143,
+  "voxel_size_um": 2.399,
+  "valid_vertex_fraction": 0.99963,
+  "refiner": "vc-cycle-sheet Seam-Gated V3.4 (5-Layer QPBO + Fiber)",
+  "seed_rc": [
+    224,
+    169
+  ]
+}

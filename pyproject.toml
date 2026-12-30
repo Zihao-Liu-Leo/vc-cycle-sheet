@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vc-cycle-sheet"
-version = "3.3.0"
-description = "Wavefront-Anchored Seed-to-Sheet Variational Unwrapper & Drift-Free VC3D .tifxyz Surface Refiner for Herculaneum Scrolls"
+version = "3.4.0"
+description = "Wavefront-Anchored Seed-to-Sheet Variational Unwrapper & Seam-Gated V3.4 Foliated VC3D .tifxyz Layer-Slip Refiner for Herculaneum Scrolls"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
