@@ -137,7 +137,70 @@
     }
     .pill.active { border-color: var(--green); color: var(--green); font-weight: 700; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 960px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+    .wf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .wf-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 15px;
+    }
+    .wf-step.v34-step { border-top-color: var(--green); }
+    .wf-step .step-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .wf-step.v34-step .step-tag { color: var(--green); }
+    .wf-step h3 { font-size: 14.5px; margin-bottom: 7px; color: var(--text); }
+    .wf-step p { font-size: 12.8px; color: var(--muted); line-height: 1.5; }
+    .wf-step code {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: #0b0f17;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .rm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    @media (max-width: 860px) { .rm-grid { grid-template-columns: 1fr; } }
+    .rm-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .rm-card.priority { border-left-color: var(--green); }
+    .rm-card.horizon { border-left-color: var(--amber); }
+    .rm-badge {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .rm-card.priority .rm-badge { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .rm-card.horizon .rm-badge { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+    .rm-card h3 { font-size: 15.5px; margin-bottom: 8px; }
+    .rm-card ul { padding-left: 18px; color: var(--muted); font-size: 13.2px; }
+    .rm-card li { margin-bottom: 6px; }
     pre {
       background: #070b12;
       border: 1px solid var(--border);
@@ -204,14 +267,139 @@
     </section>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('comm')" id="tabBtnComm">1. Community Benchmarks (layerslip-20 &amp; SwitchBench)</button>
-      <button class="tab-btn" onclick="switchTab('mode2')" id="tabBtnM2">2. Mode 2: Downstream Greek Ink Readability (6 Windows)</button>
-      <button class="tab-btn" onclick="switchTab('mode1')" id="tabBtnM1">3. Mode 1: Seed-to-Sheet Unwrapping (8 Corridors)</button>
-      <button class="tab-btn" onclick="switchTab('try')" id="tabBtnTry">4. Live Web Workbench &amp; 1-Command CLI</button>
+      <button class="tab-btn active" onclick="switchTab('workflow')" id="tabBtnWf">1. Implemented Workflow &amp; Architecture</button>
+      <button class="tab-btn" onclick="switchTab('comm')" id="tabBtnComm">2. Community Benchmarks &amp; V3.4 Results</button>
+      <button class="tab-btn" onclick="switchTab('mode2')" id="tabBtnM2">3. Mode 2: Greek Ink Readability</button>
+      <button class="tab-btn" onclick="switchTab('mode1')" id="tabBtnM1">4. Mode 1: 4-Scroll Corridors</button>
+      <button class="tab-btn" onclick="switchTab('roadmap')" id="tabBtnRm">5. Future Roadmap &amp; Ongoing Work</button>
+      <button class="tab-btn" onclick="switchTab('try')" id="tabBtnTry">6. Live Workbench &amp; 1-Command CLI</button>
     </div>
 
+    <!-- TAB 0: IMPLEMENTED WORKFLOW & SYSTEM ARCHITECTURE -->
+    <section class="panel active" id="panel-workflow">
+      <div class="card">
+        <h2 id="wfDiagramTitle">End-to-End Geometric Unwrapping &amp; Seam-Gated Layer-Slip Repair Pipeline (v3.4.0)</h2>
+        <p class="sub" id="wfDiagramSub">Zero-download cloud OME-Zarr streaming &rarr; coupled cycle-verified single-sheet growth &rarr; Weingarten curvature-decoupled switch auditing &rarr; 5-layer Roof-Duality QPBO selective repair &rarr; sub-voxel ridge locking &amp; VC3D .tifxyz export.</p>
+
+        <!-- Clean responsive dark-mode SVG Architecture Diagram -->
+        <div style="overflow-x:auto; background:#070b12; border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:16px;">
+          <svg viewBox="0 0 1120 235" width="100%" style="min-width:860px; display:block;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+              <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              </marker>
+            </defs>
+            <!-- Stage 0 -->
+            <rect x="12" y="28" width="190" height="175" rx="8" fill="#121826" stroke="#263248" stroke-width="1.5"/>
+            <text x="24" y="52" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">STAGE 0 · CLOUD STREAM</text>
+            <text x="24" y="74" fill="#f1f5f9" font-family="sans-serif" font-size="13" font-weight="bold">Public S3 + m7 Ridge Field</text>
+            <text x="24" y="97" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• AWS S3 OME-Zarr range HTTP</text>
+            <text x="24" y="116" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• surface_m7 4× sub-grid ridge</text>
+            <text x="24" y="135" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• Seed (z,y,x) or VC3D .tifxyz</text>
+            <rect x="24" y="156" width="164" height="32" rx="5" fill="#0b0f17" stroke="#263248"/>
+            <text x="32" y="176" fill="#cbd5e1" font-family="monospace" font-size="10.5">zarr_stream.py · tifxyz_io.py</text>
+
+            <line x1="202" y1="115" x2="230" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+            <!-- Stage 1 -->
+            <rect x="234" y="28" width="200" height="175" rx="8" fill="#121826" stroke="#263248" stroke-width="1.5"/>
+            <text x="246" y="52" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">STAGE 1 · MODE 1 UNWRAP</text>
+            <text x="246" y="74" fill="#f1f5f9" font-family="sans-serif" font-size="13" font-weight="bold">Wavefront-Anchored Growth</text>
+            <text x="246" y="97" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• Coupled 2D variational sheet</text>
+            <text x="246" y="116" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• 2×2 plaquette holonomy ∮dl=0</text>
+            <text x="246" y="135" fill="#10b981" font-family="sans-serif" font-size="11.2" font-weight="bold">• 31.75 cm² · 0 Jump Edges</text>
+            <rect x="246" y="156" width="176" height="32" rx="5" fill="#0b0f17" stroke="#263248"/>
+            <text x="254" y="176" fill="#cbd5e1" font-family="monospace" font-size="10.5">CLI: trace-from-seed</text>
+
+            <line x1="434" y1="115" x2="462" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+            <!-- Stage 2 -->
+            <rect x="466" y="28" width="205" height="175" rx="8" fill="#121826" stroke="#263248" stroke-width="1.5"/>
+            <text x="478" y="52" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">STAGE 2 · SWITCH AUDIT</text>
+            <text x="478" y="74" fill="#f1f5f9" font-family="sans-serif" font-size="13" font-weight="bold">Weingarten + Gabor Phase</text>
+            <text x="478" y="97" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• Adaptive d_wrap autocorr</text>
+            <text x="478" y="116" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• Curvature-decoupled drift S</text>
+            <text x="478" y="135" fill="#10b981" font-family="sans-serif" font-size="11.2" font-weight="bold">• 2.00× Gradual @ Matched FA</text>
+            <rect x="478" y="156" width="181" height="32" rx="5" fill="#0b0f17" stroke="#263248"/>
+            <text x="486" y="176" fill="#cbd5e1" font-family="monospace" font-size="10.5">CLI: detect-switches</text>
+
+            <line x1="671" y1="115" x2="699" y2="115" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+            <!-- Stage 3 (V3.4 Flagship) -->
+            <rect x="703" y="22" width="212" height="187" rx="8" fill="#0f221d" stroke="#10b981" stroke-width="2"/>
+            <text x="715" y="47" fill="#10b981" font-family="monospace" font-size="11" font-weight="bold">STAGE 3 · V3.4 SEAM-GATED</text>
+            <text x="715" y="69" fill="#f1f5f9" font-family="sans-serif" font-size="13" font-weight="bold">5-Layer Roof-Duality QPBO</text>
+            <text x="715" y="92" fill="#cbd5e1" font-family="sans-serif" font-size="11.2">• Clean wrap &rarr; 0.00% shift</text>
+            <text x="715" y="111" fill="#cbd5e1" font-family="sans-serif" font-size="11.2">• Slipped &rarr; m∈{-2..+2} Dinic</text>
+            <text x="715" y="130" fill="#10b981" font-family="sans-serif" font-size="11.2" font-weight="bold">• +21.05 AP Peak · 0/24 Loss</text>
+            <rect x="715" y="154" width="188" height="36" rx="5" fill="#071310" stroke="#10b981"/>
+            <text x="723" y="176" fill="#6ee7b7" font-family="monospace" font-size="10.3">--seam-gated-v34 (v34_core)</text>
+
+            <line x1="915" y1="115" x2="943" y2="115" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+            <!-- Stage 4 -->
+            <rect x="947" y="28" width="161" height="175" rx="8" fill="#121826" stroke="#263248" stroke-width="1.5"/>
+            <text x="959" y="52" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">STAGE 4 · VC3D OUT</text>
+            <text x="959" y="74" fill="#f1f5f9" font-family="sans-serif" font-size="13" font-weight="bold">Sub-Voxel Snap</text>
+            <text x="959" y="97" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• Crease-safe ±3.5 vx</text>
+            <text x="959" y="116" fill="#94a3b8" font-family="sans-serif" font-size="11.2">• Validated .tifxyz</text>
+            <text x="959" y="135" fill="#10b981" font-family="sans-serif" font-size="11.2" font-weight="bold">• 84.82% Mean Ink AP</text>
+            <rect x="959" y="156" width="137" height="32" rx="5" fill="#0b0f17" stroke="#263248"/>
+            <text x="966" y="176" fill="#cbd5e1" font-family="monospace" font-size="10.2">batch-vc3d-dir</text>
+          </svg>
+        </div>
+
+        <div class="wf-grid">
+          <div class="wf-step">
+            <span class="step-tag" id="wfS0Tag">MODULE 01 · DATA &amp; I/O</span>
+            <h3 id="wfS0Title">Zero-Download S3 Zarr &amp; VC3D Spec</h3>
+            <p id="wfS0Desc">Streams only intersected 3D chunks over HTTPS range requests from public AWS S3 scrolls (PHercParis4, PHerc1667, PHerc0139, PHerc0172, PHerc0211, PHerc1447) with strict 32-bit float32 LZW .tifxyz validation.</p>
+            <code>vc_cycle_sheet/zarr_stream.py</code>
+          </div>
+          <div class="wf-step">
+            <span class="step-tag" id="wfS1Tag">MODULE 02 · MODE 1 TRACER</span>
+            <h3 id="wfS1Title">Wavefront Cycle-Closed Unwrapper</h3>
+            <p id="wfS1Desc">Expands a single seed into a multi-cm² papyrus corridor by coupling ridge-crest attraction with 2×2 plaquette loop-closure holonomy, preventing greedy local trackers from jumping across compressed wraps.</p>
+            <code>vc-cycle-sheet trace-from-seed</code>
+          </div>
+          <div class="wf-step">
+            <span class="step-tag" id="wfS2Tag">MODULE 03 · SWITCH DETECTOR</span>
+            <h3 id="wfS2Title">Weingarten + Gabor Drift Auditor</h3>
+            <p id="wfS2Desc">Estimates local inter-wrap pitch d_wrap from normal autocorrelation, decouples geometric sheet folding via Weingarten curvature, and isolates both abrupt jumps and subtle gradual multi-cm layer drifts.</p>
+            <code>vc-cycle-sheet detect-switches</code>
+          </div>
+          <div class="wf-step v34-step">
+            <span class="step-tag" id="wfS3Tag">MODULE 04 · V3.4 CORE</span>
+            <h3 id="wfS3Title">Seam-Gated 5-Layer QPBO Repair</h3>
+            <p id="wfS3Desc">Abstains strictly on clean single wraps (0.00% shift). When a verified multi-wrap plateau is detected, solves a 2N-node skew-symmetric Dinic max-flow (Roof-Duality QPBO) over m∈{-2,-1,0,+1,+2} + biharmonic seam blending.</p>
+            <code>vc_cycle_sheet/seam_gated_v34.py</code>
+          </div>
+          <div class="wf-step">
+            <span class="step-tag" id="wfS4Tag">MODULE 05 · CREASE-SAFE SNAP</span>
+            <h3 id="wfS4Title">Sub-Voxel Ridge Lock &amp; Batch Export</h3>
+            <p id="wfS4Desc">Locks every vertex onto the sub-voxel surface_m7 lamina crest without isotropic spring flattening across sharp folds (84.82% vs 55.30% Villa Lasagna ink AP), supporting single-patch or whole-directory VC3D batch refinement.</p>
+            <code>snap-and-audit-tifxyz --seam-gated-v34</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2 id="wfWhyTitle">Why Seam-Gated Roof-Duality QPBO Solves What Local Smoothing Cannot</h2>
+          <p class="sub" id="wfWhySub">Standard mesh spring relaxation (e.g. lasagna) smooths coordinates locally: it rounds off sharp compressed creases (destroying ink legibility) yet cannot jump a slipped half-patch across an integer ±1·d_wrap inter-sheet barrier. V3.4 separates the discrete sheet-index decision m(r,c) ∈ {-2..+2} (solved globally via exact max-flow with half-integral abstain certificates) from continuous sub-voxel ridge locking.</p>
+        </div>
+        <div class="card">
+          <h2 id="wfReproTitle">Live Public Verification Status (v3.4.0)</h2>
+          <p class="sub" id="wfReproSub">All 6 unit tests + all 4 CLI subcommands are verified end-to-end against live AWS S3 + Hugging Face public endpoints, with zero private weights, zero manual hyperparameters, and CPU/CUDA/MPS portability (automatic SciPy C++ Dinic fallback when Numba is absent).</p>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 1: COMMUNITY BENCHMARKS -->
-    <section class="panel active" id="panel-comm">
+    <section class="panel" id="panel-comm">
       <div class="card">
         <h2>v3.4.0 Flagship: Zero-Injection Natural GrowPatch-Py Layer-Slip Repair &amp; 24-Window 4-Scroll Holdout Generalization</h2>
         <p class="sub">Left: Genuine natural single-seed GrowPatch-Py wrap jumps (zero synthetic offset injection) repaired selectively via 5-layer foliated Roof-Duality QPBO (--seam-gated-v34; +21.05 AP on PHerc1667-w028, +2.60 AP on PHercParis4-w03). Right: 18/18 unseen holdout wins (+10.44 AP) with 0/24 regressions on clean wraps. Click to zoom.</p>
@@ -293,6 +481,55 @@
       </div>
     </section>
 
+    <!-- TAB 5: FUTURE ROADMAP & ONGOING OPEN-SOURCE WORK -->
+    <section class="panel" id="panel-roadmap">
+      <div class="card">
+        <h2 id="rmHeaderTitle">Continuous Open-Source Roadmap: What We Are Building Next</h2>
+        <p class="sub" id="rmHeaderSub">vc-cycle-sheet is maintained as a modular open-source geometry layer for the Vesuvius Challenge ecosystem. Following the v3.4.0 release, our ongoing engineering focuses on four concrete tracks:</p>
+
+        <div class="rm-grid">
+          <div class="rm-card priority">
+            <span class="rm-badge" id="rm1Badge">TRACK 1 · INTERACTIVE SEGMENTATION UX (NEXT UP)</span>
+            <h3 id="rm1Title">Native VC3D / Volume Cartographer Plugin &amp; Live Seam Brush</h3>
+            <ul id="rm1List">
+              <li><strong>Real-Time Switch Overlay in VC3D</strong>: Render <code>detect-switches</code> gradual-drift heatmaps and wrap-plateau boundaries directly on the 2D flattened segmentation canvas as segmenters trace.</li>
+              <li><strong>One-Click Local QPBO Repair Brush</strong>: Allow human annotators to click a suspected seam or slipped corner and preview/accept the 5-layer Roof-Duality QPBO pull-back in &lt; 1 second without leaving VC3D.</li>
+              <li><strong>Abstain-Zone Highlighting</strong>: Surface QPBO half-integral vertices explicitly so human review focuses only on genuinely ambiguous fused-papyrus loci.</li>
+            </ul>
+          </div>
+
+          <div class="rm-card priority">
+            <span class="rm-badge" id="rm2Badge">TRACK 2 · WHOLE-SCROLL COHOMOLOGY &amp; INNER CORE</span>
+            <h3 id="rm2Title">Multi-Seed Global Spiral Stitching &amp; Crushed-Fold Solver</h3>
+            <ul id="rm2List">
+              <li><strong>Global ℤ-Valued Sheet Synchronization</strong>: Extend single-corridor 2×2 plaquette holonomy to multi-patch graph cohomology across dozens of overlapping <code>.tifxyz</code> tiles for continuous full-revolution spiral unwrapping.</li>
+              <li><strong>Spatially Varying Pitch d_wrap(r,c)</strong>: Upgrade constant-patch pitch to a smooth 2D pitch field inside the 5-layer MRF to handle heavily compressed inner-core folds and delaminated outer margins.</li>
+              <li><strong>Tear &amp; Umbilicus Gap Bridging</strong>: Propagate cycle-consistent wrap indices across fractured bridges where single-seed wavefront growth currently halts conservatively.</li>
+            </ul>
+          </div>
+
+          <div class="rm-card">
+            <span class="rm-badge" id="rm3Badge">TRACK 3 · THROUGHPUT &amp; BENCHMARK CI</span>
+            <h3 id="rm3Title">GPU-Batched Max-Flow &amp; Whole-Scroll Streaming Daemon</h3>
+            <ul id="rm3List">
+              <li><strong>CUDA / Apple MPS Batched Push-Relabel Solver</strong>: Accelerate <code>v34_core</code> graph cuts and normal-profile sampling to process 100+ cm² scroll-scale <code>.tifxyz</code> directories in seconds.</li>
+              <li><strong>Asynchronous S3 Zarr Prefetch Pipeline</strong>: Overlap HTTP range-chunk decompression with variational &amp; QPBO solves for zero-idle batch auditing on cloud workstations.</li>
+              <li><strong>Automated Community Benchmark CI</strong>: Keep untouched <code>layerslip-20</code>, <code>SwitchBench-natural</code> (matched-FA + spatial out-of-fold CV), and 24-window zero-regression gates running on every release tag.</li>
+            </ul>
+          </div>
+
+          <div class="rm-card horizon">
+            <span class="rm-badge" id="rm4Badge">TRACK 4 · FIBER &amp; READABILITY CO-REFINEMENT</span>
+            <h3 id="rm4Title">Anisotropic Papyrus Fiber Continuity &amp; Readability Coupling</h3>
+            <ul id="rm4List">
+              <li><strong>3D Recto/Verso Fiber Structure Tensor Priors</strong>: Incorporate horizontal/vertical papyrus reed-fiber orientation continuity into the QPBO pairwise seam cost so sheet transitions respect physical fiber weave.</li>
+              <li><strong>Optional Frozen Readability Feedback Loop</strong>: Provide an opt-in downstream readability audit mode (strictly geometry-constrained to true <code>surface_m7</code> ridges, zero hallucination) to rank candidate multi-wrap repairs on faint text columns.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 4: LIVE WORKBENCH & CLI -->
     <section class="panel" id="panel-try">
       <div class="card">
@@ -341,7 +578,7 @@ python3 scripts/reproduce_public_quickstart.py --out-dir ./repro_outputs --mode 
     function switchTab(id) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.getElementById('panel-' + id).classList.add('active');
-      const map = { comm: 'tabBtnComm', mode2: 'tabBtnM2', mode1: 'tabBtnM1', try: 'tabBtnTry' };
+      const map = { workflow: 'tabBtnWf', comm: 'tabBtnComm', mode2: 'tabBtnM2', mode1: 'tabBtnM1', roadmap: 'tabBtnRm', try: 'tabBtnTry' };
       Object.values(map).forEach(bid => document.getElementById(bid).classList.remove('active'));
       document.getElementById(map[id]).classList.add('active');
     }
@@ -351,10 +588,10 @@ python3 scripts/reproduce_public_quickstart.py --out-dir ./repro_outputs --mode 
       const rowsLs = [
         ['Input trace', '650 vox', ls.trace['650'], false],
         ['Published layerslip Repair', '650 vox', ls.repair['650'], false],
-        ['vc-cycle-sheet v3.3 (Ours)', '650 vox', ls.vc_cycle_sheet['650'], true],
+        ['vc-cycle-sheet v3.4 (Ours)', '650 vox', ls.vc_cycle_sheet['650'], true],
         ['Input trace', '1450 vox', ls.trace['1450'], false],
         ['Published layerslip Repair', '1450 vox', ls.repair['1450'], false],
-        ['vc-cycle-sheet v3.3 (Ours)', '1450 vox', ls.vc_cycle_sheet['1450'], true],
+        ['vc-cycle-sheet v3.4 (Ours)', '1450 vox', ls.vc_cycle_sheet['1450'], true],
       ];
       let htmlLs = '<thead><tr><th>Method</th><th class="num">Outer</th><th class="num">F1@3</th><th class="num">F1@6</th><th class="num">F1@10</th><th class="num">P@6</th></tr></thead><tbody>';
       rowsLs.forEach(([m, r, d, hi]) => {
@@ -411,10 +648,78 @@ python3 scripts/reproduce_public_quickstart.py --out-dir ./repro_outputs --mode 
         ? '打开免安装在线实时试用工作台（上传 .tifxyz / 在线跑 S3 古卷种子）'
         : 'Launch Online Interactive Trial (Upload .tifxyz / Live S3 Seed)';
       document.getElementById('ctaHeroDocs').textContent = zh ? '阅读完整双语技术文档' : 'Read Full Technical Documentation';
-      document.getElementById('tabBtnComm').textContent = zh ? '1. 社区公开基准同台盲测 (layerslip-20 & SwitchBench)' : '1. Community Benchmarks (layerslip-20 & SwitchBench)';
-      document.getElementById('tabBtnM2').textContent = zh ? '2. Mode 2：下游希腊真字可读性增益 (6 窗口)' : '2. Mode 2: Downstream Greek Ink Readability (6 Windows)';
-      document.getElementById('tabBtnM1').textContent = zh ? '3. Mode 1：四卷八走廊单种子连续展开' : '3. Mode 1: Seed-to-Sheet Unwrapping (8 Corridors)';
-      document.getElementById('tabBtnTry').textContent = zh ? '4. 在线实时试用与一行命令复现' : '4. Live Web Workbench & 1-Command CLI';
+      document.getElementById('tabBtnWf').textContent = zh ? '1. 当前实现工作流与系统架构' : '1. Implemented Workflow & Architecture';
+      document.getElementById('tabBtnComm').textContent = zh ? '2. 社区公开基准与 V3.4 核心实证' : '2. Community Benchmarks & V3.4 Results';
+      document.getElementById('tabBtnM2').textContent = zh ? '3. Mode 2：下游希腊真字可读性' : '3. Mode 2: Greek Ink Readability';
+      document.getElementById('tabBtnM1').textContent = zh ? '4. Mode 1：四卷八走廊连续展开' : '4. Mode 1: 4-Scroll Corridors';
+      document.getElementById('tabBtnRm').textContent = zh ? '5. 未来持续工作路线图' : '5. Future Roadmap & Ongoing Work';
+      document.getElementById('tabBtnTry').textContent = zh ? '6. 在线试用台与一行命令复现' : '6. Live Workbench & 1-Command CLI';
+
+      document.getElementById('wfDiagramTitle').textContent = zh
+        ? '端到端几何展开与 Seam-Gated 跨层滑移修复流水线 (v3.4.0)'
+        : 'End-to-End Geometric Unwrapping & Seam-Gated Layer-Slip Repair Pipeline (v3.4.0)';
+      document.getElementById('wfDiagramSub').textContent = zh
+        ? '免下载云端 OME-Zarr 流式读取 → 环路闭合单页生长展开 → Weingarten 曲率解耦串层审计 → 五层 Roof-Duality QPBO 选择性跨层拉回 → 折痕安全亚体素锁脊与标准 VC3D .tifxyz 导出。'
+        : 'Zero-download cloud OME-Zarr streaming → coupled cycle-verified single-sheet growth → Weingarten curvature-decoupled switch auditing → 5-layer Roof-Duality QPBO selective repair → sub-voxel ridge locking & VC3D .tifxyz export.';
+      document.getElementById('wfS0Title').textContent = zh ? '免下载 S3 Zarr 流式读取与标准 I/O' : 'Zero-Download S3 Zarr & VC3D Spec';
+      document.getElementById('wfS0Desc').textContent = zh
+        ? '通过 HTTPS 分块按需拉取公开 AWS S3 古卷体数据（PHercParis4 / 1667 / 0139 / 0172 / 0211 / 1447），内置严格 32-bit float32 LZW .tifxyz 校验。'
+        : 'Streams only intersected 3D chunks over HTTPS range requests from public AWS S3 scrolls (PHercParis4, PHerc1667, PHerc0139, PHerc0172, PHerc0211, PHerc1447) with strict 32-bit float32 LZW .tifxyz validation.';
+      document.getElementById('wfS1Title').textContent = zh ? '波前锚定环路闭合单种子展开' : 'Wavefront Cycle-Closed Unwrapper';
+      document.getElementById('wfS1Desc').textContent = zh
+        ? '融合纸面脊线吸引势与 2×2 方格环路闭合约束（∮∇u·dl=0），从单一种子稳定生长出数平方厘米无跳变走廊（8 走廊累计 31.75 cm²，0 跳变边）。'
+        : 'Expands a single seed into a multi-cm² papyrus corridor by coupling ridge-crest attraction with 2×2 plaquette loop-closure holonomy, preventing greedy local trackers from jumping across compressed wraps.';
+      document.getElementById('wfS2Title').textContent = zh ? 'Weingarten 曲率解耦与 Gabor 串层检测' : 'Weingarten + Gabor Drift Auditor';
+      document.getElementById('wfS2Desc').textContent = zh
+        ? '利用法向自相关自适应估计层距 d_wrap，剥离真实纸卷弯折曲率，精准捕捉突变跳层与数厘米尺度的缓慢跨层漂移（SwitchBench 等误报下渐变召回达 OneSheet 的 2.00 倍）。'
+        : 'Estimates local inter-wrap pitch d_wrap from normal autocorrelation, decouples geometric sheet folding via Weingarten curvature, and isolates both abrupt jumps and subtle gradual multi-cm layer drifts.';
+      document.getElementById('wfS3Title').textContent = zh ? 'Seam-Gated 五层 QPBO 选择性跨层修复' : 'Seam-Gated 5-Layer QPBO Repair';
+      document.getElementById('wfS3Desc').textContent = zh
+        ? '干净单层严格零误伤（0.00% 跨层偏移）；一旦检出多圈层平台跳变，构建 2N 节点反对称蕴含图并通过 Dinic 最大流求解 m∈{-2..+2} 五层 Roof-Duality QPBO 与双调和无缝过渡。'
+        : 'Abstains strictly on clean single wraps (0.00% shift). When a verified multi-wrap plateau is detected, solves a 2N-node skew-symmetric Dinic max-flow (Roof-Duality QPBO) over m∈{-2,-1,0,+1,+2} + biharmonic seam blending.';
+      document.getElementById('wfS4Title').textContent = zh ? '折痕安全亚体素锁脊与批量导出' : 'Sub-Voxel Ridge Lock & Batch Export';
+      document.getElementById('wfS4Desc').textContent = zh
+        ? '将每个网格点精确锁定到亚体素 surface_m7 纸脊中心，避免传统弹簧松弛抹平压折锐角导致字迹丢失（下游希腊墨迹平均 AP 84.82% vs Lasagna 55.30%）。'
+        : 'Locks every vertex onto the sub-voxel surface_m7 lamina crest without isotropic spring flattening across sharp folds (84.82% vs 55.30% Villa Lasagna ink AP), supporting single-patch or whole-directory VC3D batch refinement.';
+      document.getElementById('wfWhyTitle').textContent = zh
+        ? '核心突破：为什么局部网格平滑解决不了跨层滑移，而 Seam-Gated QPBO 可以？'
+        : 'Why Seam-Gated Roof-Duality QPBO Solves What Local Smoothing Cannot';
+      document.getElementById('wfWhySub').textContent = zh
+        ? '传统局部网格弹簧松弛（如 lasagna）在急剧折痕处会把曲面拉离真实纸层，却又无法跨越 ±1·d_wrap 的层间势垒将滑移半区拉回原层。V3.4 将离散层号决策 m(r,c)∈{-2..+2}（通过带半整弃权保证的全局最大流精确求解）与连续亚体素锁脊彻底解耦，兼顾大跨度救字与干净区零退化。'
+        : 'Standard mesh spring relaxation (e.g. lasagna) smooths coordinates locally: it rounds off sharp compressed creases (destroying ink legibility) yet cannot jump a slipped half-patch across an integer ±1·d_wrap inter-sheet barrier. V3.4 separates the discrete sheet-index decision m(r,c) ∈ {-2..+2} (solved globally via exact max-flow with half-integral abstain certificates) from continuous sub-voxel ridge locking.';
+      document.getElementById('wfReproTitle').textContent = zh
+        ? '公开可复现与跨平台工程状态 (v3.4.0)'
+        : 'Live Public Verification Status (v3.4.0)';
+      document.getElementById('wfReproSub').textContent = zh
+        ? '全部 6 项离线单测与 4 个 CLI 子命令均已在公开 AWS S3 + Hugging Face 实网端到端跑通；零私有权重、零人工调参，支持 CUDA / Apple MPS / 纯 CPU（无 Numba 环境自动回退至 SciPy C++ Dinic 最大流）。'
+        : 'All 6 unit tests + all 4 CLI subcommands are verified end-to-end against live AWS S3 + Hugging Face public endpoints, with zero private weights, zero manual hyperparameters, and CPU/CUDA/MPS portability (automatic SciPy C++ Dinic fallback when Numba is absent).';
+
+      document.getElementById('rmHeaderTitle').textContent = zh
+        ? '开源持续演进路线图：接下来我们将持续推进的工作'
+        : 'Continuous Open-Source Roadmap: What We Are Building Next';
+      document.getElementById('rmHeaderSub').textContent = zh
+        ? 'vc-cycle-sheet 作为面向 Vesuvius Challenge 社区长期维护的几何底座，在 v3.4.0 发布后正沿以下四条主线持续迭代：'
+        : 'vc-cycle-sheet is maintained as a modular open-source geometry layer for the Vesuvius Challenge ecosystem. Following the v3.4.0 release, our ongoing engineering focuses on four concrete tracks:';
+      document.getElementById('rm1Badge').textContent = zh ? '主线 1 · 交互式分割工作流集成（近期优先）' : 'TRACK 1 · INTERACTIVE SEGMENTATION UX (NEXT UP)';
+      document.getElementById('rm1Title').textContent = zh ? '原生 VC3D / Volume Cartographer 插件与实时缝合画笔' : 'Native VC3D / Volume Cartographer Plugin & Live Seam Brush';
+      document.getElementById('rm2Badge').textContent = zh ? '主线 2 · 全卷同调拼接与高压内圈攻坚' : 'TRACK 2 · WHOLE-SCROLL COHOMOLOGY & INNER CORE';
+      document.getElementById('rm2Title').textContent = zh ? '多种子全局螺旋走廊同步拼接与压折内圈变层距求解器' : 'Multi-Seed Global Spiral Stitching & Crushed-Fold Solver';
+      document.getElementById('rm3Badge').textContent = zh ? '主线 3 · 大规模吞吐加速与社区基准持续评测' : 'TRACK 3 · THROUGHPUT & BENCHMARK CI';
+      document.getElementById('rm3Title').textContent = zh ? 'GPU 批量最大流求解器与百平方厘米级全卷流式守护进程' : 'GPU-Batched Max-Flow & Whole-Scroll Streaming Daemon';
+      document.getElementById('rm4Badge').textContent = zh ? '主线 4 · 纸草纤维张量与可读性闭环协同' : 'TRACK 4 · FIBER & READABILITY CO-REFINEMENT';
+      document.getElementById('rm4Title').textContent = zh ? '横纵纸草纤维连续性先验与几何受限的可读性协同精修' : 'Anisotropic Papyrus Fiber Continuity & Readability Coupling';
+      document.getElementById('rm1List').innerHTML = zh
+        ? '<li><strong>VC3D 实时串层热力图叠加</strong>：在分割员追踪曲面的同时，直接在二维展开画布上实时渲染 <code>detect-switches</code> 缓慢跨层漂移热力图与层间平台边界。</li><li><strong>一键局部五层 QPBO 修复画笔</strong>：点击疑似滑移边角，1 秒内在线预览并确认五层 Roof-Duality QPBO 跨层拉回结果，无需导出重跑。</li><li><strong>半整弃权区显式高亮</strong>：自动标出 QPBO 半整（half-integral）不确定顶点，让人工复核只聚焦真正粘连的疑难局部。</li>'
+        : '<li><strong>Real-Time Switch Overlay in VC3D</strong>: Render <code>detect-switches</code> gradual-drift heatmaps and wrap-plateau boundaries directly on the 2D flattened segmentation canvas as segmenters trace.</li><li><strong>One-Click Local QPBO Repair Brush</strong>: Allow human annotators to click a suspected seam or slipped corner and preview/accept the 5-layer Roof-Duality QPBO pull-back in &lt; 1 second without leaving VC3D.</li><li><strong>Abstain-Zone Highlighting</strong>: Surface QPBO half-integral vertices explicitly so human review focuses only on genuinely ambiguous fused-papyrus loci.</li>';
+      document.getElementById('rm2List').innerHTML = zh
+        ? '<li><strong>全局 ℤ 值圈层号同调同步</strong>：将单走廊 2×2 方格闭合约束扩展为跨数十块重叠 <code>.tifxyz</code> 面片的全局图同调同步，实现整圈连续无跳变螺旋拼接。</li><li><strong>空间自适应变层距场 d_wrap(r,c)</strong>：将面片内常层距升级为平滑二维变层距场接入五层 MRF，攻克极度压扁内圈折痕与外缘分层膨胀区。</li><li><strong>撕裂缺口与卷芯断裂桥接</strong>：在纸草断裂缺失处传递环路一致的圈层索引，安全跨越单种子波前保守停步的裂缝。</li>'
+        : '<li><strong>Global ℤ-Valued Sheet Synchronization</strong>: Extend single-corridor 2×2 plaquette holonomy to multi-patch graph cohomology across dozens of overlapping <code>.tifxyz</code> tiles for continuous full-revolution spiral unwrapping.</li><li><strong>Spatially Varying Pitch d_wrap(r,c)</strong>: Upgrade constant-patch pitch to a smooth 2D pitch field inside the 5-layer MRF to handle heavily compressed inner-core folds and delaminated outer margins.</li><li><strong>Tear &amp; Umbilicus Gap Bridging</strong>: Propagate cycle-consistent wrap indices across fractured bridges where single-seed wavefront growth currently halts conservatively.</li>';
+      document.getElementById('rm3List').innerHTML = zh
+        ? '<li><strong>CUDA / Apple MPS 批量最大流加速</strong>：加速 <code>v34_core</code> 图割与法向剖面采样，在数秒内完成百平方厘米整卷级 <code>.tifxyz</code> 目录精修与审计。</li><li><strong>异步 S3 Zarr 分块预取流水线</strong>：将云端 HTTP 分块解压与变分 / QPBO 求解重叠执行，实现云工作站零空闲批处理。</li><li><strong>社区公开基准自动化回归门禁</strong>：每次版本发布自动运行未修改的 <code>layerslip-20</code>、<code>SwitchBench-natural</code>（等误报 + 空间两折盲测）与 24 窗口零退化门禁。</li>'
+        : '<li><strong>CUDA / Apple MPS Batched Push-Relabel Solver</strong>: Accelerate <code>v34_core</code> graph cuts and normal-profile sampling to process 100+ cm² scroll-scale <code>.tifxyz</code> directories in seconds.</li><li><strong>Asynchronous S3 Zarr Prefetch Pipeline</strong>: Overlap HTTP range-chunk decompression with variational &amp; QPBO solves for zero-idle batch auditing on cloud workstations.</li><li><strong>Automated Community Benchmark CI</strong>: Keep untouched <code>layerslip-20</code>, <code>SwitchBench-natural</code> (matched-FA + spatial out-of-fold CV), and 24-window zero-regression gates running on every release tag.</li>';
+      document.getElementById('rm4List').innerHTML = zh
+        ? '<li><strong>三维横纵纸草纤维结构张量先验</strong>：将纸莎草正反面芦苇纤维走向连续性融入 QPBO 邻域边代价，使跨层缝合严格遵循真实物理纤维编织方向。</li><li><strong>几何受限的可选可读性闭环评估</strong>：在严格锁定真实 <code>surface_m7</code> 纸脊（零幻觉生成）的前提下，提供可选的冻结可读性反馈排序，辅助微弱墨迹段落的多层候选甄别。</li>'
+        : '<li><strong>3D Recto/Verso Fiber Structure Tensor Priors</strong>: Incorporate horizontal/vertical papyrus reed-fiber orientation continuity into the QPBO pairwise seam cost so sheet transitions respect physical fiber weave.</li><li><strong>Optional Frozen Readability Feedback Loop</strong>: Provide an opt-in downstream readability audit mode (strictly geometry-constrained to true <code>surface_m7</code> ridges, zero hallucination) to rank candidate multi-wrap repairs on faint text columns.</li>';
     }
 
     window.addEventListener('DOMContentLoaded', () => {
